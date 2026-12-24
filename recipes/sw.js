@@ -1,5 +1,5 @@
 /* Offline support: app shell cache-first, recipe data network-first. */
-const VERSION = 'wrb-v11';
+const VERSION = 'wrb-v12';
 const SHELL = ['./', 'index.html', 'app.css', 'js/parse.js', 'js/kitchen.js', 'js/tips.js', 'js/app.js', 'icon.svg', 'icon-192.png', 'manifest.webmanifest', 'data/recipes.json',
   'fonts/cormorant-garamond.woff2', 'fonts/cormorant-garamond-italic.woff2', 'fonts/jost.woff2', 'brand/icons/favicon.svg', 'brand/logos/svg/waynesdays-wordmark-signed-green.svg'];
 

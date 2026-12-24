@@ -701,7 +701,7 @@ For reheating a store-bought bakery cookie into a skillet dessert.
 
 Danielle's oatmeal chocolate chip cookies from Live Well Bake Often: packed with rolled oats and chocolate chips, soft and chewy, and easy to make.
 
-**Image:** images/oatmeal-chocolate-chip-cookies.jpg
+**Image:** images/oatmeal-chocolate-chip-cookies-home.jpg
 **Tags:** cookies, oatmeal, chocolate, make-ahead, freezer-friendly
 **Time:** 57 min (includes 30 min chill)
 

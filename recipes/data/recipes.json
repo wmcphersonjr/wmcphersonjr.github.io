@@ -2,7 +2,7 @@
  "format": "waynesdays-recipes",
  "version": 1,
  "title": "Waynesdays Recipe Book",
- "updatedAt": "2026-12-24T18:42:41.957Z",
+ "updatedAt": "2026-12-24T19:00:24.048Z",
  "recipes": [
   {
    "id": "freeman-house-chai-concentrate",
@@ -1223,7 +1223,7 @@
    ],
    "time": "57 min (includes 30 min chill)",
    "yield": "Makes 24 cookies",
-   "image": "images/oatmeal-chocolate-chip-cookies.jpg",
+   "image": "images/oatmeal-chocolate-chip-cookies-home.jpg",
    "ingredients": [
     {
      "name": "",
@@ -1276,7 +1276,7 @@
     }
    ],
    "createdAt": "2026-10-17T02:17:17.715Z",
-   "updatedAt": "2026-12-24T18:42:41.957Z"
+   "updatedAt": "2026-12-24T19:00:24.048Z"
   },
   {
    "id": "pan-de-muerto",
