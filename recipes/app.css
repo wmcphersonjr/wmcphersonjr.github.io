@@ -1523,3 +1523,7 @@ kbd { text-transform: none; }
 :root[data-theme="dark"], .cook, .after-dark { --heading: var(--ink); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --heading: var(--ink); } }
 h1, h2 { color: var(--heading); }
+/* settings checkboxes reuse .check, without the crossed-off look */
+.check.setting.on > span:last-child { color: var(--ink); text-decoration: none; }
+.check.setting small { display: block; }
+.plan-actions .plan-auto { align-self: center; }

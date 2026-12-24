@@ -23,7 +23,7 @@
     },
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } },
   };
-  const K = { book: 'wrb.book.v1', groceries: 'wrb.groceries', settings: 'wrb.settings', timers: 'wrb.timers', ui: 'wrb.ui', draft: 'wrb.draft', scale: 'wrb.scale', tips: 'wrb.tips', pantry: 'wrb.pantry', leftovers: 'wrb.leftovers' };
+  const K = { book: 'wrb.book.v1', groceries: 'wrb.groceries', settings: 'wrb.settings', timers: 'wrb.timers', ui: 'wrb.ui', draft: 'wrb.draft', scale: 'wrb.scale', tips: 'wrb.tips', pantry: 'wrb.pantry', leftovers: 'wrb.leftovers', planGroc: 'wrb.planGroceries' };
 
   function inlineMd(s) {
     let h = esc(s);
@@ -287,7 +287,7 @@
     byId(id) { return this.recipes.find((r) => r.id === id); },
     meta(id) { return Object.assign({ fav: false, cooked: [], notes: '', rating: 0, photos: [], cover: '', updatedAt: '' }, this.book.meta[id] || {}); },
     setMeta(id, patch) { this.book.meta[id] = Object.assign({}, this.meta(id), patch, { updatedAt: nowIso() }); this.save(); },
-    save() { this.book.updatedAt = nowIso(); LS.set(K.book, this.book); index.dirty = true; sync.schedule(); },
+    save() { this.book.updatedAt = nowIso(); LS.set(K.book, this.book); index.dirty = true; sync.schedule(); syncPlanGroceries(); },
     uniqueId(title, except) {
       const base = RB.slugify(String(title).replace(/\(.*?\)/g, ''));
       let id = base, n = 2;
@@ -699,14 +699,46 @@
     list: LS.get(K.groceries, []),
     save() { LS.set(K.groceries, this.list); updateBadges(); },
     addRecipe(r, factor) {
-      this.list = this.list.filter((x) => x.recipeId !== r.id);
+      this.list = this.list.filter((x) => x.recipeId !== r.id || x.planId);
       r.ingredients.forEach((g) => g.items.forEach((it) => {
         this.list.push({ id: uid(), text: RB.stripMd(RB.scaleIngredient(it, factor)), recipeId: r.id, recipeTitle: r.title, checked: false });
       }));
       this.save();
     },
+    /** One planned meal's ingredients, tagged with its plan entry so they leave the list with it. */
+    addPlanned(r, factor, planId) {
+      r.ingredients.forEach((g) => g.items.forEach((it) => {
+        this.list.push({ id: uid(), text: RB.stripMd(RB.scaleIngredient(it, factor)), recipeId: r.id, recipeTitle: r.title, checked: false, planId });
+      }));
+    },
     has(id) { return this.list.some((x) => x.recipeId === id); },
   };
+  /** Keep the grocery list in step with the meal plan: each meal planned for today or later adds its
+      ingredients once; taking a meal off the plan takes its unbought items off the list. Items you delete
+      by hand stay deleted. Runs after every save, so planning, sync and undo all pass through here. */
+  function syncPlanGroceries() {
+    try {
+      if (settings.planGroceries === false || !store.book) return 0;
+      const today = RK.dateKey(new Date());
+      const seen = LS.get(K.planGroc, null);
+      const first = !seen; // first run: meals already on the list from "Add week to groceries" aren't added twice
+      const done = new Set(seen || []), live = new Set();
+      let added = 0;
+      Object.keys(store.book.plan || {}).forEach((day) => store.planDay(day).forEach((it) => {
+        live.add(it.id);
+        if (day < today || done.has(it.id)) return;
+        const r = store.byId(it.recipeId); if (!r) return;
+        done.add(it.id);
+        if (first && groceries.has(r.id)) return;
+        groceries.addPlanned(r, getScale(r.id), it.id); added++;
+      }));
+      const before = groceries.list.length;
+      groceries.list = groceries.list.filter((x) => !x.planId || live.has(x.planId) || x.checked);
+      LS.set(K.planGroc, [...done].filter((id) => live.has(id)));
+      if (added || groceries.list.length !== before) { groceries.save(); if (route.name === 'groceries') viewGroceries($('#main')); }
+      return added;
+    } catch (e) { return 0; }
+  }
   function updateBadges() {
     const n = groceries.list.filter((x) => !x.checked).length;
     $$('[data-grocery-count]').forEach((b) => { b.textContent = n; b.hidden = !n; });
@@ -2358,6 +2390,7 @@ One or two sentences about the dish.
         <section class="panel" id="set-kitchen">
           <h2>Kitchen</h2>
           <div class="field"><span>Units <small>for ingredients, oven temperatures and the grocery list</small></span>${unitsSeg()}</div>
+          <label class="check setting ${settings.planGroceries !== false ? 'on' : ''}"><input type="checkbox" id="plan-groc" ${settings.planGroceries !== false ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span>Add planned meals to the grocery list automatically <small class="muted">taking a meal off the plan takes its ingredients off again</small></span></label>
           <label class="field"><span>Pantry staples <small>always on hand; tucked away on the grocery list</small></span><textarea id="staples" rows="2">${esc(staplesList().join(', '))}</textarea></label>
           <label class="field"><span>Your plates &amp; bowls <small>the plating studio designs with these</small></span><input id="set-plates" value="${esc(settings.plates || '')}" placeholder="11-inch white rimmed plates, shallow pasta bowls, black slate board"></label>
           <div class="row end"><button class="btn small" data-act="kitchen-save">Save kitchen settings</button></div>
@@ -2428,6 +2461,11 @@ One or two sentences about the dish.
         </section>
       </section>`;
     $('#lang').addEventListener('change', (e) => { settings.lang = e.target.value; saveSettings(); toast('Voice language saved'); });
+    $('#plan-groc').addEventListener('change', (e) => {
+      settings.planGroceries = e.target.checked; saveSettings(); e.target.closest('.check').classList.toggle('on', e.target.checked);
+      const n = e.target.checked ? syncPlanGroceries() : 0;
+      toast(e.target.checked ? (n ? `Added ingredients for ${n} planned meal${n === 1 ? '' : 's'}` : 'Planned meals will go on the grocery list') : 'Planned meals won’t be added to the list');
+    });
   }
 
   // ======================================================================
@@ -2436,6 +2474,7 @@ One or two sentences about the dish.
   const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Drinks'];
   const defaultMeal = (r) => { const k = catKey(r.category); return k === 'breakfast' ? 'Breakfast' : k === 'baking' ? 'Dessert' : k === 'drinks' ? 'Drinks' : 'Dinner'; };
   const dayLabel = (key, opts) => { const [y, mo, d] = key.split('-').map(Number); return new Date(y, mo - 1, d).toLocaleDateString(undefined, opts || { weekday: 'long', month: 'short', day: 'numeric' }); };
+  const planGrocNote = (day) => (settings.planGroceries !== false && day >= RK.dateKey(new Date()) ? ' · ingredients on your grocery list' : '');
   function planAdd(day, recipeId, meal) {
     const r = store.byId(recipeId); if (!r) return;
     const items = store.planDay(day).concat({ id: uid(), recipeId, meal: meal || defaultMeal(r) });
@@ -2478,7 +2517,7 @@ One or two sentences about the dish.
           </div>
         </header>
         <div class="row wrap-row plan-actions">
-          <button class="btn primary" data-act="plan-groceries" data-w="${w}" ${count ? '' : 'disabled'}>${icon('i-bag')} Add week to groceries</button>
+          ${settings.planGroceries !== false ? `<a class="btn primary" href="#/groceries">${icon('i-bag')} Grocery list</a><span class="muted small plan-auto">Planned meals add their ingredients to the list automatically.</span>` : `<button class="btn primary" data-act="plan-groceries" data-w="${w}" ${count ? '' : 'disabled'}>${icon('i-bag')} Add week to groceries</button>`}
           <button class="btn ghost" data-act="plan-clear" data-w="${w}" ${count ? '' : 'disabled'}>Clear week</button>
         </div>
         <div class="week">${days.map(dayHtml).join('')}</div>
@@ -2503,7 +2542,7 @@ One or two sentences about the dish.
         const mb = e.target.closest('[data-meal]');
         if (mb) { meal = mb.dataset.meal; $$('[data-meal]', el).forEach((b) => { b.classList.toggle('on', b === mb); b.setAttribute('aria-checked', b === mb); }); return; }
         const row = e.target.closest('.pick-row');
-        if (row) { planAdd(day, row.dataset.rid, meal); sheet.close(true); toast('Added to ' + dayLabel(day, { weekday: 'long' })); if (route.name === 'plan') viewPlan($('#main')); else if (route.name === 'book') viewBook($('#main')); }
+        if (row) { planAdd(day, row.dataset.rid, meal); sheet.close(true); toast('Added to ' + dayLabel(day, { weekday: 'long' }) + planGrocNote(day), planGrocNote(day) ? { label: 'View list', run: () => go('#/groceries') } : undefined); if (route.name === 'plan') viewPlan($('#main')); else if (route.name === 'book') viewBook($('#main')); }
       });
     } });
   }
@@ -2519,7 +2558,7 @@ One or two sentences about the dish.
       const mb = e.target.closest('[data-meal]');
       if (mb) { meal = mb.dataset.meal; $$('[data-meal]', el).forEach((b) => { b.classList.toggle('on', b === mb); b.setAttribute('aria-checked', b === mb); }); return; }
       const db = e.target.closest('[data-day]');
-      if (db) { planAdd(db.dataset.day, r.id, meal); sheet.close(true); toast('Planned for ' + dayLabel(db.dataset.day, { weekday: 'long', month: 'short', day: 'numeric' }), { label: 'View plan', run: () => go('#/plan') }); }
+      if (db) { planAdd(db.dataset.day, r.id, meal); sheet.close(true); toast('Planned for ' + dayLabel(db.dataset.day, { weekday: 'long', month: 'short', day: 'numeric' }) + planGrocNote(db.dataset.day), { label: 'View plan', run: () => go('#/plan') }); }
     }) });
   }
   /** Pick other dishes to cook alongside this one. */
@@ -4258,7 +4297,7 @@ Judge composition, height, color contrast, cleanliness of the rim, portion and h
       case 'staples-reset': settings.staples = null; saveSettings(); pantryCommon = null; viewGroceries($('#main')); break;
       // meal plan
       case 'plan-pick': openPlanPicker(el.dataset.day); break;
-      case 'plan-add-direct': planAdd(el.dataset.day, el.dataset.rid, 'Dinner'); toast('Added ' + (store.byId(el.dataset.rid) || {}).title); viewPlan($('#main')); break;
+      case 'plan-add-direct': planAdd(el.dataset.day, el.dataset.rid, 'Dinner'); toast('Added ' + (store.byId(el.dataset.rid) || {}).title + planGrocNote(el.dataset.day)); viewPlan($('#main')); break;
       case 'plan-remove': {
         const day = el.dataset.day; const before = store.planDay(day);
         store.setPlanDay(day, before.filter((x) => x.id !== el.dataset.pid));
@@ -4437,6 +4476,7 @@ Judge composition, height, color contrast, cleanliness of the rim, portion and h
       else { viewAddChat($('#main'), sharedText); handleParsed(RB.parseText(sharedText)); }
     } else render();
     window.addEventListener('hashchange', navigate);
+    syncPlanGroceries();
     updateBadges();
     timers.renderTray(); if (timers.list.length) { timers.loop(); timers.checkRing(); }
     if (sync.enabled()) sync.run(true);
