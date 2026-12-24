@@ -287,7 +287,7 @@
     book: LS.get(K.book, null), // {title, recipes:[], deleted:{}, meta:{}, seedAt}
     get recipes() { return this.book ? this.book.recipes : []; },
     byId(id) { return this.recipes.find((r) => r.id === id); },
-    meta(id) { return Object.assign({ fav: false, cooked: [], notes: '', rating: 0, photos: [], cover: '', updatedAt: '' }, this.book.meta[id] || {}); },
+    meta(id) { return Object.assign({ fav: false, cooked: [], cooks: [], notes: '', rating: 0, photos: [], cover: '', updatedAt: '' }, this.book.meta[id] || {}); },
     setMeta(id, patch) { this.book.meta[id] = Object.assign({}, this.meta(id), patch, { updatedAt: nowIso() }); this.save(); },
     save() { this.book.updatedAt = nowIso(); LS.set(K.book, this.book); index.dirty = true; sync.schedule(); syncPlanGroceries(); },
     uniqueId(title, except) {
@@ -744,6 +744,8 @@
   function updateBadges() {
     const n = groceries.list.filter((x) => !x.checked).length;
     $$('[data-grocery-count]').forEach((b) => { b.textContent = n; b.hidden = !n; });
+    let j = 0; try { j = journal.wanted().due.length; } catch (e) { /* before the journal is ready */ }
+    $$('[data-journal-count]').forEach((b) => { b.textContent = j; b.hidden = !j; });
   }
 
   // ======================================================================
@@ -756,7 +758,7 @@
     const q = new URLSearchParams(query || '');
     const p = path.split('/').filter(Boolean);
     if (!p.length) return { name: 'book', params: { tag: q.get('tag'), cat: q.get('cat'), q: q.get('q') } };
-    if (p[0] === 'r' && p[1]) return { name: p[2] === 'cook' ? 'cook' : p[2] === 'counter' ? 'counter' : 'recipe', params: { id: p[1], step: q.get('step') } };
+    if (p[0] === 'r' && p[1]) return { name: p[2] === 'cook' ? 'cook' : p[2] === 'counter' ? 'counter' : 'recipe', params: { id: p[1], step: q.get('step'), tab: q.get('tab') } };
     if (p[0] === 'edit' && p[1]) return { name: 'edit', params: { id: p[1] } };
     if (p[0] === 'new') return { name: 'edit', params: { id: null } };
     if (p[0] === 'add') return { name: 'add', params: { mode: p[1] || '' } };
@@ -768,6 +770,7 @@
     if (p[0] === 'collections') return { name: 'collections', params: {} };
     if (p[0] === 'c' && p[1]) return { name: 'collection', params: { cid: p[1] } };
     if (p[0] === 'pantry') return { name: 'pantry', params: {} };
+    if (p[0] === 'journal') return { name: 'journal', params: {} };
     if (p[0] === 'cook' && p[1]) return { name: 'cookmulti', params: { ids: p[1].split(',').filter(Boolean) } };
     return { name: 'book', params: {} };
   }
@@ -801,6 +804,7 @@
       case 'collections': viewCollections(main); break;
       case 'collection': viewCollection(main, route.params.cid); break;
       case 'pantry': viewPantry(main); break;
+      case 'journal': viewJournal(main); break;
       case 'cookmulti': {
         const ids = route.params.ids.filter((id) => store.byId(id));
         if (!ids.length) { go('#/'); return; }
@@ -1042,6 +1046,18 @@
     } else {
       cards.push(`<div class="td-card td-menu empty-card"><p class="eyebrow">${icon('i-calendar')} Today’s menu</p><p class="td-big">Nothing planned yet.</p><div class="td-foot"><button class="btn small" data-act="plan-pick" data-day="${key}">${icon('i-plus')} Plan today</button><a class="linkish" href="#/plan">This week</a></div></div>`);
     }
+    const jw = journal.wanted(), un = journal.unlogged();
+    const short = (r) => r.title.replace(/\s*\(.*\)$/, '');
+    if (jw.due.length) {
+      cards.push(`<div class="td-card td-photos"><p class="eyebrow">${icon('i-camera')} Photos to add</p>${jw.due.slice(0, 3).map((x) => mini(x.r, 'cooked ' + relDays(x.c.at))).join('')}
+        <div class="td-foot"><a class="btn small primary" href="#/journal">${icon('i-camera')} Add photos</a></div></div>`);
+    } else if (un.length) {
+      cards.push(`<div class="td-card td-photos"><p class="eyebrow">${icon('i-flame')} Did you cook it?</p>${un.slice(0, 3).map((x) => mini(x.r, x.day === key ? 'planned today' : 'planned ' + dayLabel(x.day, { weekday: 'long' }))).join('')}
+        <div class="td-foot"><button class="btn small primary" data-act="log-cook" data-id="${esc(un[0].r.id)}" data-day="${un[0].day}">${icon('i-flame')} Log ${esc(short(un[0].r))}</button><a class="linkish" href="#/journal">Journal</a></div></div>`);
+    } else if (jw.recent.length) {
+      cards.push(`<div class="td-card td-photos"><p class="eyebrow">${icon('i-camera')} Your photo wanted</p>${jw.recent.slice(0, 3).map((x) => mini(x.r, 'cooked ' + relDays(x.at))).join('')}
+        <div class="td-foot"><a class="linkish" href="#/journal">Open the journal</a></div></div>`);
+    }
     const lc = LS.get('wrb.lastCook', null);
     if (lc && !lc.done && Date.now() - Date.parse(lc.at) < 18 * 3600000) {
       cards.push(`<div class="td-card td-resume"><p class="eyebrow">${icon('i-play')} Pick up where you left off</p><p class="td-big">${esc(lc.title)}</p><p class="muted small">${esc(lc.label)} · ${esc(relDays(lc.at))}</p>
@@ -1075,6 +1091,7 @@
       <div class="card-art has-img">
         ${artHtml(r, m)}
         <span class="card-glyph">${icon('c-' + ck)}</span>
+        ${journal.flagged().has(r.id) ? `<span class="card-flag" title="Your photo wanted">${icon('i-camera')}</span>` : ''}
       </div>
       <div class="card-body">
         <p class="eyebrow">${esc(r.category || 'Uncategorized')}</p>
@@ -1220,7 +1237,7 @@
   function counterMove(d) {
     const r = store.byId(counter.id); if (!r) return;
     const n = r.steps.reduce((a, g) => a + g.items.length, 0);
-    if (d > 0 && counter.i === n - 1) { toast('That’s the last step. Enjoy!', { label: 'Log as cooked', run: () => { const m = store.meta(r.id); store.setMeta(r.id, { cooked: (m.cooked || []).concat(nowIso()) }); toast('Logged as cooked today'); } }); return; }
+    if (d > 0 && counter.i === n - 1) { toast('That’s the last step. Enjoy!', { label: 'Log this cook', run: () => openLogCook(r) }); return; }
     counter.i = Math.max(0, Math.min(n - 1, counter.i + d));
     viewCounter($('#main'), r.id);
   }
@@ -1244,10 +1261,14 @@
     const nSteps = r.steps.reduce((a, g) => a + g.items.length, 0);
     let stepNo = 0;
     const cooked = m.cooked || [];
-    const tab = rTab.id === r.id ? rTab.tab : 'recipe';
+    const want = route.name === 'recipe' && route.params.id === r.id ? route.params.tab : '';
+    if (want) { route.params.tab = ''; history.replaceState(null, '', '#/r/' + encodeURIComponent(r.id)); }
+    const tab = want || (rTab.id === r.id ? rTab.tab : 'recipe');
     LS.set('wrb.recent', [r.id].concat(LS.get('wrb.recent', []).filter((x) => x !== r.id)).slice(0, 8));
     rTab = { id: r.id, tab };
-    const yoursCount = (m.notes ? 1 : 0) + (m.photos || []).length + (hasStory(m) ? 1 : 0) + (m.runs || []).length + (m.taste || []).length;
+    const yoursCount = (m.notes ? 1 : 0) + (m.photos || []).length + (hasStory(m) ? 1 : 0) + (m.runs || []).length + (m.taste || []).length + (m.cooks || []).length;
+    const lastTweak = (m.cooks || []).filter((c) => c.tweaks).sort((a, b) => b.at.localeCompare(a.at))[0];
+    const photoFlag = journal.flagged().has(r.id);
     main.innerHTML = `<div class="r-split">${sideListHtml(r.id)}
       <article class="recipe wrap" style="--cat:var(--c-${ck})">
         <nav class="crumbs no-print"><a href="#/" class="back">${icon('i-back')} All recipes</a>
@@ -1265,6 +1286,7 @@
               <div><dt>${icon('i-star')}Your rating</dt><dd class="rate" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button role="radio" aria-checked="${m.rating === n}" class="${m.rating >= n ? 'on' : ''}" data-act="rate" data-v="${n}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</dd></div>
             </dl>
             ${r.tags.length ? `<p class="tags">${r.tags.map((t) => `<a class="tag" href="#/?tag=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</p>` : ''}
+            ${photoFlag ? `<button class="photo-flag no-print" data-act="r-tab" data-tab="yours">${icon('i-camera')} Your photo wanted</button>` : ''}
           </div>
           <div class="r-actions no-print">
             ${nSteps ? `<button class="btn primary big cook-cta" data-act="cook">${icon('i-play')} Start cooking</button>` : ''}
@@ -1297,6 +1319,7 @@
           ${[['recipe', 'Recipe', ''], ['better', 'Make it better', ''], ['yours', 'Yours', yoursCount ? String(yoursCount) : '']].map(([k, l, n]) => `<button role="tab" id="tab-${k}" aria-controls="pane-${k}" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-act="r-tab" data-tab="${k}">${l}${n ? `<i>${n}</i>` : ''}</button>`).join('')}
         </nav>
         <div class="r-pane" id="pane-recipe" role="tabpanel" aria-labelledby="tab-recipe" ${tab === 'recipe' ? '' : 'hidden'}>
+        ${lastTweak ? `<aside class="tweak-note no-print">${icon('i-history')}<div><b>From your last cook</b> <small>${esc(fmtDate(lastTweak.at, { month: 'short', day: 'numeric' }))}</small><p>${esc(lastTweak.tweaks)}</p></div><button class="linkish" data-act="r-tab" data-tab="yours">Journal</button></aside>` : ''}
 
         <div class="r-body ${r.ingredients.length ? '' : 'no-ing'}">
           ${r.ingredients.length ? `<aside class="ing-col">
@@ -1344,15 +1367,14 @@
           ${pairingHtml(r)}
         </div>
         <div class="r-pane pane-narrow" id="pane-yours" role="tabpanel" aria-labelledby="tab-yours" ${tab === 'yours' ? '' : 'hidden'}>
+            ${journalPanelHtml(r)}
             <section class="panel mine no-print">
-              <div class="panel-head"><h2>My notes &amp; photos</h2><button class="btn small ghost" data-act="ask-claude">${icon('i-sparkle')} Ask Claude</button></div>
-              <textarea id="my-notes" rows="3" placeholder="Tweaks, what worked, what to try next time…">${esc(m.notes || '')}</textarea>
+              <div class="panel-head"><h2>Gallery &amp; notes</h2><button class="btn small ghost" data-act="ask-claude">${icon('i-sparkle')} Ask Claude</button></div>
+              <textarea id="my-notes" rows="3" placeholder="Standing notes for this recipe: substitutions, where to buy things, what to try next…">${esc(m.notes || '')}</textarea>
               <div class="row between">
                 <span class="muted small" id="notes-status">${m.notes ? 'Saved' : 'Saves automatically'}</span>
-                <button class="btn small" data-act="mark-cooked">${icon('i-flame')} I cooked this today</button>
               </div>
               ${photosHtml(r, m)}
-              ${cooked.length ? `<p class="cook-log">${icon('i-flame')} Cooked ${cooked.length}×: ${cooked.slice(-6).reverse().map((d) => esc(fmtDate(d))).join(' · ')}${cooked.length > 6 ? ' …' : ''} <button class="linkish" data-act="unmark-cooked">undo last</button></p>` : ''}
             </section>
             ${tasteHistoryHtml(m)}
             ${practiceLogHtml(r, m)}
@@ -1722,7 +1744,7 @@ ${q}`;
           ${r.notes.length || r.extras.length ? `<div class="done-notes">${r.notes.map((n) => `<p>${inlineMd(n)}</p>`).join('')}${r.extras.map((e) => `<h3>${esc(e.title)}</h3>${blockMd(e.body)}`).join('')}</div>` : ''}
           <div class="row center wrap-row">
             ${nextDish >= 0 ? `<button class="btn primary big" data-act="cook-dish" data-k="${nextDish}">Next dish: ${esc(this.multi.sessions[nextDish].r.title.replace(/\s*\(.*\)$/, ''))} ${icon('i-right')}</button>` : ''}
-            ${today ? `<span class="pill">${icon('i-flame')} Logged as cooked today</span>` : `<button class="btn ${nextDish >= 0 ? '' : 'primary'} big" data-act="mark-cooked">${icon('i-flame')} Log that I cooked this</button>`}
+            ${today ? `<span class="pill">${icon('i-flame')} Logged today</span>` : `<button class="btn ${nextDish >= 0 ? '' : 'primary'} big" data-act="log-cook">${icon('i-flame')} Log this cook</button>`}
             <label class="btn big">${icon('i-camera')} Add a photo<input type="file" accept="image/*" data-act="add-photo" data-id="${esc(r.id)}" hidden></label>
             <button class="btn big ghost" data-act="cook-close">${this.multi ? 'Finish cooking' : 'Back to recipe'}</button>
           </div>
@@ -3145,12 +3167,271 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
       const ids = [];
       for (const f of files) ids.push(await photos.put(f));
       const m = store.meta(rid);
-      const patch = { photos: (m.photos || []).concat(ids) };
-      if (!m.cover && !r.image) patch.cover = ids[0];
+      const patch = journal.photoPatch(m, ids);
       store.setMeta(rid, patch);
-      toast(ids.length > 1 ? `${ids.length} photos added` : 'Photo added', !patch.cover ? { label: 'Make cover', run: () => { store.setMeta(rid, { cover: ids[0] }); if (route.name === 'recipe') viewRecipe($('#main'), rid); } } : null);
-      if (cook.state) cook.renderStage(0); else if (route.name === 'recipe') viewRecipe($('#main'), rid);
+      toast((ids.length > 1 ? `${ids.length} photos added` : 'Photo added') + (patch.cover ? ' · it’s the new cover' : ''),
+        patch.cover ? { label: 'Undo cover', run: () => { store.setMeta(rid, { cover: m.cover || '' }); refreshAfterJournal(rid); } } : { label: 'Make cover', run: () => { store.setMeta(rid, { cover: ids[0] }); refreshAfterJournal(rid); } });
+      refreshAfterJournal(rid);
     } catch (e) { toast('Couldn’t save that photo on this device'); }
+  }
+
+  // ======================================================================
+  // Cook journal. Every cook is logged with how it went, what changed and its photos.
+  // Photos from cooks fill the recipe's gallery, and the first photo of yours becomes
+  // the cover. Recipes cooked lately or planned soon that have no photo of yours are
+  // flagged, and a cook logged without photos can ask for them later.
+  // ======================================================================
+  const journal = {
+    /** A recipe's cooks, newest first. Older "cooked" dates with no journal entry show as plain entries. */
+    cooks(id) {
+      const m = store.meta(id);
+      const list = (m.cooks || []).slice();
+      const days = new Set(list.map((c) => RK.dateKey(new Date(c.at))));
+      (m.cooked || []).forEach((d) => { const k = RK.dateKey(new Date(d)); if (!days.has(k)) { list.push({ id: 'legacy-' + d, at: d, legacy: true, photos: [] }); days.add(k); } });
+      return list.sort((a, b) => b.at.localeCompare(a.at));
+    },
+    ownCover(id) { const m = store.meta(id); return !!(m.cover && (m.photos || []).includes(m.cover)); },
+    needsPhoto(id) { return store.meta(id).photoWanted !== false && !this.ownCover(id); },
+    /** Add photos to the gallery; the first photo of yours replaces a stock or empty cover. */
+    photoPatch(m, ids) {
+      const patch = { photos: (m.photos || []).concat(ids) };
+      if (!(m.cover && (m.photos || []).includes(m.cover))) patch.cover = ids[0];
+      return patch;
+    },
+    async log(r, entry, files) {
+      const ids = [];
+      for (const f of files || []) ids.push(await photos.put(f));
+      const m = store.meta(r.id);
+      const c = { id: uid(), at: entry.at, rating: entry.rating || 0, notes: entry.notes || '', tweaks: entry.tweaks || '', photos: ids, photoDue: ids.length ? '' : entry.photoDue || '' };
+      const patch = { cooks: (m.cooks || []).concat(c), cooked: (m.cooked || []).concat(entry.at).sort() };
+      if (entry.rating) patch.rating = entry.rating;
+      if (ids.length) Object.assign(patch, this.photoPatch(m, ids));
+      store.setMeta(r.id, patch);
+      return { cook: c, coverSet: !!patch.cover, prevCover: m.cover };
+    },
+    async addPhotos(r, cookId, files) {
+      const ids = [];
+      for (const f of files) ids.push(await photos.put(f));
+      const m = store.meta(r.id);
+      const patch = this.photoPatch(m, ids);
+      if (cookId) patch.cooks = (m.cooks || []).map((c) => (c.id === cookId ? Object.assign({}, c, { photos: (c.photos || []).concat(ids), photoDue: '' }) : c));
+      store.setMeta(r.id, patch);
+      return { n: ids.length, coverSet: !!patch.cover, prevCover: m.cover };
+    },
+    update(id, cookId, p) {
+      const m = store.meta(id);
+      const old = (m.cooks || []).find((c) => c.id === cookId); if (!old) return;
+      const patch = { cooks: m.cooks.map((c) => (c.id === cookId ? Object.assign({}, c, p) : c)) };
+      if (p.at && p.at !== old.at) { const cooked = (m.cooked || []).slice(); const i = cooked.lastIndexOf(old.at); if (i >= 0) cooked[i] = p.at; patch.cooked = cooked.sort(); }
+      store.setMeta(id, patch);
+    },
+    remove(id, cookId) {
+      const m = store.meta(id);
+      const c = (m.cooks || []).find((x) => x.id === cookId); if (!c) return;
+      const cooked = (m.cooked || []).slice(); const i = cooked.lastIndexOf(c.at); if (i >= 0) cooked.splice(i, 1);
+      store.setMeta(id, { cooks: m.cooks.filter((x) => x.id !== cookId), cooked });
+    },
+    /** What wants a photo: cooks whose photo reminder is due, recipes cooked in the last 45 days, and
+        meals planned for the next 14 days, each without a photo of yours. */
+    wanted() {
+      const now = Date.now(), due = [], recent = [], upcoming = [], seen = new Set();
+      store.recipes.forEach((r) => {
+        const m = store.meta(r.id);
+        (m.cooks || []).forEach((c) => { if (c.photoDue && !(c.photos || []).length && Date.parse(c.photoDue) <= now) due.push({ r, c }); });
+        if (!this.needsPhoto(r.id)) return;
+        const last = (m.cooked || []).slice(-1)[0];
+        if (last && now - Date.parse(last) < 45 * 864e5) { recent.push({ r, at: last }); seen.add(r.id); }
+      });
+      const d0 = new Date();
+      for (let i = 0; i < 14; i++) {
+        const d = new Date(d0); d.setDate(d0.getDate() + i); const k = RK.dateKey(d);
+        store.planDay(k).forEach((it) => { const r = store.byId(it.recipeId); if (r && !seen.has(r.id) && this.needsPhoto(r.id)) { upcoming.push({ r, day: k }); seen.add(r.id); } });
+      }
+      recent.sort((a, b) => b.at.localeCompare(a.at));
+      due.sort((a, b) => b.c.at.localeCompare(a.c.at));
+      return { due, recent, upcoming };
+    },
+    /** Recipe ids flagged for a photo (cooked lately or planned soon), cached per save. */
+    flagged() {
+      const key = store.book.updatedAt + RK.dateKey(new Date());
+      if (this._fk !== key) { const w = this.wanted(); this._f = new Set(w.recent.concat(w.upcoming).map((x) => x.r.id)); this._fk = key; }
+      return this._f;
+    },
+    /** Meals planned for the last three days, today included, that weren't logged as cooked. */
+    unlogged() {
+      const skip = new Set(LS.get('wrb.journalSkip', [])), out = [], now = new Date();
+      for (let i = 2; i >= 0; i--) {
+        const d = new Date(now); d.setDate(now.getDate() - i); const k = RK.dateKey(d);
+        store.planDay(k).forEach((it) => {
+          const r = store.byId(it.recipeId); if (!r || skip.has(it.id)) return;
+          if ((store.meta(r.id).cooked || []).some((x) => RK.dateKey(new Date(x)) >= k)) return;
+          out.push({ r, day: k, pid: it.id });
+        });
+      }
+      return out;
+    },
+  };
+  const starsHtmlSm = (n) => (n ? `<span class="stars sm" aria-label="${n} of 5 stars">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>` : '');
+  /** When a photo reminder should go off: in an hour, tonight at 8, or tomorrow at 9. */
+  function reminderTime(kind) {
+    const d = new Date();
+    if (kind === '1h') return new Date(Date.now() + 3600e3).toISOString();
+    if (kind === 'tonight') { d.setHours(20, 0, 0, 0); if (d <= new Date()) return new Date(Date.now() + 3600e3).toISOString(); return d.toISOString(); }
+    if (kind === 'morning') { d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d.toISOString(); }
+    return '';
+  }
+  /** Log a new cook, or edit one (opts.cook). */
+  function openLogCook(r, opts) {
+    opts = opts || {};
+    const c = opts.cook || null;
+    let rating = c ? c.rating || 0 : store.meta(r.id).rating || 0;
+    const files = [];
+    const todayKey = RK.dateKey(new Date());
+    const dayVal = c ? RK.dateKey(new Date(c.at)) : opts.day || todayKey;
+    sheet.open({ title: c ? 'Edit cook' : 'Log a cook', cls: 'log-cook', body: `
+      <p class="lc-title">${esc(r.title)}</p>
+      <div class="lc-grid">
+        <label class="field"><span>When</span><input type="date" id="lc-date" value="${dayVal}" max="${todayKey}"></label>
+        <div class="field"><span>How was it?</span><div class="rate lc-rate" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" data-v="${n}" class="${rating >= n ? 'on' : ''}" aria-checked="${rating === n}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div></div>
+      </div>
+      <label class="field"><span>Notes <small>how it went, who you cooked for</small></span><textarea id="lc-notes" rows="2" placeholder="Made it for Sunday dinner. Everyone went back for seconds.">${esc(c ? c.notes || '' : '')}</textarea></label>
+      <label class="field"><span>Changes &amp; tweaks <small>what you changed, or will next time</small></span><textarea id="lc-tweaks" rows="2" placeholder="Half the chili; 5 more minutes in the oven; double the sauce">${esc(c ? c.tweaks || '' : '')}</textarea></label>
+      ${c ? '' : `<div class="field"><span>Photos</span><div class="lc-photos"><label class="ph-add">${icon('i-camera')}<span>Add photos</span><input type="file" accept="image/*" multiple id="lc-files" hidden></label></div></div>
+      <label class="field lc-remind"><span>No photos yet? Remind me</span><select id="lc-remind"><option value="">Don’t remind me</option><option value="1h">In an hour</option><option value="tonight" selected>Tonight at 8</option><option value="morning">Tomorrow morning</option></select></label>`}
+      <div class="row end"><button class="btn primary" data-lc-save>${c ? 'Save changes' : `${icon('i-flame')} Log cook`}</button></div>`,
+    onMount: (el) => {
+      const rate = $('.lc-rate', el);
+      rate.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-v]'); if (!b) return;
+        rating = +b.dataset.v === rating ? 0 : +b.dataset.v;
+        $$('[data-v]', rate).forEach((x) => { x.classList.toggle('on', rating >= +x.dataset.v); x.setAttribute('aria-checked', rating === +x.dataset.v); });
+      });
+      const fin = $('#lc-files', el);
+      if (fin) fin.addEventListener('change', () => {
+        Array.from(fin.files).forEach((f) => { files.push(f); const img = document.createElement('img'); img.src = URL.createObjectURL(f); img.alt = ''; $('.lc-photos', el).insertBefore(img, $('.lc-photos .ph-add', el)); });
+        fin.value = '';
+        const rm = $('.lc-remind', el); if (rm) rm.hidden = files.length > 0;
+      });
+      $('[data-lc-save]', el).addEventListener('click', async (e) => {
+        const btn = e.currentTarget; btn.disabled = true;
+        const day = $('#lc-date', el).value || todayKey;
+        const at = day === todayKey ? nowIso() : new Date(day + 'T19:00:00').toISOString();
+        const notes = $('#lc-notes', el).value.trim(), tweaks = $('#lc-tweaks', el).value.trim();
+        try {
+          if (c) {
+            journal.update(r.id, c.id, { at: day === RK.dateKey(new Date(c.at)) ? c.at : at, rating, notes, tweaks });
+            if (rating) store.setMeta(r.id, { rating });
+            sheet.close(true); toast('Cook updated');
+          } else {
+            const remind = files.length ? '' : ($('#lc-remind', el) || {}).value || '';
+            if (remind && 'Notification' in window && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (err) { /* */ } }
+            toast(files.length ? 'Saving your photos…' : 'Logging…');
+            const res = await journal.log(r, { at, rating, notes, tweaks, photoDue: reminderTime(remind) }, files);
+            sheet.close(true);
+            const msg = res.coverSet ? 'Cook logged · your photo is the new cover' : remind ? `Cook logged · photo reminder ${remind === 'morning' ? 'tomorrow morning' : remind === '1h' ? 'in an hour' : 'tonight'}` : 'Cook logged';
+            toast(msg, res.coverSet ? { label: 'Undo cover', run: () => { store.setMeta(r.id, { cover: res.prevCover || '' }); refreshAfterJournal(r.id); } } : undefined);
+          }
+          refreshAfterJournal(r.id);
+        } catch (err) { btn.disabled = false; toast('Couldn’t save that on this device'); }
+      });
+    } });
+  }
+  function refreshAfterJournal(id) {
+    updateBadges();
+    if (cook.state) cook.renderStage(0);
+    else if (route.name === 'recipe' && route.params.id === id) viewRecipe($('#main'), id);
+    else if (route.name === 'journal') viewJournal($('#main'));
+    else if (route.name === 'book') viewBook($('#main'));
+  }
+  async function addCookPhotos(rid, cookId, files) {
+    const r = store.byId(rid); if (!r || !files.length) return;
+    toast('Saving photo…');
+    try {
+      const res = await journal.addPhotos(r, cookId, files);
+      toast(res.coverSet ? `${res.n > 1 ? res.n + ' photos added' : 'Photo added'} · it’s the new cover` : res.n > 1 ? `${res.n} photos added` : 'Photo added',
+        res.coverSet ? { label: 'Undo cover', run: () => { store.setMeta(rid, { cover: res.prevCover || '' }); refreshAfterJournal(rid); } } : undefined);
+      refreshAfterJournal(rid);
+    } catch (e) { toast('Couldn’t save that photo on this device'); }
+  }
+  /** Photo reminders: due ones show on the Today panel and the Journal, and as a device notification
+      when the app is open or next opened (a static site can't wake a closed app). */
+  const photoReminders = {
+    check() {
+      try {
+        const due = journal.wanted().due;
+        updateBadges();
+        if (!due.length || !('Notification' in window) || Notification.permission !== 'granted') return;
+        const sent = new Set(LS.get('wrb.photoNotified', []));
+        const fresh = due.filter((x) => !sent.has(x.c.id));
+        if (!fresh.length) return;
+        fresh.forEach((x) => sent.add(x.c.id)); LS.set('wrb.photoNotified', [...sent].slice(-200));
+        const title = fresh.length === 1 ? `Add a photo of your ${fresh[0].r.title.replace(/\s*\(.*\)$/, '')}` : `${fresh.length} cooks are waiting for photos`;
+        const body = fresh.length === 1 ? `You cooked it ${relDays(fresh[0].c.at)}. Tap to add it to the gallery.` : fresh.slice(0, 3).map((x) => x.r.title.replace(/\s*\(.*\)$/, '')).join(', ');
+        const url = fresh.length === 1 ? '#/r/' + encodeURIComponent(fresh[0].r.id) + '?tab=yours' : '#/journal';
+        const opts = { body, icon: 'icon-192.png', badge: 'brand/icons/favicon-32.png', tag: 'wd-photos', data: { url } };
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then((reg) => reg.showNotification(title, opts)).catch(() => {});
+        else { const n = new Notification(title, opts); n.onclick = () => { window.focus(); go(url); n.close(); }; }
+      } catch (e) { /* notifications are best effort */ }
+    },
+    start() {
+      this.check();
+      setInterval(() => this.check(), 60000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) this.check(); });
+      if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.go) go(e.data.go); });
+    },
+  };
+  function cookEntryHtml(r, c, withTitle) {
+    const ph = c.photos || [];
+    return `<li class="cook-entry ${c.legacy ? 'legacy' : ''}">
+      <div class="ce-head">${withTitle ? `<a class="ce-recipe" href="#/r/${encodeURIComponent(r.id)}?tab=yours">${esc(r.title)}</a>` : ''}<b>${esc(fmtDate(c.at, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }))}</b>${starsHtmlSm(c.rating)}
+        ${c.legacy ? '<small class="muted">logged as cooked</small>' : `<span class="ce-tools"><button class="icon-btn" data-act="cook-edit" data-id="${esc(r.id)}" data-cid="${esc(c.id)}" aria-label="Edit this cook">${icon('i-pencil')}</button><button class="icon-btn" data-act="cook-del" data-id="${esc(r.id)}" data-cid="${esc(c.id)}" aria-label="Delete this cook">${icon('i-trash')}</button></span>`}</div>
+      ${c.notes ? `<p class="ce-notes">${esc(c.notes)}</p>` : ''}
+      ${c.tweaks ? `<p class="ce-tweak"><b>Tweaks</b> ${esc(c.tweaks)}</p>` : ''}
+      ${c.legacy ? '' : `<div class="ce-photos">${ph.map((id) => `<button class="ph" data-act="photo-view" data-pid="${esc(id)}" aria-label="View photo"><img data-photo="${esc(id)}" alt=""></button>`).join('')}
+        <label class="ph-add sm">${icon('i-camera')}<span>${ph.length ? 'More' : 'Add photos'}</span><input type="file" accept="image/*" multiple data-act="cook-photo" data-id="${esc(r.id)}" data-cid="${esc(c.id)}" hidden></label>
+        ${!ph.length && c.photoDue ? `<small class="ce-due">${Date.parse(c.photoDue) <= Date.now() ? 'photo reminder due' : 'reminder ' + esc(new Date(c.photoDue).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}</small>` : ''}</div>`}
+    </li>`;
+  }
+  function journalPanelHtml(r) {
+    const cooks = journal.cooks(r.id);
+    const flag = journal.needsPhoto(r.id);
+    return `<section class="panel journal-panel no-print">
+      <div class="panel-head"><h2>Cook journal</h2><button class="btn small primary" data-act="log-cook">${icon('i-flame')} Log a cook</button></div>
+      ${flag ? `<p class="photo-want">${icon('i-camera')} No photo of yours yet. Add one when you log a cook and it becomes the cover.</p>` : ''}
+      ${cooks.length ? `<ol class="cook-timeline">${cooks.map((c) => cookEntryHtml(r, c)).join('')}</ol>` : '<p class="muted small">Each time you make this, log how it went, what you changed and a photo. It builds up here, cook by cook.</p>'}
+    </section>`;
+  }
+  function viewJournal(main) {
+    const w = journal.wanted();
+    const un = journal.unlogged();
+    const all = [];
+    store.recipes.forEach((r) => journal.cooks(r.id).forEach((c) => all.push({ r, c })));
+    all.sort((a, b) => b.c.at.localeCompare(a.c.at));
+    const gallery = [];
+    store.recipes.forEach((r) => { const m = store.meta(r.id); (m.photos || []).forEach((id) => gallery.push({ r, id, cover: m.cover === id })); });
+    gallery.sort((a, b) => b.id.localeCompare(a.id));
+    const row = (r, ctx, extra) => `<li class="jw-row"><a href="#/r/${encodeURIComponent(r.id)}?tab=yours" class="jw-art">${artHtml(r, store.meta(r.id), 'mini')}</a>
+      <div class="jw-txt"><a href="#/r/${encodeURIComponent(r.id)}?tab=yours"><b>${esc(r.title)}</b></a><small>${esc(ctx)}</small></div>
+      <div class="jw-act">${extra}</div></li>`;
+    const dayName = (k) => { const [y, mo, d] = k.split('-').map(Number); return new Date(y, mo - 1, d).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }); };
+    const wantN = w.due.length + w.recent.length + w.upcoming.length;
+    main.innerHTML = `<section class="wrap journal">
+      ${pageHead('Cook journal', 'Your cooks &amp; photos', `${all.length} cook${all.length === 1 ? '' : 's'} logged · ${gallery.length} photo${gallery.length === 1 ? '' : 's'} of yours`)}
+      ${w.due.length ? `<section class="panel jw due"><h2>${icon('i-camera')} Photos to add</h2><p class="muted small">You asked for a reminder on these cooks.</p><ul class="jw-list">${w.due.map((x) => row(x.r, 'cooked ' + relDays(x.c.at), `<label class="btn small primary">${icon('i-camera')} Add photo<input type="file" accept="image/*" multiple data-act="cook-photo" data-id="${esc(x.r.id)}" data-cid="${esc(x.c.id)}" hidden></label><button class="linkish" data-act="cook-remind-off" data-id="${esc(x.r.id)}" data-cid="${esc(x.c.id)}">Skip</button>`)).join('')}</ul></section>` : ''}
+      ${un.length ? `<section class="panel jw"><h2>${icon('i-flame')} Did you cook it?</h2><p class="muted small">Planned, but not logged yet.</p><ul class="jw-list">${un.map((x) => row(x.r, 'planned ' + dayName(x.day), `<button class="btn small primary" data-act="log-cook" data-id="${esc(x.r.id)}" data-day="${x.day}">Log it</button><button class="linkish" data-act="journal-skip" data-pid="${esc(x.pid)}">Didn’t make it</button>`)).join('')}</ul></section>` : ''}
+      <section class="panel jw"><h2>${icon('i-image')} Your photo wanted</h2>
+        <p class="muted small">Recipes you’ve cooked lately or have planned that don’t have a photo of yours yet. Your first photo becomes the cover.</p>
+        ${w.recent.length || w.upcoming.length ? `<ul class="jw-list">${w.recent.map((x) => row(x.r, 'cooked ' + relDays(x.at), `<label class="btn small">${icon('i-camera')} Add photo<input type="file" accept="image/*" multiple data-act="add-photo" data-id="${esc(x.r.id)}" hidden></label><button class="linkish" data-act="photo-unwant" data-id="${esc(x.r.id)}">Not needed</button>`)).join('')}${w.upcoming.map((x) => row(x.r, 'planned ' + dayName(x.day) + ' · snap it when you cook', `<button class="linkish" data-act="photo-unwant" data-id="${esc(x.r.id)}">Not needed</button>`)).join('')}</ul>` : `<p class="empty-note">${wantN ? '' : 'Nothing waiting. Plan or log a cook and recipes that need a photo of yours show up here.'}</p>`}
+      </section>
+      <section class="panel jw"><div class="panel-head"><h2>${icon('i-history')} Recent cooks</h2></div>
+        ${all.length ? `<ol class="cook-timeline">${all.slice(0, 40).map((x) => cookEntryHtml(x.r, x.c, true)).join('')}</ol>` : '<p class="muted small">No cooks logged yet. Open any recipe and choose <b>Log a cook</b>, or finish cooking mode and log it there.</p>'}
+      </section>
+      <section class="panel jw"><h2>${icon('i-camera')} Gallery</h2>
+        ${gallery.length ? `<div class="jw-gallery">${gallery.map((g) => `<figure class="${g.cover ? 'is-cover' : ''}"><button class="ph" data-act="photo-view" data-pid="${esc(g.id)}" aria-label="View photo"><img data-photo="${esc(g.id)}" alt=""></button><figcaption><a href="#/r/${encodeURIComponent(g.r.id)}?tab=yours">${esc(g.r.title.replace(/\s*\(.*\)$/, ''))}</a>${g.cover ? '<small>cover</small>' : ''}</figcaption></figure>`).join('')}</div>` : '<p class="muted small">Photos you add to cooks and recipes collect here.</p>'}
+      </section>
+      ${brandSign()}
+    </section>`;
+    hydratePhotos(main);
   }
 
   // ======================================================================
@@ -3852,6 +4133,7 @@ Judge composition, height, color contrast, cleanliness of the rim, portion and h
       ['Plan tonight’s dinner', 'i-calendar', () => openPlanPicker(today), 'plan meal today dinner'],
       ['This week’s meal plan', 'i-calendar', () => go('#/plan'), 'plan week calendar'],
       ['Groceries', 'i-bag', () => go('#/groceries'), 'shopping list grocery'],
+      ['Cook journal & photos', 'i-camera', () => go('#/journal'), 'journal cooks log photos gallery tweaks'],
       ['What can I make?', 'i-basket', () => go('#/pantry'), 'pantry fridge ingredients have'],
       ['Leftovers to use up', 'i-clock', () => go('#/pantry'), 'leftovers use soon'],
       ['Collections', 'i-grid', () => go('#/collections'), 'menus occasion'],
@@ -4104,14 +4386,24 @@ Judge composition, height, color contrast, cleanliness of the rim, portion and h
       case 'timer-remove': timers.remove(el.dataset.tid); break;
       case 'timer-dismiss': timers.remove(el.dataset.tid); break;
       case 'grocery-add': if (r) { groceries.addRecipe(r, getScale(r.id)); toast(`Added ${r.ingredients.reduce((a, g) => a + g.items.length, 0)} items to groceries`, { label: 'View list', run: () => go('#/groceries') }); $$('[data-act="grocery-add"]').forEach((b) => { b.classList.add('on'); const lb = $('.act-lb', b); if (lb) lb.textContent = 'On list'; }); } break;
-      case 'mark-cooked': {
-        const id = cook.state ? cook.state.r.id : rid;
-        const m = store.meta(id);
-        store.setMeta(id, { cooked: (m.cooked || []).concat(nowIso()) });
-        toast('Nice! Logged as cooked today', { label: 'Undo', run: () => { const mm = store.meta(id); store.setMeta(id, { cooked: mm.cooked.slice(0, -1) }); if (!cook.state) viewRecipe($('#main'), id); else cook.renderStage(0); } });
+      case 'mark-cooked':
+      case 'log-cook': {
+        const id = el.dataset.id || (cook.state ? cook.state.r.id : rid);
         $$('details.menu[open]').forEach((d) => { d.open = false; });
-        if (cook.state) cook.renderStage(0); else viewRecipe($('#main'), id);
+        const rr = store.byId(id); if (rr) openLogCook(rr, { day: el.dataset.day });
         break;
+      }
+      case 'cook-edit': { const rr = store.byId(el.dataset.id); const c = rr && (store.meta(rr.id).cooks || []).find((x) => x.id === el.dataset.cid); if (c) openLogCook(rr, { cook: c }); break; }
+      case 'cook-del': {
+        if (!(await ask('Delete this cook from the journal? Its photos stay in the gallery.', { ok: 'Delete', danger: true }))) break;
+        journal.remove(el.dataset.id, el.dataset.cid); refreshAfterJournal(el.dataset.id); break;
+      }
+      case 'cook-remind-off': journal.update(el.dataset.id, el.dataset.cid, { photoDue: '' }); refreshAfterJournal(el.dataset.id); break;
+      case 'journal-skip': LS.set('wrb.journalSkip', LS.get('wrb.journalSkip', []).concat(el.dataset.pid).slice(-300)); refreshAfterJournal(''); if (route.name === 'book') viewBook($('#main')); break;
+      case 'photo-unwant': {
+        const id = el.dataset.id || rid; store.setMeta(id, { photoWanted: false });
+        toast('Won’t ask for a photo of this one', { label: 'Undo', run: () => { store.setMeta(id, { photoWanted: true }); refreshAfterJournal(id); } });
+        refreshAfterJournal(id); break;
       }
       case 'unmark-cooked': { const m = store.meta(rid); store.setMeta(rid, { cooked: (m.cooked || []).slice(0, -1) }); viewRecipe($('#main'), rid); break; }
       case 'share': if (r) openShare(r); break;
@@ -4163,7 +4455,7 @@ Judge composition, height, color contrast, cleanliness of the rim, portion and h
       case 'photo-del': {
         if (!(await ask('Delete this photo from this device?', { ok: 'Delete', danger: true }))) break;
         const pid = el.dataset.pid; const m = store.meta(rid);
-        store.setMeta(rid, { photos: (m.photos || []).filter((x) => x !== pid), cover: m.cover === pid ? '' : m.cover });
+        store.setMeta(rid, { photos: (m.photos || []).filter((x) => x !== pid), cover: m.cover === pid ? '' : m.cover, cooks: (m.cooks || []).map((c) => ((c.photos || []).includes(pid) ? Object.assign({}, c, { photos: c.photos.filter((x) => x !== pid) }) : c)) });
         await photos.del(pid); viewRecipe($('#main'), rid); break;
       }
       case 'copy-md': copyText(RB.toMarkdown(r), 'Recipe copied as text'); el.closest('details').open = false; break;
@@ -4378,6 +4670,7 @@ Judge composition, height, color contrast, cleanliness of the rim, portion and h
     const el = e.target;
     if (el.matches('[data-act="import-file"]') && el.files && el.files[0]) { importFile(el.files[0]); el.value = ''; }
     if (el.matches('[data-act="add-photo"]') && el.files && el.files.length) { addPhotos(el.dataset.id || route.params.id, Array.from(el.files)); el.value = ''; }
+    if (el.matches('[data-act="cook-photo"]') && el.files && el.files.length) { addCookPhotos(el.dataset.id, el.dataset.cid, Array.from(el.files)); el.value = ''; }
     if (el.matches('[data-act="photo-recipe"]') && el.files && el.files.length) { photoToRecipe(Array.from(el.files).slice(0, 4)); el.value = ''; }
     if (el.matches('[data-act="plate-check-cook"]') && el.files && el.files[0]) { const rr = store.byId(el.dataset.id); if (rr) checkPlate(rr, el.files[0]); el.value = ''; }
     if (el.matches('[data-act="plate-check"]') && el.files && el.files[0]) { const rr = store.byId(route.params.id); if (rr) checkPlate(rr, el.files[0]); el.value = ''; }
@@ -4483,6 +4776,7 @@ Judge composition, height, color contrast, cleanliness of the rim, portion and h
     window.addEventListener('hashchange', navigate);
     syncPlanGroceries();
     updateBadges();
+    photoReminders.start();
     timers.renderTray(); if (timers.list.length) { timers.loop(); timers.checkRing(); }
     if (sync.enabled()) sync.run(true);
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

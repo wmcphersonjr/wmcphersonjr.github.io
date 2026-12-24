@@ -1,5 +1,5 @@
 /* Offline support: app shell cache-first, recipe data network-first. */
-const VERSION = 'wrb-v10';
+const VERSION = 'wrb-v11';
 const SHELL = ['./', 'index.html', 'app.css', 'js/parse.js', 'js/kitchen.js', 'js/tips.js', 'js/app.js', 'icon.svg', 'icon-192.png', 'manifest.webmanifest', 'data/recipes.json',
   'fonts/cormorant-garamond.woff2', 'fonts/cormorant-garamond-italic.woff2', 'fonts/jost.woff2', 'brand/icons/favicon.svg', 'brand/logos/svg/waynesdays-wordmark-signed-green.svg'];
 
@@ -27,4 +27,15 @@ self.addEventListener('fetch', (e) => {
     if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
     return res;
   })));
+});
+
+// photo reminders: tapping the notification opens the app on that recipe or the journal
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const go = (e.notification.data && e.notification.data.url) || '#/journal';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    const c = list[0];
+    if (c) { c.postMessage({ go }); return c.focus(); }
+    return self.clients.openWindow('./' + go);
+  }));
 });
