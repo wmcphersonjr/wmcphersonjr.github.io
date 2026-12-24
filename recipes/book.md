@@ -12,7 +12,7 @@ Every recipe pulled from past chats, compiled in one place. Grouped by category.
 
 **Baking and Sweets:** Sugar Moon Espresso Cornflake Cookies (Copycat) · Bakery Cookie Skillet · Soft and Chewy Oatmeal Chocolate Chip Cookies · Pan de Muerto · Latino Foodie Pan de Muerto · Gingerbread Latte Cookies · Chocolate Soufflés · Conchas · Peach Cobbler · Warm Sweet Potato-Apple Pone · Strawberry Shortcake · London Fog Loaf Cake · Homemade Cinnamon Rolls · Kevin Gillespie's Warm Banana Pudding with Meringue · Jamaican Banana Fritters · Jamaican Sweet Potato Pudding · Mango Sticky Rice (Khao Neaw Ma-Muang)
 
-**Mains:** Jamaican Brown Stew Oxtail (5 lb Practice Batch + Competition Plating) · Jerk Spiced Duck Tacos (Bon Appétit) · Mexican Style Flank Steak Tacos · Short Rib Bulgogi · Thai Red Curry with Chicken · Thai Green Curry with Chicken · Khao Pad (Thai Fried Rice) · Nigerian Red Stew · Nonna Style Turkey Meatballs · Creamy Lemon Pesto Pasta · Oxtail and Butter Beans · Birria de Res (Beef Birria) · Quesabirria Tacos · Stew Peas and Spinners · Spicy Red Pesto Pasta · Ricotta Pasta Alla Vodka · Pasta Alla Norma Sorta · Grilled Cheese With Apples and Apple Butter · Golden Krust Jamaican Oxtail Stew · Roast Chicken With Maple Butter and Rosemary · Smoked Mackerel Rundown · Peruvian Roasted Chicken With Spicy Cilantro Sauce · Peruvian Pork Stew With Chiles, Lime and Apples · Closed On Sunday Chicken Sandwich · Crack Fried Rice · Brown Stew Chicken · Gochujang Chicken and Rice · Brown Rice and Kabocha Squash Bowl (Lula Cafe Style) · Panang Curry with Chicken (Gaeng Panang Gai) · Pineapple Fried Rice (Khao Pad Sapparot) · Stir-Fried Chicken with Hot Basil (Gai Pad Ka Prao) · Butter Chicken · Cajun Honey Butter Chicken with Crispy Smashed Potatoes · Thai Lemongrass Chicken with Coconut Curry and Crispy Egg · Duck Confit Congee
+**Mains:** Jamaican Brown Stew Oxtail (5 lb Practice Batch + Competition Plating) · Jerk Spiced Duck Tacos (Bon Appétit) · Mexican Style Flank Steak Tacos · Short Rib Bulgogi · Thai Red Curry with Chicken · Thai Green Curry with Chicken · Khao Pad (Thai Fried Rice) · Nigerian Red Stew · Nonna Style Turkey Meatballs · Creamy Lemon Pesto Pasta · Oxtail and Butter Beans · Birria de Res (Beef Birria) · Quesabirria Tacos · Stew Peas and Spinners · Spicy Red Pesto Pasta · Ricotta Pasta Alla Vodka · Pasta Alla Norma Sorta · Grilled Cheese With Apples and Apple Butter · Golden Krust Jamaican Oxtail Stew · Roast Chicken With Maple Butter and Rosemary · Smoked Mackerel Rundown · Peruvian Roasted Chicken With Spicy Cilantro Sauce · Peruvian Pork Stew With Chiles, Lime and Apples · Closed On Sunday Chicken Sandwich · Crack Fried Rice · Brown Stew Chicken · Gochujang Chicken and Rice · Brown Rice and Kabocha Squash Bowl (Lula Cafe Style) · Panang Curry with Chicken (Gaeng Panang Gai) · Pineapple Fried Rice (Khao Pad Sapparot) · Stir-Fried Chicken with Hot Basil (Gai Pad Ka Prao) · Butter Chicken · Cajun Honey Butter Chicken with Crispy Smashed Potatoes · Thai Lemongrass Chicken with Coconut Curry and Crispy Egg · Duck Confit Congee · Spicy Coconut Chilli and Lime Chicken Bone Broth Bowl
 
 **Sides and Salads:** Roasted Dumpling Squash · Baked Garlic Rice · Buss Up Shut (Paratha-Style Roti) · Frijoles Negros (Mexican-Style Black Beans)
 
@@ -3014,6 +3014,62 @@ Silky savory rice porridge cooked in a housemade chicken and duck bone broth, to
 - Make ahead: the broth keeps 4 days in the fridge or 3 months frozen. The confit keeps 2 weeks covered in its fat in the fridge. Chili oil keeps a month at room temperature. Congee thickens as it sits; loosen it with broth when reheating.
 - Strain and save the duck fat after confiting; it can be reused several times.
 - A Claude recipe written for this book.
+
+---
+
+## Spicy Coconut Chilli and Lime Chicken Bone Broth Bowl
+
+Caramelised lime, garlic and ginger chicken sliced over jasmine rice in a spicy red curry coconut and chicken bone broth, finished with spring onions, coriander and plenty of lime.
+
+**Image:** images/spicy-coconut-chilli-and-lime-chicken-bone-broth-bowl.jpg
+**Tags:** chicken, bone broth, coconut, red curry, thai-inspired, rice bowl, lime, weeknight
+**Yield:** Serves 2
+
+**Chicken marinade**
+- 2 chicken breasts
+- Juice of 1 lime
+- Zest of 1/2 lime
+- 3 garlic cloves, finely grated
+- 1 tbsp fresh ginger, grated
+- 1 tbsp soy sauce
+- 1 tbsp fish sauce
+- 2 tsp honey
+- 1 tsp red Thai curry paste
+- 1 tsp sesame oil
+- Black pepper
+- A little oil, for cooking
+
+**Coconut broth**
+- 400 ml chicken bone broth
+- 200 ml light coconut milk
+- 1 tbsp red Thai curry paste
+- 2 garlic cloves, minced
+- 1 tbsp fresh ginger, grated
+- 1 tbsp fish sauce
+- 1 tsp soy sauce
+- 1 tsp honey
+- Juice of 1/2 lime
+- 1 tsp sesame oil
+
+**To serve**
+- 150 g jasmine rice, uncooked
+- Spring onions, sliced
+- Fresh coriander
+- Lime wedges
+
+**Method**
+1. **Marinate:** Mix all the marinade ingredients together. Add the chicken breasts and coat well. Marinate at least 30 minutes, ideally 1 to 2 hours, in the fridge.
+2. **Rice:** Cook the jasmine rice according to the packet instructions and set aside.
+3. **Chicken:** Heat a little oil in a pan over medium-high heat. Cook the chicken until golden and caramelised outside and cooked through. Rest 5 minutes before slicing.
+4. **Aromatics:** For the broth, heat the sesame oil in a saucepan. Add the garlic and ginger and cook 1 minute, until fragrant.
+5. **Curry paste:** Add the red Thai curry paste and cook another minute, stirring well.
+6. **Simmer:** Pour in the bone broth and coconut milk. Add the fish sauce, soy sauce and honey, stir to combine and simmer gently for 10 to 12 minutes.
+7. **Lime:** Take off the heat and stir in the lime juice. Taste and adjust with extra lime or fish sauce if needed.
+8. **Assemble:** Divide the rice between two bowls and ladle over the hot coconut broth. Top with the sliced chicken, spring onions and coriander.
+9. **Finish:** Finish with an extra squeeze of lime.
+
+**Notes**
+- From an Instagram post (the author's name wasn't in the screenshots).
 
 ---
 

@@ -2,7 +2,7 @@
  "format": "waynesdays-recipes",
  "version": 1,
  "title": "Waynesdays Recipe Book",
- "updatedAt": "2026-11-22T02:49:58.715Z",
+ "updatedAt": "2026-12-24T04:01:32.973Z",
  "recipes": [
   {
    "id": "freeman-house-chai-concentrate",
@@ -4930,6 +4930,94 @@
    "sources": [],
    "createdAt": "2026-11-22T02:49:58.715Z",
    "updatedAt": "2026-11-22T02:49:58.715Z"
+  },
+  {
+   "id": "spicy-coconut-chilli-and-lime-chicken-bone-broth-bowl",
+   "title": "Spicy Coconut Chilli and Lime Chicken Bone Broth Bowl",
+   "description": "Caramelised lime, garlic and ginger chicken sliced over jasmine rice in a spicy red curry coconut and chicken bone broth, finished with spring onions, coriander and plenty of lime.",
+   "category": "Mains",
+   "tags": [
+    "chicken",
+    "bone broth",
+    "coconut",
+    "red curry",
+    "thai-inspired",
+    "rice bowl",
+    "lime",
+    "weeknight"
+   ],
+   "time": "",
+   "yield": "Serves 2",
+   "image": "images/spicy-coconut-chilli-and-lime-chicken-bone-broth-bowl.jpg",
+   "ingredients": [
+    {
+     "name": "Chicken marinade",
+     "note": "",
+     "items": [
+      "2 chicken breasts",
+      "Juice of 1 lime",
+      "Zest of 1/2 lime",
+      "3 garlic cloves, finely grated",
+      "1 tbsp fresh ginger, grated",
+      "1 tbsp soy sauce",
+      "1 tbsp fish sauce",
+      "2 tsp honey",
+      "1 tsp red Thai curry paste",
+      "1 tsp sesame oil",
+      "Black pepper",
+      "A little oil, for cooking"
+     ]
+    },
+    {
+     "name": "Coconut broth",
+     "note": "",
+     "items": [
+      "400 ml chicken bone broth",
+      "200 ml light coconut milk",
+      "1 tbsp red Thai curry paste",
+      "2 garlic cloves, minced",
+      "1 tbsp fresh ginger, grated",
+      "1 tbsp fish sauce",
+      "1 tsp soy sauce",
+      "1 tsp honey",
+      "Juice of 1/2 lime",
+      "1 tsp sesame oil"
+     ]
+    },
+    {
+     "name": "To serve",
+     "note": "",
+     "items": [
+      "150 g jasmine rice, uncooked",
+      "Spring onions, sliced",
+      "Fresh coriander",
+      "Lime wedges"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "name": "",
+     "items": [
+      "**Marinate:** Mix all the marinade ingredients together. Add the chicken breasts and coat well. Marinate at least 30 minutes, ideally 1 to 2 hours, in the fridge.",
+      "**Rice:** Cook the jasmine rice according to the packet instructions and set aside.",
+      "**Chicken:** Heat a little oil in a pan over medium-high heat. Cook the chicken until golden and caramelised outside and cooked through. Rest 5 minutes before slicing.",
+      "**Aromatics:** For the broth, heat the sesame oil in a saucepan. Add the garlic and ginger and cook 1 minute, until fragrant.",
+      "**Curry paste:** Add the red Thai curry paste and cook another minute, stirring well.",
+      "**Simmer:** Pour in the bone broth and coconut milk. Add the fish sauce, soy sauce and honey, stir to combine and simmer gently for 10 to 12 minutes.",
+      "**Lime:** Take off the heat and stir in the lime juice. Taste and adjust with extra lime or fish sauce if needed.",
+      "**Assemble:** Divide the rice between two bowls and ladle over the hot coconut broth. Top with the sliced chicken, spring onions and coriander.",
+      "**Finish:** Finish with an extra squeeze of lime."
+     ]
+    }
+   ],
+   "notes": [
+    "From an Instagram post (the author's name wasn't in the screenshots)."
+   ],
+   "extras": [],
+   "sources": [],
+   "createdAt": "2026-12-24T04:01:32.973Z",
+   "updatedAt": "2026-12-24T04:01:32.973Z"
   },
   {
    "id": "roasted-dumpling-squash-with-sage-brown-butter",
