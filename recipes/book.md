@@ -3327,10 +3327,10 @@ A seasonal congee made quickly from leftover rice. Butternut squash melts into a
 
 ## Red Peas Soup
 
-Hearty Jamaican red kidney bean soup with smoked turkey, coconut milk and optional dumplings. It's thick and spicy enough to pass as a stew.
+Hearty Jamaican red kidney bean soup with smoked turkey (or pigtail, beef shin, oxtail and more: see the meat guide), coconut milk and optional dumplings. It's thick and spicy enough to pass as a stew.
 
 **Image:** images/red-peas-soup.jpg
-**Tags:** jamaican, soup, beans, smoked turkey, nyt cooking
+**Tags:** jamaican, soup, beans, smoked turkey, oxtail, pigtail, beef, nyt cooking
 **Time:** about 3 hr (plus overnight soaking)
 
 **Serves 6 generously**
@@ -3369,6 +3369,27 @@ Hearty Jamaican red kidney bean soup with smoked turkey, coconut milk and option
 - By Millie Peartree for NYT Cooking.
 - Smoked turkey necks stand in for the salted pig tails some versions use; either brings deep smokiness.
 - Look for cock-flavored soup mix in the international aisle.
+- The meat guide below is added for this book; the recipe as written uses smoked turkey.
+
+### Meat options and cuts
+
+Swap the smoked turkey for any of these, or mix two (pigtail with beef shin is a classic pairing). Amounts are for this 2-cup batch of beans. The rule of thumb: tough, bony cuts go in early and simmer long, and quick-cooking meat goes in late.
+
+- **Salted pigtail (the traditional choice):** 1 to 1 1/2 lb, cut into 1-inch pieces. Soak overnight in cold water, or boil 15 to 20 minutes and drain, to pull out the salt (do it twice if it's very salty). Simmer with the beans from the start; it needs about 2 hours to turn tender and sticky.
+- **Salt beef (pickled brisket or plate):** 1 lb, cut into 1-inch cubes. Boil 20 minutes and drain to desalt, then add with the beans.
+- **Beef shin or cross-cut shank (best beef for soup):** 1 1/2 to 2 lb, bone in. The collagen makes the broth silky. Brown it if you like, then simmer with the beans from the start, 2 to 2 1/2 hours, until it falls apart. Scoop out the marrow and stir it in.
+- **Stew beef or chuck:** 1 1/2 lb, in 1 1/2-inch cubes. Season with salt, black pepper, garlic and thyme, sear in a little oil, then add with the beans. Tender in 1 1/2 to 2 hours.
+- **Beef short ribs (bone-in, English cut):** 2 lb. Sear well, simmer with the beans 2 to 2 1/2 hours, then pull the meat off the bones.
+- **Beef soup bones or neck bones:** 2 lb, for a deep broth. Simmer 30 minutes before the beans go in; pick the meat off at the end.
+- **Oxtail:** 2 lb, cut in 1 1/2- to 2-inch pieces, extra fat trimmed. Season and brown, then simmer alone in the water for 1 hour before adding the beans (it needs about 3 hours in all). Skim the fat, or chill the soup and lift it off. A pressure cooker gets the oxtail tender in 30 to 35 minutes.
+- **Smoked ham hock:** 1 1/2 lb. Simmer with the beans from the start, about 2 hours, then shred the meat and discard the skin and bone.
+- **Pig's feet (trotters):** 2 lb, split. Rich and gelatinous. Simmer 1 hour before the beans go in.
+- **Smoked turkey wings or drumsticks:** 1 1/2 lb, the same way as the necks, with more meat to pick.
+- **Chicken thighs or drumsticks (bone-in):** 1 1/2 to 2 lb. Season and add for the last 45 minutes so they don't dry out. Chicken backs or feet added at the start give extra body.
+
+**Seasoning with salted or smoked meat:** pigtail, salt beef, ham hock and smoked turkey all salt the pot, so use half the bouillon (or skip it) and taste before adding any salt at the end.
+
+**Pressure cooker:** soaked beans with tough cuts (oxtail, shin, pigtail, trotters) take about 35 to 40 minutes at high pressure, then a natural release. Add the vegetables and dumplings after, and simmer 15 minutes.
 
 *Source: NYT Cooking (Millie Peartree): https://cooking.nytimes.com/search?q=Red%20Peas%20Soup*
 
