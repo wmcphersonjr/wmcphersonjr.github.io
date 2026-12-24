@@ -253,8 +253,10 @@
   // ======================================================================
   // Store
   // ======================================================================
-  const settings = Object.assign({ theme: 'auto', lang: navigator.language || 'en-US', cookSize: 1, speak: false, units: 'original', staples: null, claudeKey: '', gView: 'aisle', plates: '', textSize: 1,
+  const settings = Object.assign({ theme: 'light', lang: navigator.language || 'en-US', cookSize: 1, speak: false, units: 'original', staples: null, claudeKey: '', gView: 'aisle', plates: '', textSize: 1,
     gh: { token: '', repo: 'wmcphersonjr/wmcphersonjr.github.io', branch: 'master', path: 'recipes/data/recipes.json', auto: true, lastSync: '' } }, LS.get(K.settings, {}));
+  // light is the default look; an old saved 'auto' (the previous default) moves to light once
+  if (settings.themeV !== 2) { if (settings.theme === 'auto') settings.theme = 'light'; settings.themeV = 2; LS.set(K.settings, settings); }
   settings.gh = Object.assign({ token: '', repo: 'wmcphersonjr/wmcphersonjr.github.io', branch: 'master', path: 'recipes/data/recipes.json', auto: true, lastSync: '' }, settings.gh || {});
   const saveSettings = () => LS.set(K.settings, settings);
 
@@ -4453,6 +4455,9 @@ Judge composition, height, color contrast, cleanliness of the rim, portion and h
 
   function applyTheme() {
     if (settings.theme === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = settings.theme;
+    // browser chrome follows the app's theme, not just the system's
+    const dark = settings.theme === 'dark' || (settings.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    $$('meta[name="theme-color"]').forEach((m) => { m.content = dark ? '#0f1a14' : '#f8f5ee'; });
     document.documentElement.style.setProperty('--ts', settings.textSize || 1);
   }
 

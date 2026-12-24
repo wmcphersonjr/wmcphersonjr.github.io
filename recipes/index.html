@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="app.css">
   <script>
     // apply theme before paint
-    try { var st = JSON.parse(localStorage.getItem('wrb.settings') || '{}'); if (st.theme && st.theme !== 'auto') document.documentElement.dataset.theme = st.theme; if (st.textSize) document.documentElement.style.setProperty('--ts', st.textSize); } catch (e) {}
+    try { var st = JSON.parse(localStorage.getItem('wrb.settings') || '{}'); var t = st.theme; if (!t || (t === 'auto' && st.themeV !== 2)) t = 'light'; if (t !== 'auto') document.documentElement.dataset.theme = t; if (st.textSize) document.documentElement.style.setProperty('--ts', st.textSize); } catch (e) {}
   </script>
 </head>
 <body>
