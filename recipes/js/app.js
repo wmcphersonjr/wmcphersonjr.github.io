@@ -3029,11 +3029,146 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     if (im) { const w = h * (im.naturalWidth || im.width) / (im.naturalHeight || im.height); x.drawImage(im, left, bottom - h, w, h); return; }
     x.fillStyle = BRAND.green; x.font = `500 ${Math.round(h * 0.7)}px ${BRAND.serif}`; x.fillText('waynesdays', left, bottom - h * 0.3);
   }
-  const CARD_SIZES = { post: { W: 1080, H: 1350, ih: 600, label: 'Post', hint: '4:5' }, story: { W: 1080, H: 1920, ih: 900, label: 'Story', hint: '9:16' }, square: { W: 1080, H: 1080, ih: 470, label: 'Square', hint: '1:1' } };
+  const CARD_SIZES = { story: { W: 1080, H: 1920, ih: 900, label: 'Story', hint: '9:16' }, post: { W: 1080, H: 1350, ih: 600, label: 'Post', hint: '4:5' }, square: { W: 1080, H: 1080, ih: 470, label: 'Square', hint: '1:1' } };
+  /** Story slides (1080×1920), made for someone tapping through on Instagram or TikTok: a full-bleed cover,
+      what you need, the steps a few at a time in big type, and a closing slide. Text stays inside the
+      apps' safe zone (clear of the top 250px and bottom 340px, where their buttons sit). */
+  async function storySlides(r, opts) {
+    const W = 1080, H = 1920, P = 96, TOP = 270, BOT = H - 360;
+    const dark = opts.look === 'green';
+    const { serif, sans } = BRAND;
+    const C = dark ? { bg: BRAND.green, title: BRAND.cream, eyebrow: '#d2b07a', text: BRAND.cream, soft: '#c6bfad', rule: BRAND.cream, accent: '#d2b07a' }
+      : { bg: BRAND.cream, title: BRAND.green, eyebrow: BRAND.brassText, text: BRAND.ink, soft: BRAND.ink2, rule: BRAND.green, accent: BRAND.brass };
+    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) { /* */ }
+    const m = store.meta(r.id);
+    const load = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+    let img = null;
+    if (m.cover) { const u = await photos.url(m.cover, 'full'); if (u) img = await load(u); }
+    if (!img && r.image && !m.hideImage) { try { if (new URL(r.image, location.href).origin === location.origin) img = await load(r.image); } catch (e) { /* */ } }
+    const title = r.title.replace(/\s*\(.*\)$/, '');
+    const f = getScale(r.id);
+    const wrap = (x, text, font, maxW) => { x.font = font; const out = []; let cur = ''; String(text).split(/\s+/).forEach((w) => { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; }); if (cur) out.push(cur); return out; };
+    const spaced = (x, t, px, y, size, color, align) => { x.fillStyle = color; x.font = `500 ${size}px ${sans}`; if ('letterSpacing' in x) x.letterSpacing = Math.round(size * 0.24) + 'px'; x.textAlign = align || 'left'; x.fillText(t, px, y); if ('letterSpacing' in x) x.letterSpacing = '0px'; x.textAlign = 'left'; };
+    const slides = [];
+    const slide = (bg) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = bg || C.bg; x.fillRect(0, 0, W, H); slides.push(c); return x; };
+    const heading = (x, eyebrow, small) => {
+      spaced(x, eyebrow, P, TOP + 10, 26, C.eyebrow);
+      x.fillStyle = C.title; x.font = `500 ${small ? 64 : 76}px ${serif}`;
+      const tl = wrap(x, title, x.font, W - P * 2).slice(0, 2); tl.forEach((ln, i) => x.fillText(ln, P, TOP + 92 + i * 78));
+      const y = TOP + 92 + (tl.length - 1) * 78 + 46; drawTab(x, P, W - P, y, C.rule); return y + 70;
+    };
+
+    // 1. cover: full-bleed photo, title over a soft gradient
+    {
+      const x = slide(BRAND.green);
+      if (img) {
+        const k = Math.max(W / img.width, H / img.height), dw = img.width * k, dh = img.height * k;
+        x.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        const g = x.createLinearGradient(0, H * 0.38, 0, H);
+        g.addColorStop(0, 'rgba(12,22,17,0)'); g.addColorStop(0.55, 'rgba(12,22,17,.72)'); g.addColorStop(1, 'rgba(12,22,17,.92)');
+        x.fillStyle = g; x.fillRect(0, 0, W, H);
+      } else {
+        x.strokeStyle = 'rgba(210,176,122,.55)'; x.lineWidth = 2; x.strokeRect(P / 2, P / 2 + 160, W - P, H - P - 320);
+      }
+      let y = BOT - 40;
+      const lines = wrap(x, title, `500 112px ${serif}`, W - P * 2).slice(0, 4);
+      const noteLines = opts.note ? wrap(x, '“' + opts.note.trim() + '”', `italic 500 44px ${serif}`, W - P * 2).slice(0, 3) : [];
+      const facts = [r.time && r.time.replace(/\s*\(.*\)$/, ''), f !== 1 ? (r.yield ? r.yield + ' ×' + (+f.toFixed(2)) : '×' + (+f.toFixed(2))) : r.yield].filter(Boolean).join('  ·  ');
+      y -= noteLines.length * 58 + (noteLines.length ? 30 : 0) + (facts ? 70 : 0);
+      const top = y - lines.length * 112;
+      spaced(x, String(r.category || 'recipe').toLowerCase(), P, top - 30, 28, '#d2b07a');
+      x.fillStyle = '#f6f1e6'; x.font = `500 112px ${serif}`; lines.forEach((ln, i) => x.fillText(ln, P, top + 90 + i * 112));
+      y = top + 90 + (lines.length - 1) * 112;
+      if (facts) { y += 70; x.fillStyle = '#e3dccb'; x.font = `400 36px ${sans}`; x.fillText(facts, P, y); }
+      if (noteLines.length) { y += 30; x.fillStyle = '#f6f1e6'; x.font = `italic 500 44px ${serif}`; noteLines.forEach((ln) => { y += 58; x.fillText(ln, P, y); }); }
+      spaced(x, 'tap for the recipe  →', W - P, BOT + 70, 24, '#d2b07a', 'right');
+    }
+    // 2. what you need
+    if (opts.ingredients && r.ingredients.length) {
+      const items = [];
+      r.ingredients.forEach((g) => { if (g.name && r.ingredients.length > 1) items.push({ head: g.name }); g.items.forEach((it) => items.push({ text: RB.stripMd(ingText(it, f)) })); });
+      let x = null, y = 0, cont = false;
+      const start = () => { x = slide(); y = heading(x, cont ? 'what you need, continued' : 'what you need', true); cont = true; };
+      start();
+      for (const it of items) {
+        if (it.head) { if (y + 70 > BOT) start(); x.fillStyle = C.eyebrow; x.font = `italic 500 40px ${serif}`; x.fillText(it.head, P, y + 10); y += 66; continue; }
+        const ls = wrap(x, it.text, `400 40px ${sans}`, W - P * 2 - 40);
+        if (y + ls.length * 52 > BOT) start();
+        x.fillStyle = C.accent; x.beginPath(); x.arc(P + 8, y - 12, 7, 0, Math.PI * 2); x.fill();
+        x.fillStyle = C.text; x.font = `400 40px ${sans}`; ls.forEach((ln, k) => x.fillText(ln, P + 40, y + k * 52));
+        y += ls.length * 52 + 16;
+      }
+    }
+    // 3. the steps, big and few per slide
+    if (opts.method && r.steps.length) {
+      const steps = [];
+      r.steps.forEach((g) => g.items.forEach((t) => steps.push({ text: RB.stripMd(stepText(t)), group: g.name })));
+      let x = null, y = 0, n = 0;
+      const start = () => { x = slide(); y = heading(x, `step ${n + 1} of ${steps.length}`, true); };
+      for (const st of steps) {
+        const ls = wrap(x || slide(), st.text, `400 46px ${sans}`, W - P * 2 - 110);
+        if (!x || y + ls.length * 60 + 40 > BOT) { if (!x) slides.pop(); start(); }
+        n++;
+        x.fillStyle = C.accent; x.font = `500 96px ${serif}`; x.fillText(String(n), P, y + 46);
+        x.fillStyle = C.text; x.font = `400 46px ${sans}`; ls.forEach((ln, k) => x.fillText(ln, P + 110, y + k * 60));
+        y += ls.length * 60 + 64;
+      }
+    }
+    // 4. close
+    {
+      const x = slide(BRAND.green);
+      const seal = await brandArt('seal-cream');
+      if (seal) { const s2 = 420; x.drawImage(seal, (W - s2) / 2, H / 2 - 420, s2, s2 * (seal.naturalHeight || seal.height) / (seal.naturalWidth || seal.width)); }
+      x.textAlign = 'center';
+      x.fillStyle = '#f6f1e6'; x.font = `500 84px ${serif}`;
+      const lines = wrap(x, opts.note ? 'Make it yourself' : 'Your turn', x.font, W - P * 2);
+      lines.forEach((ln, i) => x.fillText(ln, W / 2, H / 2 + 120 + i * 90));
+      x.fillStyle = '#d2b07a'; x.font = `italic 500 48px ${serif}`;
+      wrap(x, title, x.font, W - P * 2).slice(0, 2).forEach((ln, i) => x.fillText(ln, W / 2, H / 2 + 220 + (lines.length - 1) * 90 + i * 60));
+      x.textAlign = 'left';
+      spaced(x, 'from waynesdays', W / 2, BOT + 40, 26, '#c6bfad', 'center');
+    }
+    // tiny page marks, inside the safe zone
+    slides.forEach((c, i) => { if (i === 0 || i === slides.length - 1) return; const x = c.getContext('2d'); spaced(x, `${i + 1} / ${slides.length}`, W - P, BOT + 70, 22, C.soft, 'right'); });
+    return { canvases: slides, blobs: await Promise.all(slides.map((c) => new Promise((res) => c.toBlob(res, 'image/png')))) };
+  }
+  /** The story slides as a short video (MP4 where the browser can record it, else WebM), with gentle crossfades
+      and a slow push-in on the cover. Recorded in real time, so it takes about as long as it plays. */
+  async function storyVideo(canvases, onProgress) {
+    const W = 1080, H = 1920, fps = 30;
+    const types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+    const type = types.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+    if (!type) throw new Error('NO_VIDEO');
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    const durs = canvases.map((_, i) => (i === 0 ? 3200 : i === canvases.length - 1 ? 2400 : 4200));
+    const fade = 450, total = durs.reduce((a, b) => a + b, 0);
+    const stream = c.captureStream(fps);
+    const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6e6 });
+    const chunks = []; rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    const done = new Promise((res) => { rec.onstop = res; });
+    const frame = (t) => {
+      let acc = 0, i = 0; while (i < durs.length - 1 && t >= acc + durs[i]) { acc += durs[i]; i++; }
+      const local = t - acc;
+      const drawAt = (k, a, zoom) => { x.globalAlpha = a; const z = zoom || 1; const dw = W * z, dh = H * z; x.drawImage(canvases[k], (W - dw) / 2, (H - dh) / 2, dw, dh); };
+      x.globalAlpha = 1; x.fillStyle = '#0f1a14'; x.fillRect(0, 0, W, H);
+      drawAt(i, 1, i === 0 ? 1 + 0.05 * Math.min(1, local / durs[0]) : 1);
+      if (local > durs[i] - fade && i < durs.length - 1) drawAt(i + 1, (local - (durs[i] - fade)) / fade, 1);
+      x.globalAlpha = 1;
+    };
+    rec.start(250);
+    const t0 = performance.now();
+    await new Promise((res) => {
+      const tick = () => { const t = performance.now() - t0; frame(Math.min(t, total - 1)); if (onProgress) onProgress(Math.min(1, t / total)); if (t >= total) res(); else requestAnimationFrame(tick); };
+      tick();
+    });
+    rec.stop(); await done; stream.getTracks().forEach((tr) => tr.stop());
+    return { blob: new Blob(chunks, { type: type.split(';')[0] }), ext: type.includes('mp4') ? 'mp4' : 'webm' };
+  }
   /** Shareable recipe cards: the cover card (photo, title, ingredients), then method pages with every step.
       opts: size (post | story | square), look (cream | green), ingredients (bool), method (bool), note. Returns PNG blobs. */
   async function cardImages(r, opts) {
     opts = Object.assign({ size: 'post', look: 'cream', ingredients: true, method: true, note: '' }, opts || {});
+    if (opts.size === 'story') { const st = await storySlides(r, opts); lastStoryCanvases = st.canvases; return st.blobs; }
     const S = CARD_SIZES[opts.size] || CARD_SIZES.post;
     const W = S.W, H = S.H, P = 84;
     const dark = opts.look === 'green';
@@ -3160,20 +3295,22 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     }
     return Promise.all(pages.map((pc) => new Promise((res) => pc.toBlob(res, 'image/png'))));
   }
+  let lastStoryCanvases = [];
   /** The share sheet: a live card preview with size, colour and note, three text formats, and quick sends. */
   function openShare(r) {
     const slug = RB.slugify(r.title) || 'recipe';
     const isWeb = /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname) && !window.claude;
     const link = isWeb ? location.origin + location.pathname + '#/r/' + encodeURIComponent(r.id) : '';
     const saved = LS.get('wrb.shareOpts', {});
-    const o = { as: saved.as || 'card', size: saved.size || 'post', look: saved.look || 'cream', ingredients: saved.ingredients !== false, method: saved.method !== false, text: saved.text || 'full', note: '' };
+    const o = { as: saved.as || 'card', size: saved.sizeV2 ? saved.size : 'story', look: saved.look || 'cream', ingredients: saved.ingredients !== false, method: saved.method !== false, text: saved.text || 'full', note: '' };
     let blobs = [], drawing = 0, shown = 0;
+    const canVideo = !!(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream);
     const f = getScale(r.id);
     const seg = (name, val, opts) => `<div class="seg sh-seg" role="radiogroup" data-o="${name}">${opts.map(([v, l, h]) => `<button type="button" role="radio" data-v="${v}" class="${val === v ? 'on' : ''}" aria-checked="${val === v}">${l}${h ? `<small>${h}</small>` : ''}</button>`).join('')}</div>`;
     const el = sheet.open({ title: 'Share recipe', wide: true, cls: 'share-sheet', body: `
       <div class="sh-layout">
         <div class="sh-preview" aria-live="polite">
-          <div class="sh-card"><div class="sh-spin">Drawing card…</div><img alt="Recipe card preview" hidden><div class="sh-pages" hidden></div></div>
+          <div class="sh-card"><div class="sh-spin">Drawing card…</div><div class="sh-frame"><div class="sh-bars"></div><img alt="Recipe card preview" hidden><button type="button" class="sh-tap prev" data-tap="-1" aria-label="Previous card"></button><button type="button" class="sh-tap next" data-tap="1" aria-label="Next card"></button></div><div class="sh-pages" hidden></div><p class="sh-hint muted small" hidden>Tap the sides to flip through, like your friends will.</p></div>
           <pre class="sh-text" hidden></pre>
           <div class="sh-page" hidden>${icon('i-file')}<b>${esc(r.title)}</b><p>A single web page anyone can open in a browser: photo-free, printable, with the full recipe. Anyone using waynesdays can import it straight into their book.</p></div>
         </div>
@@ -3182,8 +3319,8 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
           <div class="sh-opt" data-for="card">
             <div class="field"><span>Size</span>${seg('size', o.size, Object.entries(CARD_SIZES).map(([k, v]) => [k, v.label, v.hint]))}</div>
             <div class="field"><span>Look</span>${seg('look', o.look, [['cream', 'Cream'], ['green', 'Green']])}</div>
-            <label class="check setting ${o.ingredients ? 'on' : ''}"><input type="checkbox" data-o="ingredients" ${o.ingredients ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span>Ingredients on the cover card</span></label>
-            ${r.steps.length ? `<label class="check setting ${o.method ? 'on' : ''}"><input type="checkbox" data-o="method" ${o.method ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span>Method pages <small class="muted">every step, as extra cards in the set</small></span></label>` : ''}
+            <label class="check setting ${o.ingredients ? 'on' : ''}"><input type="checkbox" data-o="ingredients" ${o.ingredients ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span class="lbl-ing">Ingredients</span></label>
+            ${r.steps.length ? `<label class="check setting ${o.method ? 'on' : ''}"><input type="checkbox" data-o="method" ${o.method ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span class="lbl-met">Steps <small class="muted">every step, on its own cards</small></span></label>` : ''}
           </div>
           <div class="sh-opt" data-for="text">
             <div class="field"><span>Include</span>${seg('text', o.text, [['full', 'Full recipe'], ['ingredients', 'Ingredients'], ['short', 'Just a taste']])}</div>
@@ -3192,6 +3329,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
           ${f !== 1 ? `<p class="muted small sh-scale">${icon('i-utensils')} Shared at your current ${+f.toFixed(2)}× scale.</p>` : ''}
           <div class="sh-actions">
             <button class="btn primary big" data-sh="share">${icon('i-share')} <span>Share</span></button>
+            <button class="btn" data-sh="video" hidden>${icon('i-play')} <span>Story video</span></button>
             <button class="btn" data-sh="save">${icon('i-download')} <span>Save</span></button>
             <button class="btn" data-sh="copy">${icon('i-copy')} <span>Copy text</span></button>
           </div>
@@ -3214,8 +3352,9 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     };
     const urls = [];
     const showPage = (i) => {
-      shown = i; const img = $('.sh-card img', el); img.src = urls[i]; img.hidden = false;
+      shown = i; const img = $('.sh-frame img', el); img.src = urls[i]; img.hidden = false;
       $$('.sh-pages button', el).forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i); });
+      $('.sh-bars', el).innerHTML = o.size === 'story' && urls.length > 1 ? urls.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'on' : ''}"></i>`).join('') : '';
     };
     const draw = async () => {
       const n = ++drawing;
@@ -3228,6 +3367,8 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
         blobs = bs; bs.forEach((b) => urls.push(URL.createObjectURL(b)));
         const strip = $('.sh-pages', el);
         strip.hidden = bs.length < 2;
+        $('.sh-hint', el).hidden = !(o.size === 'story' && bs.length > 1);
+        $('[data-sh="video"]', el).hidden = !(o.size === 'story' && canVideo);
         strip.innerHTML = bs.length > 1 ? urls.map((u, i) => `<button type="button" data-page="${i}" aria-label="Card ${i + 1} of ${bs.length}"><img src="${u}" alt=""></button>`).join('') + `<span class="muted small">${bs.length} cards · shared as a set</span>` : '';
         showPage(Math.min(shown, bs.length - 1));
       } catch (e) { console.error('card', e); if (n === drawing) toast('Couldn’t draw the card'); } finally { if (n === drawing) card.classList.remove('busy'); }
@@ -3245,7 +3386,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
       if (o.as === 'text') $('.sh-text', el).textContent = text();
       refreshQuick();
       if (o.as === 'card' && what !== 'note-only') (what === 'note' ? redrawSoon : draw)();
-      LS.set('wrb.shareOpts', { as: o.as, size: o.size, look: o.look, ingredients: o.ingredients, method: o.method, text: o.text });
+      LS.set('wrb.shareOpts', { as: o.as, size: o.size, sizeV2: true, look: o.look, ingredients: o.ingredients, method: o.method, text: o.text });
     };
     const payload = () => (o.as === 'card' ? blobs.map((b, i) => ({ blob: b, name: slug + (o.size === 'post' ? '' : '-' + o.size) + (blobs.length > 1 ? '-' + (i + 1) : '') + '.png' }))
       : o.as === 'page' ? [{ blob: new Blob([recipePage(r)], { type: 'text/html' }), name: slug + '.html' }]
@@ -3258,10 +3399,22 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
         render(name === 'text' ? 'note-only' : name); return;
       }
       const pg = e.target.closest('[data-page]'); if (pg) { showPage(+pg.dataset.page); return; }
+      const tp = e.target.closest('[data-tap]'); if (tp) { if (urls.length) showPage((shown + +tp.dataset.tap + urls.length) % urls.length); return; }
       const act = e.target.closest('[data-sh]'); if (!act) return;
       const k = act.dataset.sh;
       if (k === 'copy') copyText(text(), 'Recipe copied');
       else if (k === 'link') copyText(link, 'Link copied');
+      else if (k === 'video') {
+        if (!lastStoryCanvases.length) return;
+        act.disabled = true; const lb = $('span', act); const was = lb.textContent;
+        try {
+          const v = await storyVideo(lastStoryCanvases, (p) => { lb.textContent = `Recording ${Math.round(p * 100)}%`; });
+          lb.textContent = was;
+          const name = slug + '-story.' + v.ext, file = new File([v.blob], name, { type: v.blob.type });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: r.title }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+          await saveFile(v.blob, name); toast('Story video saved. Post it to your story');
+        } catch (err) { toast('Couldn’t record a video in this browser. Share the story cards instead'); } finally { act.disabled = false; lb.textContent = was; }
+      }
       else if (k === 'save') { const pl = payload(); for (const x of pl) { if (!(await saveFile(x.blob, x.name))) break; } }
       else if (k === 'share') {
         act.disabled = true;
