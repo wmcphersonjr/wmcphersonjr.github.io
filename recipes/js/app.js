@@ -2943,22 +2943,26 @@ ${CLAUDE_PROMPT}`;
   // ======================================================================
   // Share a recipe: card image, clean text or a standalone web page
   // ======================================================================
-  function shareText(r) {
+  /** Recipe as plain text. mode: full | ingredients | short. note goes on top. */
+  function shareText(r, mode, note) {
+    mode = mode || 'full';
     const f = getScale(r.id);
-    const lines = [r.title.toUpperCase()];
-    if (r.description) lines.push(RB.stripMd(r.description));
-    const facts = [r.time, r.yield].filter(Boolean).join(' · ');
+    const lines = [];
+    if (note && note.trim()) lines.push(note.trim(), '');
+    lines.push(r.title.toUpperCase());
+    if (mode !== 'ingredients' && r.description) lines.push(RB.stripMd(r.description));
+    const facts = [r.time, f !== 1 ? (r.yield ? r.yield + ' (×' + (+f.toFixed(2)) + ')' : '×' + (+f.toFixed(2)) + ' batch') : r.yield].filter(Boolean).join(' · ');
     if (facts) lines.push(facts);
-    if (r.ingredients.length) {
+    if (mode !== 'short' && r.ingredients.length) {
       lines.push('', 'INGREDIENTS');
       r.ingredients.forEach((g) => { if (g.name) lines.push(g.name + ':'); g.items.forEach((it) => lines.push('• ' + RB.stripMd(ingText(it, f)))); });
     }
-    if (r.steps.length) {
+    if (mode === 'full' && r.steps.length) {
       lines.push('', 'METHOD'); let n = 0;
       r.steps.forEach((g) => { if (g.name) lines.push(g.name + ':'); g.items.forEach((s) => lines.push(++n + '. ' + RB.stripMd(stepText(s)))); });
     }
-    if (r.notes.length) { lines.push('', 'NOTES'); r.notes.forEach((x) => lines.push('• ' + RB.stripMd(x))); }
-    if (r.sources.length) lines.push('', 'Source: ' + r.sources.map((x) => x.url).join(' '));
+    if (mode === 'full' && r.notes.length) { lines.push('', 'NOTES'); r.notes.forEach((x) => lines.push('• ' + RB.stripMd(x))); }
+    if (mode !== 'ingredients' && r.sources.length) lines.push('', 'Source: ' + r.sources.map((x) => x.url).join(' '));
     lines.push('', '— from waynesdays');
     return lines.join('\n');
   }
@@ -3019,18 +3023,26 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     for (let i = 0; i < 5; i++) { const sx = x1 - (gap * 4 + sw) + i * gap; x.moveTo(sx, y + 9); x.lineTo(sx + sw - 2, y - 11); }
     x.stroke();
   }
-  async function drawSignature(x, left, bottom, h) {
-    const im = await brandArt('wordmark-signed-green');
+  async function drawSignature(x, left, bottom, h, variant) {
+    const im = await brandArt('wordmark-signed-' + (variant || 'green'));
     if (im) { const w = h * (im.naturalWidth || im.width) / (im.naturalHeight || im.height); x.drawImage(im, left, bottom - h, w, h); return; }
     x.fillStyle = BRAND.green; x.font = `500 ${Math.round(h * 0.7)}px ${BRAND.serif}`; x.fillText('waynesdays', left, bottom - h * 0.3);
   }
-  async function cardImage(r) {
-    const W = 1080, H = 1350, P = 84;
+  const CARD_SIZES = { post: { W: 1080, H: 1350, ih: 600, label: 'Post', hint: '4:5' }, story: { W: 1080, H: 1920, ih: 900, label: 'Story', hint: '9:16' }, square: { W: 1080, H: 1080, ih: 470, label: 'Square', hint: '1:1' } };
+  /** Shareable recipe cards: the cover card (photo, title, ingredients), then method pages with every step.
+      opts: size (post | story | square), look (cream | green), ingredients (bool), method (bool), note. Returns PNG blobs. */
+  async function cardImages(r, opts) {
+    opts = Object.assign({ size: 'post', look: 'cream', ingredients: true, method: true, note: '' }, opts || {});
+    const S = CARD_SIZES[opts.size] || CARD_SIZES.post;
+    const W = S.W, H = S.H, P = 84;
+    const dark = opts.look === 'green';
+    const C = dark ? { bg: BRAND.green, title: BRAND.cream, eyebrow: '#d2b07a', facts: '#c6bfad', text: BRAND.cream, rule: BRAND.cream, bullet: '#d2b07a', more: '#a9a28f' }
+      : { bg: BRAND.cream, title: BRAND.green, eyebrow: BRAND.brassText, facts: BRAND.ink2, text: BRAND.ink, rule: BRAND.green, bullet: BRAND.brass, more: BRAND.stone };
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d');
     try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) { /* */ }
     const { serif, sans } = BRAND;
-    x.fillStyle = BRAND.cream; x.fillRect(0, 0, W, H);
+    x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
     // photo: your cover, else the recipe photo if it's on this site (other sites' images can't be drawn)
     let img = null;
     const m = store.meta(r.id);
@@ -3038,12 +3050,13 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     if (m.cover) { const u = await photos.url(m.cover, 'full'); if (u) img = await load(u); }
     if (!img && r.image) { try { if (new URL(r.image, location.href).origin === location.origin) img = await load(r.image); } catch (e) { /* */ } }
     let y;
+    const ih = opts.ingredients ? S.ih : Math.round(S.ih * 1.25);
     if (img) {
-      const ih = 600, k = Math.max(W / img.width, ih / img.height), dw = img.width * k, dh = img.height * k;
+      const k = Math.max(W / img.width, ih / img.height), dw = img.width * k, dh = img.height * k;
       x.save(); x.beginPath(); x.rect(0, 0, W, ih); x.clip(); x.drawImage(img, (W - dw) / 2, (ih - dh) / 2, dw, dh); x.restore();
       y = ih + 78;
     } else {
-      x.fillStyle = BRAND.green; x.fillRect(0, 0, W, 16); y = 150;
+      x.fillStyle = dark ? '#d2b07a' : BRAND.green; x.fillRect(0, 0, W, 16); y = opts.size === 'story' ? 260 : 150;
     }
     const wrap = (text, font, maxW, maxLines) => {
       x.font = font; const words = String(text).split(/\s+/); const lines = []; let cur = '';
@@ -3052,67 +3065,223 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
       if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
       return lines;
     };
-    x.fillStyle = BRAND.brassText; x.font = `500 24px ${sans}`;
+    x.fillStyle = C.eyebrow; x.font = `500 24px ${sans}`;
     if ('letterSpacing' in x) x.letterSpacing = '6px';
     x.fillText(String(r.category || 'Recipe').toLowerCase(), P, y);
     if ('letterSpacing' in x) x.letterSpacing = '0px';
     y += 26;
-    x.fillStyle = BRAND.green;
-    const tl = wrap(r.title, `500 ${img ? 70 : 92}px ${serif}`, W - P * 2, img ? 2 : 3);
-    tl.forEach((ln) => { y += img ? 72 : 94; x.fillText(ln, P, y); });
-    const facts = [r.time && r.time.replace(/\s*\(.*\)$/, ''), r.yield, m.rating ? '★'.repeat(m.rating) : ''].filter(Boolean).join('   ·   ');
-    if (facts) { y += 52; x.fillStyle = BRAND.ink2; x.font = `400 26px ${sans}`; x.fillText(facts, P, y); }
-    y += 42; drawTab(x, P, W - P, y, BRAND.green); y += 56;
-    // ingredients in two columns
-    const items = r.ingredients.flatMap((g) => g.items.map((it) => RB.stripMd(ingText(it, getScale(r.id)))));
-    x.font = `400 25px ${sans}`;
-    const colW = (W - P * 2 - 48) / 2, lineH = 36, bottom = H - 150;
-    const rows = Math.max(1, Math.floor((bottom - y) / lineH));
-    let col = 0, row = 0, shown = 0;
-    for (const it of items) {
-      const lines = wrap(it, `400 25px ${sans}`, colW - 26, 2);
-      if (row + lines.length > rows) { if (col === 1) break; col = 1; row = 0; }
-      const cx = P + col * (colW + 48);
-      x.fillStyle = BRAND.brass; x.beginPath(); x.arc(cx + 5, y + row * lineH - 8, 4, 0, Math.PI * 2); x.fill();
-      x.fillStyle = BRAND.ink; lines.forEach((ln, k) => x.fillText(ln, cx + 22, y + (row + k) * lineH));
-      row += lines.length; shown++;
+    x.fillStyle = C.title;
+    const big = !img || opts.size === 'story';
+    const tl = wrap(r.title.replace(/\s*\(.*\)$/, ''), `500 ${big ? 88 : 70}px ${serif}`, W - P * 2, big ? 3 : 2);
+    tl.forEach((ln) => { y += big ? 92 : 72; x.fillText(ln, P, y); });
+    const f = getScale(r.id);
+    const facts = [r.time && r.time.replace(/\s*\(.*\)$/, ''), f !== 1 ? (r.yield ? r.yield + ' ×' + (+f.toFixed(2)) : '×' + (+f.toFixed(2)) + ' batch') : r.yield, m.rating ? '★'.repeat(m.rating) : ''].filter(Boolean).join('   ·   ');
+    if (facts) { y += 52; x.fillStyle = C.facts; x.font = `400 26px ${sans}`; x.fillText(facts, P, y); }
+    if (opts.note) {
+      const nl = wrap('“' + opts.note.trim() + '”', `italic 500 34px ${serif}`, W - P * 2, 3);
+      x.fillStyle = C.title; nl.forEach((ln) => { y += 46; x.fillText(ln, P, y); });
     }
-    if (shown < items.length) { x.fillStyle = BRAND.stone; x.font = `italic 500 26px ${serif}`; x.fillText(`+ ${items.length - shown} more ingredients`, P + (col ? colW + 48 : 0) + 22, Math.min(bottom, y + row * lineH)); }
-    await drawSignature(x, P, H - 58, 92);
-    return new Promise((res) => c.toBlob(res, 'image/png'));
+    y += 42; drawTab(x, P, W - P, y, C.rule); y += 56;
+    const bottom = H - 150;
+    let leftover = [];
+    if (opts.ingredients) {
+      // ingredients in two columns
+      const items = r.ingredients.flatMap((g) => g.items.map((it) => RB.stripMd(ingText(it, f))));
+      x.font = `400 25px ${sans}`;
+      const colW = (W - P * 2 - 48) / 2, lineH = 36;
+      const rows = Math.max(1, Math.floor((bottom - y) / lineH));
+      let col = 0, row = 0, shown = 0;
+      for (const it of items) {
+        const lines = wrap(it, `400 25px ${sans}`, colW - 26, 2);
+        if (row + lines.length > rows) { if (col === 1) break; col = 1; row = 0; }
+        const cx = P + col * (colW + 48);
+        x.fillStyle = C.bullet; x.beginPath(); x.arc(cx + 5, y + row * lineH - 8, 4, 0, Math.PI * 2); x.fill();
+        x.fillStyle = C.text; lines.forEach((ln, k) => x.fillText(ln, cx + 22, y + (row + k) * lineH));
+        row += lines.length; shown++;
+      }
+      if (shown < items.length) { leftover = items.slice(shown); x.fillStyle = C.more; x.font = `italic 500 26px ${serif}`; x.fillText(`+ ${leftover.length} more on the next card`, P + (col ? colW + 48 : 0) + 22, Math.min(bottom, y + row * lineH)); }
+    } else if (r.description) {
+      const dl = wrap(RB.stripMd(r.description), `300 32px ${sans}`, W - P * 2, Math.max(1, Math.floor((bottom - y) / 46)));
+      x.fillStyle = C.text; dl.forEach((ln, k) => x.fillText(ln, P, y + k * 46));
+    }
+    const pages = [c];
+    // method pages: numbered steps, as many pages as they need
+    // continuation cards: ingredients that didn't fit on the cover, then the method
+    const steps = leftover.map((t) => ({ text: t, bullet: true, sec: 'ingredients' }));
+    if (opts.method) r.steps.forEach((g) => { if (g.name) steps.push({ head: g.name, sec: 'method' }); g.items.forEach((t) => steps.push({ text: RB.stripMd(stepText(t)), sec: 'method' })); });
+    let n = 0, page = null, py = 0, sec = '';
+    const startPage = (label) => {
+      const pc = document.createElement('canvas'); pc.width = W; pc.height = H;
+      const px = pc.getContext('2d');
+      px.fillStyle = C.bg; px.fillRect(0, 0, W, H);
+      px.fillStyle = dark ? '#d2b07a' : BRAND.green; px.fillRect(0, 0, W, 16);
+      px.fillStyle = C.eyebrow; px.font = `500 24px ${sans}`; if ('letterSpacing' in px) px.letterSpacing = '6px';
+      px.fillText(label, P, 110); if ('letterSpacing' in px) px.letterSpacing = '0px';
+      px.fillStyle = C.title; px.font = `500 56px ${serif}`;
+      const t = r.title.replace(/\s*\(.*\)$/, ''); let tt = t; while (px.measureText(tt).width > W - P * 2 && tt.length > 8) tt = tt.slice(0, -2); px.fillText(tt === t ? t : tt.replace(/\s*\S*$/, '') + '…', P, 180);
+      drawTab(px, P, W - P, 222, C.rule);
+      pages.push(pc); page = px; py = 290;
+    };
+    const lineH = opts.size === 'square' ? 36 : 39, fsz = opts.size === 'square' ? 26 : 28, stepBottom = H - 160;
+    const wrapOn = (ctx, text, font, maxW) => { ctx.font = font; const out = []; let cur = ''; String(text).split(/\s+/).forEach((w) => { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; }); if (cur) out.push(cur); return out; };
+    const label = (st) => (st.sec === 'ingredients' ? 'ingredients, continued' : sec === 'method' ? 'method, continued' : 'method');
+    for (const st of steps) {
+      if (!page || (st.sec === 'method' && sec === 'ingredients' && py + 140 > stepBottom)) { startPage(label(st)); sec = st.sec; }
+      else if (st.sec !== sec) {
+        // method starts on the same card as the last ingredients: a heading, then the steps
+        py += 20; page.fillStyle = C.eyebrow; page.font = `500 24px ${sans}`; if ('letterSpacing' in page) page.letterSpacing = '6px'; page.fillText('method', P, py); if ('letterSpacing' in page) page.letterSpacing = '0px'; py += 50; sec = st.sec;
+      }
+      if (st.head) {
+        if (py + 60 > stepBottom) startPage(label(st));
+        page.fillStyle = C.eyebrow; page.font = `italic 500 34px ${serif}`; page.fillText(st.head, P, py + 6); py += 56; continue;
+      }
+      if (!st.bullet) n++;
+      const ind = st.bullet ? 30 : 64;
+      let lines = wrapOn(page, st.text, `400 ${fsz}px ${sans}`, W - P * 2 - ind);
+      while (lines.length) {
+        const room = Math.floor((stepBottom - py) / lineH);
+        if (room < Math.min(2, lines.length)) { startPage(label(st)); continue; }
+        const chunk = lines.slice(0, room);
+        if (st.bullet) { page.fillStyle = C.bullet; page.beginPath(); page.arc(P + 6, py - 9, 5, 0, Math.PI * 2); page.fill(); }
+        else { page.fillStyle = C.bullet; page.font = `500 ${fsz + 6}px ${serif}`; page.fillText(String(n), P, py); }
+        page.fillStyle = C.text; page.font = `400 ${fsz}px ${sans}`;
+        chunk.forEach((ln, k) => page.fillText(ln, P + ind, py + k * lineH));
+        py += chunk.length * lineH + (st.bullet ? 8 : 22);
+        lines = lines.slice(chunk.length);
+        if (lines.length) startPage(label(st));
+      }
+    }
+    // signature and page numbers
+    for (let i = 0; i < pages.length; i++) {
+      const px = pages[i].getContext('2d');
+      await drawSignature(px, P, H - 58, 92, dark ? 'cream' : 'green');
+      if (pages.length > 1) { px.fillStyle = C.more; px.font = `500 24px ${sans}`; px.textAlign = 'right'; px.fillText(`${i + 1} / ${pages.length}`, W - P, H - 74); px.textAlign = 'left'; }
+    }
+    return Promise.all(pages.map((pc) => new Promise((res) => pc.toBlob(res, 'image/png'))));
   }
+  /** The share sheet: a live card preview with size, colour and note, three text formats, and quick sends. */
   function openShare(r) {
     const slug = RB.slugify(r.title) || 'recipe';
     const isWeb = /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname) && !window.claude;
-    sheet.open({ title: 'Share recipe', body: `
-      <div class="share-grid">
-        <button class="share-opt" data-s="card">${icon('i-image')}<b>Recipe card</b><span>A photo-ready image for messages and stories</span></button>
-        <button class="share-opt" data-s="text">${icon('i-chat')}<b>Text</b><span>Clean, formatted text for any app</span></button>
-        <button class="share-opt" data-s="html">${icon('i-file')}<b>Web page</b><span>A single .html file anyone can open, and import back into this app</span></button>
-        <button class="share-opt" data-s="copy">${icon('i-copy')}<b>Copy</b><span>Copy the text to your clipboard</span></button>
-        ${isWeb ? `<button class="share-opt" data-s="link">${icon('i-link')}<b>Link</b><span>A link to this recipe in your book</span></button>` : ''}
-      </div>
-      <div class="share-preview" hidden></div>`,
-    onMount: (el) => el.addEventListener('click', async (e) => {
-      const b = e.target.closest('[data-s]'); if (!b) return;
-      const kind = b.dataset.s;
-      if (kind === 'text') {
-        const t = shareText(r);
-        if (navigator.share) { try { await navigator.share({ title: r.title, text: t }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
-        copyText(t, 'Recipe copied as text');
-      } else if (kind === 'copy') copyText(shareText(r), 'Recipe copied');
-      else if (kind === 'link') copyText(location.origin + location.pathname + '#/r/' + encodeURIComponent(r.id), 'Link copied');
-      else if (kind === 'html') { await saveFile(new Blob([recipePage(r)], { type: 'text/html' }), slug + '.html', { share: true, title: r.title }); }
-      else if (kind === 'card') {
-        b.disabled = true;
-        try {
-          const blob = await cardImage(r);
-          const pv = $('.share-preview', el);
-          pv.hidden = false; pv.innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="Recipe card preview"><button class="btn primary" data-save-card>${icon('i-download')} Save image</button>`;
-          $('[data-save-card]', pv).addEventListener('click', () => saveFile(blob, slug + '.png', { share: true, title: r.title }));
-        } catch (err) { toast('Couldn’t draw the card'); } finally { b.disabled = false; }
+    const link = isWeb ? location.origin + location.pathname + '#/r/' + encodeURIComponent(r.id) : '';
+    const saved = LS.get('wrb.shareOpts', {});
+    const o = { as: saved.as || 'card', size: saved.size || 'post', look: saved.look || 'cream', ingredients: saved.ingredients !== false, method: saved.method !== false, text: saved.text || 'full', note: '' };
+    let blobs = [], drawing = 0, shown = 0;
+    const f = getScale(r.id);
+    const seg = (name, val, opts) => `<div class="seg sh-seg" role="radiogroup" data-o="${name}">${opts.map(([v, l, h]) => `<button type="button" role="radio" data-v="${v}" class="${val === v ? 'on' : ''}" aria-checked="${val === v}">${l}${h ? `<small>${h}</small>` : ''}</button>`).join('')}</div>`;
+    const el = sheet.open({ title: 'Share recipe', wide: true, cls: 'share-sheet', body: `
+      <div class="sh-layout">
+        <div class="sh-preview" aria-live="polite">
+          <div class="sh-card"><div class="sh-spin">Drawing card…</div><img alt="Recipe card preview" hidden><div class="sh-pages" hidden></div></div>
+          <pre class="sh-text" hidden></pre>
+          <div class="sh-page" hidden>${icon('i-file')}<b>${esc(r.title)}</b><p>A single web page anyone can open in a browser: photo-free, printable, with the full recipe. Anyone using waynesdays can import it straight into their book.</p></div>
+        </div>
+        <div class="sh-controls">
+          <div class="field"><span>Share as</span>${seg('as', o.as, [['card', 'Card'], ['text', 'Text'], ['page', 'Web page']])}</div>
+          <div class="sh-opt" data-for="card">
+            <div class="field"><span>Size</span>${seg('size', o.size, Object.entries(CARD_SIZES).map(([k, v]) => [k, v.label, v.hint]))}</div>
+            <div class="field"><span>Look</span>${seg('look', o.look, [['cream', 'Cream'], ['green', 'Green']])}</div>
+            <label class="check setting ${o.ingredients ? 'on' : ''}"><input type="checkbox" data-o="ingredients" ${o.ingredients ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span>Ingredients on the cover card</span></label>
+            ${r.steps.length ? `<label class="check setting ${o.method ? 'on' : ''}"><input type="checkbox" data-o="method" ${o.method ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span>Method pages <small class="muted">every step, as extra cards in the set</small></span></label>` : ''}
+          </div>
+          <div class="sh-opt" data-for="text">
+            <div class="field"><span>Include</span>${seg('text', o.text, [['full', 'Full recipe'], ['ingredients', 'Ingredients'], ['short', 'Just a taste']])}</div>
+          </div>
+          <label class="field sh-note-f" data-for-not="page"><span>Add a note <small>optional</small></span><input id="sh-note" maxlength="140" placeholder="Made this Sunday, you have to try it"></label>
+          ${f !== 1 ? `<p class="muted small sh-scale">${icon('i-utensils')} Shared at your current ${+f.toFixed(2)}× scale.</p>` : ''}
+          <div class="sh-actions">
+            <button class="btn primary big" data-sh="share">${icon('i-share')} <span>Share</span></button>
+            <button class="btn" data-sh="save">${icon('i-download')} <span>Save</span></button>
+            <button class="btn" data-sh="copy">${icon('i-copy')} <span>Copy text</span></button>
+          </div>
+          <div class="sh-quick" data-for-not="page"><span class="muted small">Send the text</span>
+            <a class="sh-q" data-q="sms" href="#" aria-label="Send by text message">${icon('i-chat')} Messages</a>
+            <a class="sh-q" data-q="wa" href="#" target="_blank" rel="noopener" aria-label="Send on WhatsApp">${icon('i-chat')} WhatsApp</a>
+            <a class="sh-q" data-q="mail" href="#" aria-label="Send by email">${icon('i-file')} Email</a>
+            ${link ? `<button class="sh-q" data-sh="link">${icon('i-link')} Copy link</button>` : ''}
+          </div>
+        </div>
+      </div>`,
+    onMount: () => {} });
+    const text = () => shareText(r, o.text, o.note) + (link && o.text !== 'full' ? '\n' + link : '');
+    const refreshQuick = () => {
+      const t = text();
+      const q = (k) => $(`[data-q="${k}"]`, el);
+      if (q('sms')) q('sms').href = 'sms:?&body=' + encodeURIComponent(t);
+      if (q('wa')) q('wa').href = 'https://wa.me/?text=' + encodeURIComponent(t);
+      if (q('mail')) q('mail').href = 'mailto:?subject=' + encodeURIComponent(r.title) + '&body=' + encodeURIComponent(t);
+    };
+    const urls = [];
+    const showPage = (i) => {
+      shown = i; const img = $('.sh-card img', el); img.src = urls[i]; img.hidden = false;
+      $$('.sh-pages button', el).forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i); });
+    };
+    const draw = async () => {
+      const n = ++drawing;
+      const card = $('.sh-card', el);
+      card.classList.add('busy'); card.dataset.size = o.size;
+      try {
+        const bs = await cardImages(r, o);
+        if (n !== drawing) return;
+        urls.forEach((u) => URL.revokeObjectURL(u)); urls.length = 0;
+        blobs = bs; bs.forEach((b) => urls.push(URL.createObjectURL(b)));
+        const strip = $('.sh-pages', el);
+        strip.hidden = bs.length < 2;
+        strip.innerHTML = bs.length > 1 ? urls.map((u, i) => `<button type="button" data-page="${i}" aria-label="Card ${i + 1} of ${bs.length}"><img src="${u}" alt=""></button>`).join('') + `<span class="muted small">${bs.length} cards · shared as a set</span>` : '';
+        showPage(Math.min(shown, bs.length - 1));
+      } catch (e) { console.error('card', e); if (n === drawing) toast('Couldn’t draw the card'); } finally { if (n === drawing) card.classList.remove('busy'); }
+    };
+    const redrawSoon = debounce(draw, 250);
+    const render = (what) => {
+      el.dataset.as = o.as;
+      $('.sh-card', el).hidden = o.as !== 'card';
+      $('.sh-text', el).hidden = o.as !== 'text';
+      $('.sh-page', el).hidden = o.as !== 'page';
+      $$('[data-for]', el).forEach((n) => { n.hidden = n.dataset.for !== o.as; });
+      $$('[data-for-not]', el).forEach((n) => { n.hidden = n.dataset.forNot === o.as; });
+      $('[data-sh="save"] span', el).textContent = o.as === 'card' ? (o.method && r.steps.length ? 'Save cards' : 'Save image') : o.as === 'page' ? 'Download page' : 'Save as file';
+      $('[data-sh="copy"]', el).hidden = o.as === 'page';
+      if (o.as === 'text') $('.sh-text', el).textContent = text();
+      refreshQuick();
+      if (o.as === 'card' && what !== 'note-only') (what === 'note' ? redrawSoon : draw)();
+      LS.set('wrb.shareOpts', { as: o.as, size: o.size, look: o.look, ingredients: o.ingredients, method: o.method, text: o.text });
+    };
+    const payload = () => (o.as === 'card' ? blobs.map((b, i) => ({ blob: b, name: slug + (o.size === 'post' ? '' : '-' + o.size) + (blobs.length > 1 ? '-' + (i + 1) : '') + '.png' }))
+      : o.as === 'page' ? [{ blob: new Blob([recipePage(r)], { type: 'text/html' }), name: slug + '.html' }]
+        : [{ blob: new Blob([text()], { type: 'text/plain' }), name: slug + '.txt' }]);
+    el.addEventListener('click', async (e) => {
+      const sb = e.target.closest('.sh-seg [data-v]');
+      if (sb) {
+        const name = sb.parentElement.dataset.o; o[name] = sb.dataset.v;
+        $$('[data-v]', sb.parentElement).forEach((b) => { b.classList.toggle('on', b === sb); b.setAttribute('aria-checked', b === sb); });
+        render(name === 'text' ? 'note-only' : name); return;
       }
-    }) });
+      const pg = e.target.closest('[data-page]'); if (pg) { showPage(+pg.dataset.page); return; }
+      const act = e.target.closest('[data-sh]'); if (!act) return;
+      const k = act.dataset.sh;
+      if (k === 'copy') copyText(text(), 'Recipe copied');
+      else if (k === 'link') copyText(link, 'Link copied');
+      else if (k === 'save') { const pl = payload(); for (const x of pl) { if (!(await saveFile(x.blob, x.name))) break; } }
+      else if (k === 'share') {
+        act.disabled = true;
+        try {
+          const pl = payload();
+          if (navigator.share) {
+            const data = { title: r.title, text: o.as === 'card' ? (o.note ? o.note + '\n\n' : '') + r.title + (link ? '\n' + link : '') : o.as === 'text' ? text() : r.title };
+            if (o.as !== 'text' && pl.length) { const files = pl.map((x) => new File([x.blob], x.name, { type: x.blob.type })); if (navigator.canShare && navigator.canShare({ files })) data.files = files; }
+            try { await navigator.share(data); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+          }
+          if (o.as === 'text') copyText(text(), 'Copied. Paste it anywhere');
+          else if (pl.length) { for (const x of pl) { if (!(await saveFile(x.blob, x.name))) break; } toast(o.as === 'card' ? (pl.length > 1 ? `${pl.length} cards saved. Attach them to any message` : 'Card saved. Attach it to any message') : 'Page saved'); }
+        } finally { act.disabled = false; }
+      }
+    });
+    el.addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-o="ingredients"], [data-o="method"]');
+      if (cb) { o[cb.dataset.o] = cb.checked; cb.closest('.check').classList.toggle('on', cb.checked); render(cb.dataset.o); }
+    });
+    $('#sh-note', el).addEventListener('input', (e) => { o.note = e.target.value; render('note'); });
+    render();
   }
 
   // ======================================================================
