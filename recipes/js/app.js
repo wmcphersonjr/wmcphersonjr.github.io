@@ -3035,10 +3035,11 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
       apps' safe zone (clear of the top 250px and bottom 340px, where their buttons sit). */
   async function storySlides(r, opts) {
     const W = 1080, H = 1920, P = 96, TOP = 270, BOT = H - 360;
+    const full = opts.length === 'full';
     const dark = opts.look === 'green';
     const { serif, sans } = BRAND;
-    const C = dark ? { bg: BRAND.green, title: BRAND.cream, eyebrow: '#d2b07a', text: BRAND.cream, soft: '#c6bfad', rule: BRAND.cream, accent: '#d2b07a' }
-      : { bg: BRAND.cream, title: BRAND.green, eyebrow: BRAND.brassText, text: BRAND.ink, soft: BRAND.ink2, rule: BRAND.green, accent: BRAND.brass };
+    const C = dark ? { bg: BRAND.green, title: BRAND.cream, eyebrow: '#d2b07a', text: BRAND.cream, soft: '#c6bfad', rule: BRAND.cream, accent: '#d2b07a', chip: 'rgba(210,176,122,.16)' }
+      : { bg: BRAND.cream, title: BRAND.green, eyebrow: BRAND.brassText, text: BRAND.ink, soft: BRAND.ink2, rule: BRAND.green, accent: BRAND.brass, chip: 'rgba(176,141,87,.14)' };
     try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) { /* */ }
     const m = store.meta(r.id);
     const load = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
@@ -3047,89 +3048,161 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     if (!img && r.image && !m.hideImage) { try { if (new URL(r.image, location.href).origin === location.origin) img = await load(r.image); } catch (e) { /* */ } }
     const title = r.title.replace(/\s*\(.*\)$/, '');
     const f = getScale(r.id);
+    const words = (t) => String(t).split(/\s+/).filter(Boolean).length;
     const wrap = (x, text, font, maxW) => { x.font = font; const out = []; let cur = ''; String(text).split(/\s+/).forEach((w) => { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; }); if (cur) out.push(cur); return out; };
     const spaced = (x, t, px, y, size, color, align) => { x.fillStyle = color; x.font = `500 ${size}px ${sans}`; if ('letterSpacing' in x) x.letterSpacing = Math.round(size * 0.24) + 'px'; x.textAlign = align || 'left'; x.fillText(t, px, y); if ('letterSpacing' in x) x.letterSpacing = '0px'; x.textAlign = 'left'; };
     const slides = [];
-    const slide = (bg) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = bg || C.bg; x.fillRect(0, 0, W, H); slides.push(c); return x; };
-    const heading = (x, eyebrow, small) => {
+    const slide = (bg, readMs) => { const c = document.createElement('canvas'); c.width = W; c.height = H; c.readMs = readMs || 4000; const x = c.getContext('2d'); x.fillStyle = bg || C.bg; x.fillRect(0, 0, W, H); slides.push(c); return x; };
+    const heading = (x, eyebrow, big) => {
       spaced(x, eyebrow, P, TOP + 10, 26, C.eyebrow);
-      x.fillStyle = C.title; x.font = `500 ${small ? 64 : 76}px ${serif}`;
-      const tl = wrap(x, title, x.font, W - P * 2).slice(0, 2); tl.forEach((ln, i) => x.fillText(ln, P, TOP + 92 + i * 78));
-      const y = TOP + 92 + (tl.length - 1) * 78 + 46; drawTab(x, P, W - P, y, C.rule); return y + 70;
+      x.fillStyle = C.title; x.font = `500 ${big ? 92 : 64}px ${serif}`;
+      const lh = big ? 96 : 78;
+      const tl = wrap(x, big || title, x.font, W - P * 2).slice(0, 2); tl.forEach((ln, i) => x.fillText(ln, P, TOP + (big ? 110 : 92) + i * lh));
+      const y = TOP + (big ? 110 : 92) + (tl.length - 1) * lh + 46; drawTab(x, P, W - P, y, C.rule); return y + 76;
     };
+    // a step's bold lead ("Marinate:") and the rest
+    const parseStep = (raw) => {
+      const t = stepText(raw);
+      const mm = t.match(/^\s*\*\*([^*]+?):?\*\*:?\s*/);
+      const label = mm ? mm[1].trim() : '';
+      const body = RB.stripMd(mm ? t.slice(mm[0].length) : t).trim();
+      const tm = body.match(/(\d+(?:\s*(?:to|-|–)\s*\d+)?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/i);
+      const temp = body.match(/(\d{3})\s*°\s*([FC])/);
+      return { label, body, time: tm ? tm[1].replace(/\s*(?:-|–)\s*/, ' to ') + ' ' + tm[2].replace(/^(sec|min|hr|hour)\w*$/i, (w) => ({ s: 'sec', m: 'min', h: 'hr' })[w[0].toLowerCase()] || w) : '', temp: temp ? temp[1] + '°' + temp[2] : '' };
+    };
+    const clock = (x, cx, cy, rr, color) => { x.strokeStyle = color; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, rr, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, cy - rr * 0.6); x.moveTo(cx, cy); x.lineTo(cx + rr * 0.45, cy + rr * 0.2); x.stroke(); };
+    const chip = (x, px, y, text) => {
+      x.font = `500 32px ${sans}`; const w = x.measureText(text).width + 90;
+      x.fillStyle = C.chip; x.beginPath(); if (x.roundRect) x.roundRect(px, y - 38, w, 56, 28); else x.rect(px, y - 38, w, 56); x.fill();
+      clock(x, px + 34, y - 10, 13, C.accent); x.fillStyle = C.title; x.fillText(text, px + 62, y);
+      return w;
+    };
+    // an ingredient line with its quantity in bold
+    const qtyRe = /^((?:about |juice of |zest of )?[\d½⅓⅔¼¾⅛⅜⅝⅞][\d\s./½⅓⅔¼¾⅛⅜⅝⅞]*(?:\s*(?:to|-|–)\s*[\d./½⅓⅔¼¾⅛⅜⅝⅞]+)?\s*(?:\(\d+[^)]*\)\s*)?(?:cups?|tbsp|tsp|tablespoons?|teaspoons?|oz|ounces?|lbs?|pounds?|g|kg|ml|l|inch(?:es)?|cans?|cloves?|sticks?|pieces?|heads?|bunch|slices?|large|medium|small)?\b)/i;
+    const ingLine = (x, text, px, y, size, maxW) => {
+      const lines = wrap(x, text, `400 ${size}px ${sans}`, maxW);
+      lines.forEach((ln, k) => {
+        const q = k === 0 && ln.match(qtyRe);
+        if (q) { x.fillStyle = C.title; x.font = `600 ${size}px ${sans}`; x.fillText(q[1], px, y); const qw = x.measureText(q[1]).width; x.fillStyle = C.text; x.font = `400 ${size}px ${sans}`; x.fillText(ln.slice(q[1].length), px + qw, y); }
+        else { x.fillStyle = C.text; x.font = `400 ${size}px ${sans}`; x.fillText(ln, px, y + k * size * 1.3); }
+      });
+      return lines.length;
+    };
+    const nIng = r.ingredients.reduce((a, g) => a + g.items.length, 0);
+    const allSteps = [];
+    r.steps.forEach((g) => g.items.forEach((t) => allSteps.push(parseStep(t))));
 
     // 1. cover: full-bleed photo, title over a soft gradient
     {
-      const x = slide(BRAND.green);
+      const x = slide(BRAND.green, 3500);
       if (img) {
         const k = Math.max(W / img.width, H / img.height), dw = img.width * k, dh = img.height * k;
         x.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-        const g = x.createLinearGradient(0, H * 0.38, 0, H);
-        g.addColorStop(0, 'rgba(12,22,17,0)'); g.addColorStop(0.55, 'rgba(12,22,17,.72)'); g.addColorStop(1, 'rgba(12,22,17,.92)');
+        const g = x.createLinearGradient(0, H * 0.34, 0, H);
+        g.addColorStop(0, 'rgba(12,22,17,0)'); g.addColorStop(0.5, 'rgba(12,22,17,.7)'); g.addColorStop(1, 'rgba(12,22,17,.93)');
         x.fillStyle = g; x.fillRect(0, 0, W, H);
       } else {
-        x.strokeStyle = 'rgba(210,176,122,.55)'; x.lineWidth = 2; x.strokeRect(P / 2, P / 2 + 160, W - P, H - P - 320);
+        x.strokeStyle = 'rgba(210,176,122,.5)'; x.lineWidth = 2; x.strokeRect(P / 2, TOP - 60, W - P, BOT - TOP + 160);
+        const seal = await brandArt('monogram-cream'); if (seal) x.drawImage(seal, W / 2 - 90, TOP + 120, 180, 180);
       }
-      let y = BOT - 40;
-      const lines = wrap(x, title, `500 112px ${serif}`, W - P * 2).slice(0, 4);
-      const noteLines = opts.note ? wrap(x, '“' + opts.note.trim() + '”', `italic 500 44px ${serif}`, W - P * 2).slice(0, 3) : [];
-      const facts = [r.time && r.time.replace(/\s*\(.*\)$/, ''), f !== 1 ? (r.yield ? r.yield + ' ×' + (+f.toFixed(2)) : '×' + (+f.toFixed(2))) : r.yield].filter(Boolean).join('  ·  ');
-      y -= noteLines.length * 58 + (noteLines.length ? 30 : 0) + (facts ? 70 : 0);
-      const top = y - lines.length * 112;
-      spaced(x, String(r.category || 'recipe').toLowerCase(), P, top - 30, 28, '#d2b07a');
-      x.fillStyle = '#f6f1e6'; x.font = `500 112px ${serif}`; lines.forEach((ln, i) => x.fillText(ln, P, top + 90 + i * 112));
-      y = top + 90 + (lines.length - 1) * 112;
-      if (facts) { y += 70; x.fillStyle = '#e3dccb'; x.font = `400 36px ${sans}`; x.fillText(facts, P, y); }
-      if (noteLines.length) { y += 30; x.fillStyle = '#f6f1e6'; x.font = `italic 500 44px ${serif}`; noteLines.forEach((ln) => { y += 58; x.fillText(ln, P, y); }); }
-      spaced(x, 'tap for the recipe  →', W - P, BOT + 70, 24, '#d2b07a', 'right');
+      const lines = wrap(x, title, `500 116px ${serif}`, W - P * 2).slice(0, 4);
+      const noteLines = opts.note ? wrap(x, '“' + opts.note.trim() + '”', `italic 500 46px ${serif}`, W - P * 2).slice(0, 3) : [];
+      const time = r.time && r.time.replace(/\s*\(.*\)$/, '');
+      const facts = [time, f !== 1 ? (r.yield ? r.yield + ' ×' + (+f.toFixed(2)) : '×' + (+f.toFixed(2))) : r.yield].filter(Boolean).join('  ·  ');
+      const counts = [nIng ? nIng + ' ingredients' : '', allSteps.length ? allSteps.length + ' steps' : ''].filter(Boolean).join('  ·  ');
+      const factLines = facts ? wrap(x, facts, `500 38px ${sans}`, W - P * 2).slice(0, 2) : [];
+      let h = lines.length * 116 + factLines.length * 50 + (factLines.length ? 14 : 0) + (counts ? 52 : 0) + (noteLines.length ? 40 + noteLines.length * 60 : 0);
+      let y = BOT - h;
+      spaced(x, String(r.category || 'recipe').toLowerCase(), P, y - 6, 28, '#d2b07a');
+      x.fillStyle = '#f7f2e8'; x.font = `500 116px ${serif}`; lines.forEach((ln, i) => x.fillText(ln, P, y + 104 + i * 116));
+      y += 104 + (lines.length - 1) * 116;
+      if (factLines.length) { y += 14; x.fillStyle = '#ece5d4'; x.font = `500 38px ${sans}`; factLines.forEach((ln) => { y += 50; x.fillText(ln, P, y); }); }
+      if (counts) { y += 52; x.fillStyle = '#cfc6b2'; x.font = `400 32px ${sans}`; x.fillText(counts, P, y); }
+      if (noteLines.length) { y += 40; x.fillStyle = '#f7f2e8'; x.font = `italic 500 46px ${serif}`; noteLines.forEach((ln) => { y += 60; x.fillText(ln, P, y); }); }
+      spaced(x, 'tap for the recipe  →', W - P, BOT + 80, 24, '#d2b07a', 'right');
     }
-    // 2. what you need
+    // 2. what you need: one slide if it fits (two columns for long lists), more only in full mode
     if (opts.ingredients && r.ingredients.length) {
       const items = [];
       r.ingredients.forEach((g) => { if (g.name && r.ingredients.length > 1) items.push({ head: g.name }); g.items.forEach((it) => items.push({ text: RB.stripMd(ingText(it, f)) })); });
-      let x = null, y = 0, cont = false;
-      const start = () => { x = slide(); y = heading(x, cont ? 'what you need, continued' : 'what you need', true); cont = true; };
+      const oneCol = items.length <= 15, size = oneCol ? 42 : items.length <= 26 ? 34 : 30;
+      const colW = oneCol ? W - P * 2 : (W - P * 2 - 40) / 2;
+      let x = null, y = 0, cont = false, col = 0, top = 0;
+      const start = () => { x = slide(C.bg, 4000); y = top = heading(x, cont ? 'what you need, continued' : `what you need · ${nIng}`); cont = true; col = 0; };
       start();
       for (const it of items) {
-        if (it.head) { if (y + 70 > BOT) start(); x.fillStyle = C.eyebrow; x.font = `italic 500 40px ${serif}`; x.fillText(it.head, P, y + 10); y += 66; continue; }
-        const ls = wrap(x, it.text, `400 40px ${sans}`, W - P * 2 - 40);
-        if (y + ls.length * 52 > BOT) start();
-        x.fillStyle = C.accent; x.beginPath(); x.arc(P + 8, y - 12, 7, 0, Math.PI * 2); x.fill();
-        x.fillStyle = C.text; x.font = `400 40px ${sans}`; ls.forEach((ln, k) => x.fillText(ln, P + 40, y + k * 52));
-        y += ls.length * 52 + 16;
+        const px = P + col * (colW + 40);
+        if (it.head) {
+          const hl = wrap(x, it.head, `italic 500 ${size}px ${serif}`, colW).slice(0, 2);
+          if (y + size * 1.3 * hl.length + size * 0.3 > BOT) { if (!oneCol && col === 0) { col = 1; y = top; } else start(); }
+          x.fillStyle = C.eyebrow; x.font = `italic 500 ${size}px ${serif}`; hl.forEach((ln, k) => x.fillText(ln, P + col * (colW + 40), y + 4 + k * size * 1.2)); y += size * 1.2 * (hl.length - 1) + size * 1.55; continue;
+        }
+        const n = wrap(x, it.text, `400 ${size}px ${sans}`, colW - 36).length;
+        if (y + n * size * 1.3 > BOT) { if (!oneCol && col === 0) { col = 1; y = top; } else start(); }
+        const qx = P + col * (colW + 40);
+        x.fillStyle = C.accent; x.beginPath(); x.arc(qx + 8, y - size * 0.3, 6, 0, Math.PI * 2); x.fill();
+        ingLine(x, it.text, qx + 34, y, size, colW - 36);
+        y += n * size * 1.3 + size * 0.36;
       }
+      slides[slides.length - 1].readMs = 3000 + items.length * 330;
     }
-    // 3. the steps, big and few per slide
-    if (opts.method && r.steps.length) {
-      const steps = [];
-      r.steps.forEach((g) => g.items.forEach((t) => steps.push({ text: RB.stripMd(stepText(t)), group: g.name })));
-      let x = null, y = 0, n = 0;
-      const start = () => { x = slide(); y = heading(x, `step ${n + 1} of ${steps.length}`, true); };
-      for (const st of steps) {
-        const ls = wrap(x || slide(), st.text, `400 46px ${sans}`, W - P * 2 - 110);
-        if (!x || y + ls.length * 60 + 40 > BOT) { if (!x) slides.pop(); start(); }
-        n++;
-        x.fillStyle = C.accent; x.font = `500 96px ${serif}`; x.fillText(String(n), P, y + 46);
-        x.fillStyle = C.text; x.font = `400 46px ${sans}`; ls.forEach((ln, k) => x.fillText(ln, P + 110, y + k * 60));
-        y += ls.length * 60 + 64;
+    // 3. the method
+    if (opts.method && allSteps.length) {
+      if (!full) {
+        // highlights: how it comes together, each step as a headline
+        let x = null, y = 0, n = 0;
+        const start = () => { x = slide(C.bg, 4500); y = heading(x, 'how it comes together', 'The steps'); };
+        start();
+        for (const st of allSteps) {
+          n++;
+          const head = st.label || st.body.split(/(?<=[.;])\s/)[0].replace(/[.;]$/, '');
+          const hl = wrap(x, head, `500 48px ${serif}`, W - P * 2 - 120 - (st.time ? 0 : 0)).slice(0, 2);
+          const need = hl.length * 58 + (st.time || st.temp ? 64 : 0) + 34;
+          if (y + need > BOT) start();
+          x.fillStyle = C.accent; x.font = `500 64px ${serif}`; x.fillText(String(n), P, y + 8);
+          x.fillStyle = C.title; x.font = `500 48px ${serif}`; hl.forEach((ln, k) => x.fillText(ln, P + 96, y + k * 58));
+          y += (hl.length - 1) * 58;
+          if (st.time || st.temp) { y += 64; chip(x, P + 96, y, [st.temp, st.time].filter(Boolean).join(' · ')); }
+          y += 70;
+        }
+        slides.slice(-1)[0].readMs = 2500 + allSteps.length * 700;
+      } else {
+        // full: every step, one to three per slide, label as a headline
+        let x = null, y = 0, n = 0, wordsOn = 0;
+        const start = () => { if (x) slides[slides.length - 1].readMs = Math.min(10000, Math.max(3500, 1800 + wordsOn * 240)); x = slide(C.bg); wordsOn = 0; y = heading(x, `step ${n + 1} of ${allSteps.length}`); };
+        for (const st of allSteps) {
+          const probe = x || document.createElement('canvas').getContext('2d');
+          const hl = st.label ? wrap(probe, st.label, `500 54px ${serif}`, W - P * 2 - 120) : [];
+          const bl = wrap(probe, st.body, `400 44px ${sans}`, W - P * 2 - 120);
+          const need = hl.length * 62 + bl.length * 58 + (st.time || st.temp ? 80 : 0) + 40;
+          if (!x || y + need > BOT) start();
+          n++; wordsOn += words(st.body);
+          x.fillStyle = C.accent; x.font = `500 100px ${serif}`; x.fillText(String(n), P, y + 50);
+          let yy = y;
+          if (hl.length) { x.fillStyle = C.title; x.font = `500 54px ${serif}`; hl.forEach((ln) => { x.fillText(ln, P + 120, yy); yy += 62; }); yy += 8; }
+          x.fillStyle = C.text; x.font = `400 44px ${sans}`; bl.forEach((ln) => { x.fillText(ln, P + 120, yy); yy += 58; });
+          if (st.time || st.temp) { yy += 34; chip(x, P + 120, yy, [st.temp, st.time].filter(Boolean).join(' · ')); yy += 20; }
+          y = yy + 70;
+        }
+        slides[slides.length - 1].readMs = Math.min(10000, Math.max(3500, 1800 + wordsOn * 240));
       }
     }
     // 4. close
     {
-      const x = slide(BRAND.green);
+      const x = slide(BRAND.green, 3000);
       const seal = await brandArt('seal-cream');
-      if (seal) { const s2 = 420; x.drawImage(seal, (W - s2) / 2, H / 2 - 420, s2, s2 * (seal.naturalHeight || seal.height) / (seal.naturalWidth || seal.width)); }
+      if (seal) { const s2 = 400; x.drawImage(seal, (W - s2) / 2, H / 2 - 430, s2, s2 * (seal.naturalHeight || seal.height) / (seal.naturalWidth || seal.width)); }
       x.textAlign = 'center';
-      x.fillStyle = '#f6f1e6'; x.font = `500 84px ${serif}`;
-      const lines = wrap(x, opts.note ? 'Make it yourself' : 'Your turn', x.font, W - P * 2);
-      lines.forEach((ln, i) => x.fillText(ln, W / 2, H / 2 + 120 + i * 90));
-      x.fillStyle = '#d2b07a'; x.font = `italic 500 48px ${serif}`;
-      wrap(x, title, x.font, W - P * 2).slice(0, 2).forEach((ln, i) => x.fillText(ln, W / 2, H / 2 + 220 + (lines.length - 1) * 90 + i * 60));
+      x.fillStyle = '#f7f2e8'; x.font = `500 88px ${serif}`;
+      x.fillText('Your turn', W / 2, H / 2 + 110);
+      x.fillStyle = '#d2b07a'; x.font = `italic 500 50px ${serif}`;
+      wrap(x, title, x.font, W - P * 2).slice(0, 2).forEach((ln, i) => x.fillText(ln, W / 2, H / 2 + 200 + i * 62));
+      x.fillStyle = '#cfc6b2'; x.font = `400 34px ${sans}`;
+      wrap(x, full ? 'Screenshot the ingredients for your shopping trip.' : 'Screenshot the ingredients, and ask me for the full recipe.', x.font, W - P * 2 - 80).forEach((ln, i) => x.fillText(ln, W / 2, H / 2 + 360 + i * 46));
       x.textAlign = 'left';
-      spaced(x, 'from waynesdays', W / 2, BOT + 40, 26, '#c6bfad', 'center');
+      spaced(x, 'from waynesdays', W / 2, BOT + 60, 26, '#c6bfad', 'center');
     }
-    // tiny page marks, inside the safe zone
-    slides.forEach((c, i) => { if (i === 0 || i === slides.length - 1) return; const x = c.getContext('2d'); spaced(x, `${i + 1} / ${slides.length}`, W - P, BOT + 70, 22, C.soft, 'right'); });
+    slides.forEach((c, i) => { if (i === 0 || i === slides.length - 1) return; spaced(c.getContext('2d'), `${i + 1} / ${slides.length}`, W - P, BOT + 80, 22, C.soft, 'right'); });
     return { canvases: slides, blobs: await Promise.all(slides.map((c) => new Promise((res) => c.toBlob(res, 'image/png')))) };
   }
   /** The story slides as a short video (MP4 where the browser can record it, else WebM), with gentle crossfades
@@ -3140,7 +3213,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     const type = types.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
     if (!type) throw new Error('NO_VIDEO');
     const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-    const durs = canvases.map((_, i) => (i === 0 ? 3200 : i === canvases.length - 1 ? 2400 : 4200));
+    const durs = canvases.map((c) => c.readMs || 4000);
     const fade = 450, total = durs.reduce((a, b) => a + b, 0);
     const stream = c.captureStream(fps);
     const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6e6 });
@@ -3302,7 +3375,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     const isWeb = /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname) && !window.claude;
     const link = isWeb ? location.origin + location.pathname + '#/r/' + encodeURIComponent(r.id) : '';
     const saved = LS.get('wrb.shareOpts', {});
-    const o = { as: saved.as || 'card', size: saved.sizeV2 ? saved.size : 'story', look: saved.look || 'cream', ingredients: saved.ingredients !== false, method: saved.method !== false, text: saved.text || 'full', note: '' };
+    const o = { length: saved.length || 'highlights', as: saved.as || 'card', size: saved.sizeV2 ? saved.size : 'story', look: saved.look || 'cream', ingredients: saved.ingredients !== false, method: saved.method !== false, text: saved.text || 'full', note: '' };
     let blobs = [], drawing = 0, shown = 0;
     const canVideo = !!(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream);
     const f = getScale(r.id);
@@ -3318,6 +3391,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
           <div class="field"><span>Share as</span>${seg('as', o.as, [['card', 'Card'], ['text', 'Text'], ['page', 'Web page']])}</div>
           <div class="sh-opt" data-for="card">
             <div class="field"><span>Size</span>${seg('size', o.size, Object.entries(CARD_SIZES).map(([k, v]) => [k, v.label, v.hint]))}</div>
+            <div class="field sh-len"><span>Story length</span>${seg('length', o.length, [['highlights', 'Highlights', '4–5 slides'], ['full', 'Every step']])}</div>
             <div class="field"><span>Look</span>${seg('look', o.look, [['cream', 'Cream'], ['green', 'Green']])}</div>
             <label class="check setting ${o.ingredients ? 'on' : ''}"><input type="checkbox" data-o="ingredients" ${o.ingredients ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span class="lbl-ing">Ingredients</span></label>
             ${r.steps.length ? `<label class="check setting ${o.method ? 'on' : ''}"><input type="checkbox" data-o="method" ${o.method ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span class="lbl-met">Steps <small class="muted">every step, on its own cards</small></span></label>` : ''}
@@ -3386,7 +3460,8 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
       if (o.as === 'text') $('.sh-text', el).textContent = text();
       refreshQuick();
       if (o.as === 'card' && what !== 'note-only') (what === 'note' ? redrawSoon : draw)();
-      LS.set('wrb.shareOpts', { as: o.as, size: o.size, sizeV2: true, look: o.look, ingredients: o.ingredients, method: o.method, text: o.text });
+      $('.sh-len', el).hidden = o.size !== 'story';
+      LS.set('wrb.shareOpts', { length: o.length, as: o.as, size: o.size, sizeV2: true, look: o.look, ingredients: o.ingredients, method: o.method, text: o.text });
     };
     const payload = () => (o.as === 'card' ? blobs.map((b, i) => ({ blob: b, name: slug + (o.size === 'post' ? '' : '-' + o.size) + (blobs.length > 1 ? '-' + (i + 1) : '') + '.png' }))
       : o.as === 'page' ? [{ blob: new Blob([recipePage(r)], { type: 'text/html' }), name: slug + '.html' }]
