@@ -3167,24 +3167,44 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
         }
         slides.slice(-1)[0].readMs = 2500 + allSteps.length * 700;
       } else {
-        // full: every step, one to three per slide, label as a headline
-        let x = null, y = 0, n = 0, wordsOn = 0;
-        const start = () => { if (x) slides[slides.length - 1].readMs = Math.min(10000, Math.max(3500, 1800 + wordsOn * 240)); x = slide(C.bg); wordsOn = 0; y = heading(x, `step ${n + 1} of ${allSteps.length}`); };
-        for (const st of allSteps) {
-          const probe = x || document.createElement('canvas').getContext('2d');
-          const hl = st.label ? wrap(probe, st.label, `500 54px ${serif}`, W - P * 2 - 120) : [];
-          const bl = wrap(probe, st.body, `400 44px ${sans}`, W - P * 2 - 120);
-          const need = hl.length * 62 + bl.length * 58 + (st.time || st.temp ? 80 : 0) + 40;
-          if (!x || y + need > BOT) start();
-          n++; wordsOn += words(st.body);
-          x.fillStyle = C.accent; x.font = `500 100px ${serif}`; x.fillText(String(n), P, y + 50);
-          let yy = y;
-          if (hl.length) { x.fillStyle = C.title; x.font = `500 54px ${serif}`; hl.forEach((ln) => { x.fillText(ln, P + 120, yy); yy += 62; }); yy += 8; }
-          x.fillStyle = C.text; x.font = `400 44px ${sans}`; bl.forEach((ln) => { x.fillText(ln, P + 120, yy); yy += 58; });
-          if (st.time || st.temp) { yy += 34; chip(x, P + 120, yy, [st.temp, st.time].filter(Boolean).join(' · ')); yy += 20; }
-          y = yy + 70;
-        }
-        slides[slides.length - 1].readMs = Math.min(10000, Math.max(3500, 1800 + wordsOn * 240));
+        // every step, in full: the label as a headline with its timer, then the whole instruction.
+        // Measure first, then spread the steps evenly over the slides they need.
+        const IND = 100, TW = W - P * 2 - IND;
+        const probe = document.createElement('canvas').getContext('2d');
+        const laid = allSteps.map((st) => {
+          const tag = [st.temp, st.time].filter(Boolean).join(' · ');
+          probe.font = `500 32px ${sans}`; const chipW = tag ? probe.measureText(tag).width + 110 : 0;
+          const hl = st.label ? wrap(probe, st.label, `500 50px ${serif}`, TW - chipW) : [];
+          const bl = wrap(probe, st.body, `400 40px ${sans}`, TW);
+          return { st, tag, hl, bl, h: hl.length * 58 + (hl.length ? 4 : 0) + (tag && !hl.length ? 66 : 0) + bl.length * 52 + 54 };
+        });
+        const cap = BOT - (TOP + 92 + 46 + 76) + 54;
+        const pack = (limit) => { const pages = [[]]; let used = 0; laid.forEach((l) => { if (pages[pages.length - 1].length && used + l.h > limit) { pages.push([]); used = 0; } pages[pages.length - 1].push(l); used += l.h; }); return pages; };
+        const k = pack(cap).length;
+        const total = laid.reduce((a, l) => a + l.h, 0);
+        let pages = pack(cap);
+        for (let lim = Math.ceil(total / k); lim <= cap; lim += 20) { const p2 = pack(lim); if (p2.length === k) { pages = p2; break; } }
+        let n = 0;
+        pages.forEach((group) => {
+          const x = slide(C.bg);
+          let y = heading(x, ' ');
+          const first = n + 1;
+          let wordsOn = 0;
+          group.forEach(({ st, tag, hl, bl }) => {
+            n++; wordsOn += words(st.body);
+            x.fillStyle = C.accent; x.font = `500 84px ${serif}`; x.fillText(String(n), P, y + 40);
+            let yy = y;
+            if (hl.length) {
+              x.fillStyle = C.title; x.font = `500 50px ${serif}`; hl.forEach((ln) => { x.fillText(ln, P + IND, yy); yy += 58; });
+              if (tag) { x.font = `500 50px ${serif}`; chip(x, P + IND + x.measureText(hl[hl.length - 1]).width + 24, yy - 58 - 2, tag); }
+              yy += 4;
+            } else if (tag) { chip(x, P + IND, yy + 4, tag); yy += 66; }
+            x.fillStyle = C.text; x.font = `400 40px ${sans}`; bl.forEach((ln) => { x.fillText(ln, P + IND, yy); yy += 52; });
+            y = yy + 54;
+          });
+          spaced(x, first === n ? `step ${n} of ${allSteps.length}` : `steps ${first}–${n} of ${allSteps.length}`, P, TOP + 10, 26, C.eyebrow);
+          slides[slides.length - 1].readMs = Math.min(12000, Math.max(4000, 2000 + wordsOn * 230));
+        });
       }
     }
     // 4. close
@@ -3375,7 +3395,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     const isWeb = /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname) && !window.claude;
     const link = isWeb ? location.origin + location.pathname + '#/r/' + encodeURIComponent(r.id) : '';
     const saved = LS.get('wrb.shareOpts', {});
-    const o = { length: saved.length || 'highlights', as: saved.as || 'card', size: saved.sizeV2 ? saved.size : 'story', look: saved.look || 'cream', ingredients: saved.ingredients !== false, method: saved.method !== false, text: saved.text || 'full', note: '' };
+    const o = { length: saved.lenV2 ? saved.length : 'full', as: saved.as || 'card', size: saved.sizeV2 ? saved.size : 'story', look: saved.look || 'cream', ingredients: saved.ingredients !== false, method: saved.method !== false, text: saved.text || 'full', note: '' };
     let blobs = [], drawing = 0, shown = 0;
     const canVideo = !!(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream);
     const f = getScale(r.id);
@@ -3391,7 +3411,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
           <div class="field"><span>Share as</span>${seg('as', o.as, [['card', 'Card'], ['text', 'Text'], ['page', 'Web page']])}</div>
           <div class="sh-opt" data-for="card">
             <div class="field"><span>Size</span>${seg('size', o.size, Object.entries(CARD_SIZES).map(([k, v]) => [k, v.label, v.hint]))}</div>
-            <div class="field sh-len"><span>Story length</span>${seg('length', o.length, [['highlights', 'Highlights', '4–5 slides'], ['full', 'Every step']])}</div>
+            <div class="field sh-len"><span>Story length</span>${seg('length', o.length, [['full', 'Every step', 'complete'], ['highlights', 'Quick look', '4–5 slides']])}</div>
             <div class="field"><span>Look</span>${seg('look', o.look, [['cream', 'Cream'], ['green', 'Green']])}</div>
             <label class="check setting ${o.ingredients ? 'on' : ''}"><input type="checkbox" data-o="ingredients" ${o.ingredients ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span class="lbl-ing">Ingredients</span></label>
             ${r.steps.length ? `<label class="check setting ${o.method ? 'on' : ''}"><input type="checkbox" data-o="method" ${o.method ? 'checked' : ''}><span class="box">${icon('i-check')}</span><span class="lbl-met">Steps <small class="muted">every step, on its own cards</small></span></label>` : ''}
@@ -3461,7 +3481,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
       refreshQuick();
       if (o.as === 'card' && what !== 'note-only') (what === 'note' ? redrawSoon : draw)();
       $('.sh-len', el).hidden = o.size !== 'story';
-      LS.set('wrb.shareOpts', { length: o.length, as: o.as, size: o.size, sizeV2: true, look: o.look, ingredients: o.ingredients, method: o.method, text: o.text });
+      LS.set('wrb.shareOpts', { length: o.length, lenV2: true, as: o.as, size: o.size, sizeV2: true, look: o.look, ingredients: o.ingredients, method: o.method, text: o.text });
     };
     const payload = () => (o.as === 'card' ? blobs.map((b, i) => ({ blob: b, name: slug + (o.size === 'post' ? '' : '-' + o.size) + (blobs.length > 1 ? '-' + (i + 1) : '') + '.png' }))
       : o.as === 'page' ? [{ blob: new Blob([recipePage(r)], { type: 'text/html' }), name: slug + '.html' }]
