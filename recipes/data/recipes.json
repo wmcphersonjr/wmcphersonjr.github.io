@@ -2,7 +2,7 @@
  "format": "waynesdays-recipes",
  "version": 1,
  "title": "Waynesdays Recipe Book",
- "updatedAt": "2026-12-24T04:01:32.973Z",
+ "updatedAt": "2026-12-24T04:02:07.886Z",
  "recipes": [
   {
    "id": "freeman-house-chai-concentrate",
@@ -6702,6 +6702,67 @@
    ],
    "createdAt": "2026-10-31T18:15:36.361Z",
    "updatedAt": "2026-10-31T18:15:36.361Z"
+  },
+  {
+   "id": "digestive-mukhwas",
+   "title": "Digestive Mukhwas",
+   "description": "A savory after-meal seed mix built around the classic gas and bloating remedies: fennel, ajwain and cumin.",
+   "category": "Sauces, Spices and Ferments",
+   "tags": [
+    "indian",
+    "spice blend",
+    "digestive",
+    "after meal",
+    "make-ahead",
+    "vegan"
+   ],
+   "time": "40 min",
+   "yield": "About 20 servings (1/2 tsp each)",
+   "image": "",
+   "ingredients": [
+    {
+     "name": "",
+     "note": "",
+     "items": [
+      "1/2 cup fennel seeds",
+      "2 tbsp ajwain (carom seeds)",
+      "2 tbsp cumin seeds",
+      "1 tsp dry ginger powder (sonth)",
+      "1 tsp black salt (kala namak)",
+      "1 tbsp lemon juice",
+      "1/2 tsp green cardamom seeds, lightly crushed"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "name": "",
+     "items": [
+      "In a bowl, toss the fennel, ajwain and cumin with the lemon juice, ginger and black salt until evenly coated.",
+      "Rest 15 minutes so the seeds absorb the lemon and spices.",
+      "Dry roast in a pan over low heat, stirring constantly, about 6 minutes, until completely dry and fragrant. Do not let them darken.",
+      "Spread on a plate and cool fully, about 15 minutes, then stir in the cardamom.",
+      "Store in an airtight jar. Chew about 1/2 tsp slowly after meals."
+     ]
+    }
+   ],
+   "notes": [
+    "Ajwain is potent, so start with a small serving. It is traditionally avoided in large amounts during pregnancy.",
+    "Ajwain does most of the work for gas; cumin and ginger help with bloating; fennel keeps it pleasant to chew."
+   ],
+   "extras": [
+    {
+     "title": "Gentler, sweeter version",
+     "body": "Swap half the cumin for extra fennel and add a little rock sugar."
+    },
+    {
+     "title": "As a tea",
+     "body": "Steep 1 tsp each of fennel, cumin and ajwain in hot water for 10 minutes for an after dinner tea."
+    }
+   ],
+   "sources": [],
+   "createdAt": "2026-12-24T04:02:07.886Z",
+   "updatedAt": "2026-12-24T04:02:07.886Z"
   },
   {
    "id": "fresh-pasta-dough",

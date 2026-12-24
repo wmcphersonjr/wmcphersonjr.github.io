@@ -18,7 +18,7 @@ Every recipe pulled from past chats, compiled in one place. Grouped by category.
 
 **Soups:** Split Pea Soup · Butternut Squash Congee With Chile Oil · Red Peas Soup · Soup Joumou · Sancocho · Best Black Bean Soup · Coconut Black Bean Soup · Lemony White Bean Soup With Turkey and Greens · Citrusy Lentil and Sweet Potato Soup · Pumpkin Soup · Thomas Keller's Butternut Squash Soup With Brown Butter · Sherried Lentil Soup With Sausage and Croutons · Sweet Potato Miso Soup · Jamaican Chicken and Pumpkin Soup · Tom Kha Gai (Chicken in Coconut Milk)
 
-**Sauces, Spices and Ferments:** Nonna's Sunday Sugo · Ponzu Sauce · Pumpkin Pie Spice Blend · Kimchi · Panang Curry Paste (Nam Prik Gaeng Panang)
+**Sauces, Spices and Ferments:** Nonna's Sunday Sugo · Ponzu Sauce · Pumpkin Pie Spice Blend · Kimchi · Panang Curry Paste (Nam Prik Gaeng Panang) · Digestive Mukhwas
 
 **Basics and Technique:** Fresh Pasta Dough · Basic Risotto
 
@@ -4121,6 +4121,45 @@ Pounded in a mortar from dried chilies, white peppercorns, lemongrass, galangal,
 - The paste lasts at least a month in the refrigerator if you stir-fry it in oil first.
 
 *Source: Phuket Thai Cooking Academy (class handout): http://www.phuketthaicookingacademy.com*
+
+---
+
+## Digestive Mukhwas
+
+A savory after-meal seed mix built around the classic gas and bloating remedies: fennel, ajwain and cumin.
+
+**Tags:** indian, spice blend, digestive, after meal, make-ahead, vegan
+**Time:** 40 min
+
+**Yield:** About 20 servings (1/2 tsp each)
+
+**Ingredients**
+- 1/2 cup fennel seeds
+- 2 tbsp ajwain (carom seeds)
+- 2 tbsp cumin seeds
+- 1 tsp dry ginger powder (sonth)
+- 1 tsp black salt (kala namak)
+- 1 tbsp lemon juice
+- 1/2 tsp green cardamom seeds, lightly crushed
+
+**Method**
+1. In a bowl, toss the fennel, ajwain and cumin with the lemon juice, ginger and black salt until evenly coated.
+2. Rest 15 minutes so the seeds absorb the lemon and spices.
+3. Dry roast in a pan over low heat, stirring constantly, about 6 minutes, until completely dry and fragrant. Do not let them darken.
+4. Spread on a plate and cool fully, about 15 minutes, then stir in the cardamom.
+5. Store in an airtight jar. Chew about 1/2 tsp slowly after meals.
+
+**Notes**
+- Ajwain is potent, so start with a small serving. It is traditionally avoided in large amounts during pregnancy.
+- Ajwain does most of the work for gas; cumin and ginger help with bloating; fennel keeps it pleasant to chew.
+
+### Gentler, sweeter version
+
+Swap half the cumin for extra fennel and add a little rock sugar.
+
+### As a tea
+
+Steep 1 tsp each of fennel, cumin and ajwain in hot water for 10 minutes for an after dinner tea.
 
 ---
 
