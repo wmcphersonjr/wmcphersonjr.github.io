@@ -738,6 +738,7 @@ Danielle's oatmeal chocolate chip cookies from Live Well Bake Often: packed with
 - Make ahead: the dough keeps 2 to 3 days, covered tightly in the fridge. If it's too cold to scoop, let it sit 20 minutes at room temperature.
 - Freeze dough: scoop, roll and gently flatten the balls on a parchment-lined sheet, freeze, then store in a freezer bag up to 3 months. Bake from frozen, adding 1 to 2 minutes if needed.
 - Baked cookies freeze well up to 3 months. Thaw to room temperature before serving.
+- Cover photo: your own batch, cooling on the rack.
 
 *Source: Live Well Bake Often (Danielle): https://www.livewellbakeoften.com/soft-chewy-oatmeal-chocolate-chip-cookies/*
 

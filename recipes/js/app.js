@@ -3610,6 +3610,8 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     'cajun-honey-butter-chicken-with-crispy-smashed-potatoes': 'A video still with its caption removed.',
     'coconut-hot-chocolate': 'Small and blurry.',
   };
+  /** Book photos that are the cook's own (sent in chat and added to the book), so they count as "yours". */
+  const OWN_BOOK_PHOTOS = new Set(['soft-and-chewy-oatmeal-chocolate-chip-cookies']);
   const journal = {
     /** A recipe's cooks, newest first. Older "cooked" dates with no journal entry show as plain entries. */
     cooks(id) {
@@ -3624,7 +3626,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     toApprove() {
       return Object.keys(PHOTO_REVIEW).map((id) => store.byId(id)).filter((r) => r && r.image && !this.ownCover(r.id) && !store.meta(r.id).photoOk && !store.meta(r.id).hideImage);
     },
-    needsPhoto(id) { return store.meta(id).photoWanted !== false && !this.ownCover(id); },
+    needsPhoto(id) { return store.meta(id).photoWanted !== false && !this.ownCover(id) && !(OWN_BOOK_PHOTOS.has(id) && !store.meta(id).hideImage); },
     /** Add photos to the gallery; the first photo of yours replaces a stock or empty cover. */
     photoPatch(m, ids) {
       const patch = { photos: (m.photos || []).concat(ids) };

@@ -2,7 +2,7 @@
  "format": "waynesdays-recipes",
  "version": 1,
  "title": "Waynesdays Recipe Book",
- "updatedAt": "2026-12-24T04:26:42.228Z",
+ "updatedAt": "2026-12-24T18:42:41.957Z",
  "recipes": [
   {
    "id": "freeman-house-chai-concentrate",
@@ -1265,7 +1265,8 @@
     "Only have salted butter? Cut the salt to a tiny pinch.",
     "Make ahead: the dough keeps 2 to 3 days, covered tightly in the fridge. If it's too cold to scoop, let it sit 20 minutes at room temperature.",
     "Freeze dough: scoop, roll and gently flatten the balls on a parchment-lined sheet, freeze, then store in a freezer bag up to 3 months. Bake from frozen, adding 1 to 2 minutes if needed.",
-    "Baked cookies freeze well up to 3 months. Thaw to room temperature before serving."
+    "Baked cookies freeze well up to 3 months. Thaw to room temperature before serving.",
+    "Cover photo: your own batch, cooling on the rack."
    ],
    "extras": [],
    "sources": [
@@ -1275,7 +1276,7 @@
     }
    ],
    "createdAt": "2026-10-17T02:17:17.715Z",
-   "updatedAt": "2026-10-17T02:17:17.715Z"
+   "updatedAt": "2026-12-24T18:42:41.957Z"
   },
   {
    "id": "pan-de-muerto",
