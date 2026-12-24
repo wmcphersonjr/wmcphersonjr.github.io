@@ -744,7 +744,7 @@
   function updateBadges() {
     const n = groceries.list.filter((x) => !x.checked).length;
     $$('[data-grocery-count]').forEach((b) => { b.textContent = n; b.hidden = !n; });
-    let j = 0; try { j = journal.wanted().due.length; } catch (e) { /* before the journal is ready */ }
+    let j = 0; try { j = journal.wanted().due.length + journal.toApprove().length; } catch (e) { /* before the journal is ready */ }
     $$('[data-journal-count]').forEach((b) => { b.textContent = j; b.hidden = !j; });
   }
 
@@ -1075,6 +1075,7 @@
     return `<section class="today" aria-label="Today"><div class="today-head"><h2>Today</h2><span>${esc(now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }))}</span></div><div class="today-grid">${cards.join('')}</div></section>`;
   }
   function coverImg(r, m, size) {
+    if (!m.cover && m.hideImage) return '';
     if (m.cover) return `<img data-photo="${esc(m.cover)}" data-size="${size || 'thumb'}" alt="" ${r.image ? `src="${esc(r.image)}" referrerpolicy="no-referrer"` : ''}>`;
     if (r.image) return `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
     return '';
@@ -1286,7 +1287,7 @@
               <div><dt>${icon('i-star')}Your rating</dt><dd class="rate" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button role="radio" aria-checked="${m.rating === n}" class="${m.rating >= n ? 'on' : ''}" data-act="rate" data-v="${n}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</dd></div>
             </dl>
             ${r.tags.length ? `<p class="tags">${r.tags.map((t) => `<a class="tag" href="#/?tag=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</p>` : ''}
-            ${photoFlag ? `<button class="photo-flag no-print" data-act="r-tab" data-tab="yours">${icon('i-camera')} Your photo wanted</button>` : ''}
+            ${journal.toApprove().some((x) => x.id === r.id) ? `<button class="photo-flag no-print" data-act="r-tab" data-tab="yours">${icon('i-image')} Photo needs your OK</button>` : photoFlag ? `<button class="photo-flag no-print" data-act="r-tab" data-tab="yours">${icon('i-camera')} Your photo wanted</button>` : ''}
           </div>
           <div class="r-actions no-print">
             ${nSteps ? `<button class="btn primary big cook-cta" data-act="cook">${icon('i-play')} Start cooking</button>` : ''}
@@ -3048,7 +3049,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     const m = store.meta(r.id);
     const load = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
     if (m.cover) { const u = await photos.url(m.cover, 'full'); if (u) img = await load(u); }
-    if (!img && r.image) { try { if (new URL(r.image, location.href).origin === location.origin) img = await load(r.image); } catch (e) { /* */ } }
+    if (!img && r.image && !m.hideImage) { try { if (new URL(r.image, location.href).origin === location.origin) img = await load(r.image); } catch (e) { /* */ } }
     let y;
     const ih = opts.ingredients ? S.ih : Math.round(S.ih * 1.25);
     if (img) {
@@ -3350,6 +3351,17 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
   // the cover. Recipes cooked lately or planned soon that have no photo of yours are
   // flagged, and a cook logged without photos can ask for them later.
   // ======================================================================
+  /** Book photos that need the cook's OK: cleaned-up screenshots and low-quality images. Each can be kept,
+      replaced with a photo of yours, or removed (the title cover shows instead). */
+  const PHOTO_REVIEW = {
+    'butter-chicken': 'A cleaned-up video still: a spoon was removed, so the middle is soft.',
+    'gochujang-chicken-and-rice': 'A cleaned-up video still: buttons and captions were removed.',
+    'thai-lemongrass-chicken-with-coconut-curry-and-crispy-egg': 'A retouched screenshot; the chicken is motion-blurred.',
+    'crack-fried-rice': 'A video still with its caption removed.',
+    'spicy-coconut-chilli-and-lime-chicken-bone-broth-bowl': 'A cleaned-up video still: a spoon, hand and captions were removed.',
+    'cajun-honey-butter-chicken-with-crispy-smashed-potatoes': 'A video still with its caption removed.',
+    'coconut-hot-chocolate': 'Small and blurry.',
+  };
   const journal = {
     /** A recipe's cooks, newest first. Older "cooked" dates with no journal entry show as plain entries. */
     cooks(id) {
@@ -3360,6 +3372,10 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
       return list.sort((a, b) => b.at.localeCompare(a.at));
     },
     ownCover(id) { const m = store.meta(id); return !!(m.cover && (m.photos || []).includes(m.cover)); },
+    /** Book photos waiting for the cook's OK. */
+    toApprove() {
+      return Object.keys(PHOTO_REVIEW).map((id) => store.byId(id)).filter((r) => r && r.image && !this.ownCover(r.id) && !store.meta(r.id).photoOk && !store.meta(r.id).hideImage);
+    },
     needsPhoto(id) { return store.meta(id).photoWanted !== false && !this.ownCover(id); },
     /** Add photos to the gallery; the first photo of yours replaces a stock or empty cover. */
     photoPatch(m, ids) {
@@ -3561,12 +3577,19 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
         ${!ph.length && c.photoDue ? `<small class="ce-due">${Date.parse(c.photoDue) <= Date.now() ? 'photo reminder due' : 'reminder ' + esc(new Date(c.photoDue).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}</small>` : ''}</div>`}
     </li>`;
   }
+  function approveBoxHtml(r, withArt) {
+    return `<div class="approve-box">${withArt ? `<a href="#/r/${encodeURIComponent(r.id)}" class="ab-art"><img src="${esc(r.image)}" alt=""></a>` : ''}
+      <div class="ab-txt">${withArt ? `<a href="#/r/${encodeURIComponent(r.id)}"><b>${esc(r.title)}</b></a>` : `<b>${icon('i-image')} Is this photo OK?</b>`}<p>${esc(PHOTO_REVIEW[r.id] || '')}</p>
+        <div class="ab-act"><button class="btn small" data-act="photo-ok" data-id="${esc(r.id)}">${icon('i-check')} Looks good</button>
+          <label class="btn small primary">${icon('i-camera')} Use my photo<input type="file" accept="image/*" multiple data-act="add-photo" data-id="${esc(r.id)}" hidden></label>
+          <button class="linkish" data-act="photo-hide" data-id="${esc(r.id)}">Remove photo</button></div></div></div>`;
+  }
   function journalPanelHtml(r) {
     const cooks = journal.cooks(r.id);
     const flag = journal.needsPhoto(r.id);
     return `<section class="panel journal-panel no-print">
       <div class="panel-head"><h2>Cook journal</h2><button class="btn small primary" data-act="log-cook">${icon('i-flame')} Log a cook</button></div>
-      ${flag ? `<p class="photo-want">${icon('i-camera')} No photo of yours yet. Add one when you log a cook and it becomes the cover.</p>` : ''}
+      ${journal.toApprove().some((x) => x.id === r.id) ? approveBoxHtml(r) : flag ? `<p class="photo-want">${icon('i-camera')} No photo of yours yet. Add one when you log a cook and it becomes the cover.</p>` : ''}
       ${cooks.length ? `<ol class="cook-timeline">${cooks.map((c) => cookEntryHtml(r, c)).join('')}</ol>` : '<p class="muted small">Each time you make this, log how it went, what you changed and a photo. It builds up here, cook by cook.</p>'}
     </section>`;
   }
@@ -3587,6 +3610,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     main.innerHTML = `<section class="wrap journal">
       ${pageHead('Cook journal', 'Your cooks &amp; photos', `${all.length} cook${all.length === 1 ? '' : 's'} logged · ${gallery.length} photo${gallery.length === 1 ? '' : 's'} of yours`)}
       ${w.due.length ? `<section class="panel jw due"><h2>${icon('i-camera')} Photos to add</h2><p class="muted small">You asked for a reminder on these cooks.</p><ul class="jw-list">${w.due.map((x) => row(x.r, 'cooked ' + relDays(x.c.at), `<label class="btn small primary">${icon('i-camera')} Add photo<input type="file" accept="image/*" multiple data-act="cook-photo" data-id="${esc(x.r.id)}" data-cid="${esc(x.c.id)}" hidden></label><button class="linkish" data-act="cook-remind-off" data-id="${esc(x.r.id)}" data-cid="${esc(x.c.id)}">Skip</button>`)).join('')}</ul></section>` : ''}
+      ${journal.toApprove().length ? `<section class="panel jw approve"><h2>${icon('i-image')} Photos to approve</h2><p class="muted small">These book photos are cleaned-up screenshots or low quality. Keep each one, swap in a photo of yours, or remove it.</p>${journal.toApprove().map((r) => approveBoxHtml(r, true)).join('')}</section>` : ''}
       ${un.length ? `<section class="panel jw"><h2>${icon('i-flame')} Did you cook it?</h2><p class="muted small">Planned, but not logged yet.</p><ul class="jw-list">${un.map((x) => row(x.r, 'planned ' + dayName(x.day), `<button class="btn small primary" data-act="log-cook" data-id="${esc(x.r.id)}" data-day="${x.day}">Log it</button><button class="linkish" data-act="journal-skip" data-pid="${esc(x.pid)}">Didn’t make it</button>`)).join('')}</ul></section>` : ''}
       <section class="panel jw"><h2>${icon('i-image')} Your photo wanted</h2>
         <p class="muted small">Recipes you’ve cooked lately or have planned that don’t have a photo of yours yet. Your first photo becomes the cover.</p>
@@ -4569,6 +4593,8 @@ Judge composition, height, color contrast, cleanliness of the rim, portion and h
       }
       case 'cook-remind-off': journal.update(el.dataset.id, el.dataset.cid, { photoDue: '' }); refreshAfterJournal(el.dataset.id); break;
       case 'journal-skip': LS.set('wrb.journalSkip', LS.get('wrb.journalSkip', []).concat(el.dataset.pid).slice(-300)); refreshAfterJournal(''); if (route.name === 'book') viewBook($('#main')); break;
+      case 'photo-ok': { const id = el.dataset.id; store.setMeta(id, { photoOk: true }); toast('Photo approved', { label: 'Undo', run: () => { store.setMeta(id, { photoOk: false }); refreshAfterJournal(id); } }); refreshAfterJournal(id); break; }
+      case 'photo-hide': { const id = el.dataset.id; store.setMeta(id, { hideImage: true }); toast('Photo removed. The title cover shows until you add yours', { label: 'Undo', run: () => { store.setMeta(id, { hideImage: false }); refreshAfterJournal(id); } }); refreshAfterJournal(id); break; }
       case 'photo-unwant': {
         const id = el.dataset.id || rid; store.setMeta(id, { photoWanted: false });
         toast('Won’t ask for a photo of this one', { label: 'Undo', run: () => { store.setMeta(id, { photoWanted: true }); refreshAfterJournal(id); } });
