@@ -2,7 +2,7 @@
  "format": "waynesdays-recipes",
  "version": 1,
  "title": "Waynesdays Recipe Book",
- "updatedAt": "2026-12-25T22:35:12.518Z",
+ "updatedAt": "2026-12-25T22:36:35.028Z",
  "recipes": [
   {
    "id": "freeman-house-chai-concentrate",
@@ -2401,7 +2401,7 @@
    ],
    "time": "42 min (30 min prep and resting, 12 min baking)",
    "yield": "12 large cookies",
-   "image": "",
+   "image": "images/brownie-crinkle-cookies-home.jpg",
    "ingredients": [
     {
      "name": "Brownie cookies",
@@ -2440,6 +2440,7 @@
    "notes": [
     "By Chelsey White (Chelsweets).",
     "Your tweak: 1/4 tsp peppermint extract made them taste like soft Thin Mints.",
+    "Cover photo: your batch, with flaky salt, from your Christmas cookie plate.",
     "Keys to success: whisk the eggs and sugar hard, and let the scooped batter rest the full 15 minutes.",
     "Spreading too much or runny batter: the chocolate was too hot. Let it cool more before mixing.",
     "No crinkles or dull tops: whisk the eggs and sugar longer, and check your baking soda is fresh (it fades after about 6 months).",
@@ -2457,7 +2458,7 @@
     }
    ],
    "createdAt": "2026-12-25T22:35:12.518Z",
-   "updatedAt": "2026-12-25T22:35:12.518Z"
+   "updatedAt": "2026-12-25T22:36:35.028Z"
   },
   {
    "id": "jamaican-brown-stew-oxtail",
@@ -7041,6 +7042,28 @@
    "photos": [],
    "cover": "",
    "updatedAt": "2026-12-25T17:00:00.000Z"
+  },
+  "brownie-crinkle-cookies": {
+   "fav": false,
+   "cooked": [
+    "2026-12-24T16:00:00.000Z"
+   ],
+   "cooks": [
+    {
+     "id": "cook-brownie-1224",
+     "at": "2026-12-24T16:00:00.000Z",
+     "rating": 0,
+     "notes": "Tasted like soft Thin Mints.",
+     "tweaks": "Added 1/4 tsp peppermint extract.",
+     "photos": [],
+     "photoDue": ""
+    }
+   ],
+   "notes": "",
+   "rating": 0,
+   "photos": [],
+   "cover": "",
+   "updatedAt": "2026-12-25T23:00:00.000Z"
   }
  },
  "plan": {},

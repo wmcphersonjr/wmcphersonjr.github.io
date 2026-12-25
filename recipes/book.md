@@ -1453,6 +1453,7 @@ Thick, chewy ginger molasses cookies with brown sugar, dark molasses and warm sp
 
 Brownies in cookie form: fudgy, chewy centers and shiny, crackly tops from a batter that's practically half dark chocolate. Your twist: a little peppermint extract turns them into soft Thin Mints.
 
+**Image:** images/brownie-crinkle-cookies-home.jpg
 **Tags:** cookies, chocolate, brownie, crinkle, peppermint, christmas, no mixer
 **Time:** 42 min (30 min prep and resting, 12 min baking)
 **Yield:** 12 large cookies
@@ -1484,6 +1485,7 @@ Brownies in cookie form: fudgy, chewy centers and shiny, crackly tops from a bat
 **Notes**
 - By Chelsey White (Chelsweets).
 - Your tweak: 1/4 tsp peppermint extract made them taste like soft Thin Mints.
+- Cover photo: your batch, with flaky salt, from your Christmas cookie plate.
 - Keys to success: whisk the eggs and sugar hard, and let the scooped batter rest the full 15 minutes.
 - Spreading too much or runny batter: the chocolate was too hot. Let it cool more before mixing.
 - No crinkles or dull tops: whisk the eggs and sugar longer, and check your baking soda is fresh (it fades after about 6 months).
