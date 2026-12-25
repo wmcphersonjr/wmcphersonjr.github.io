@@ -2,7 +2,7 @@
  "format": "waynesdays-recipes",
  "version": 1,
  "title": "Waynesdays Recipe Book",
- "updatedAt": "2026-12-25T22:36:35.028Z",
+ "updatedAt": "2026-12-25T22:38:36.008Z",
  "recipes": [
   {
    "id": "freeman-house-chai-concentrate",
@@ -2459,6 +2459,78 @@
    ],
    "createdAt": "2026-12-25T22:35:12.518Z",
    "updatedAt": "2026-12-25T22:36:35.028Z"
+  },
+  {
+   "id": "christmas-m-and-m-cookies",
+   "title": "Christmas M&M Cookies",
+   "description": "Soft and chewy in the middle, crisp and golden at the edges, and loaded with red and green M&M's. Mall-style cookies dressed up for Christmas, made for cookie swaps and gifting.",
+   "category": "Baking and Sweets",
+   "tags": [
+    "cookies",
+    "m&m",
+    "christmas",
+    "holiday",
+    "gifting",
+    "make-ahead",
+    "freezer-friendly"
+   ],
+   "time": "2 hr 10 min (including chilling; 11 to 15 min baking per batch)",
+   "yield": "36 cookies",
+   "image": "images/christmas-mm-cookies-home.jpg",
+   "ingredients": [
+    {
+     "name": "Cookies",
+     "note": "",
+     "items": [
+      "1 cup unsalted butter, at room temperature (do not melt)",
+      "1 cup packed brown sugar",
+      "1 cup white sugar",
+      "2 eggs, at room temperature",
+      "2 1/2 tsp pure vanilla extract",
+      "2 1/2 cups (366 g) all-purpose flour, scooped and leveled with a knife",
+      "1 tsp kosher salt",
+      "1 tsp baking soda",
+      "1 tsp baking powder",
+      "2 1/4 cups Christmas M&M's, divided (or chocolate chips or butterscotch chips)"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "name": "",
+     "items": [
+      "**Cream:** In a stand mixer with the paddle, cream the butter, brown sugar and white sugar on medium for 3 minutes, until light, fluffy and pale yellow.",
+      "**Eggs:** Add the eggs and vanilla and mix until combined, scraping down the sides of the bowl.",
+      "**Dry:** Add the flour, salt, baking soda and baking powder and mix on low until just combined. Fold in 1 3/4 cups of the M&M's.",
+      "**Chill:** Scoop the dough into 2-tablespoon balls and set them on a baking sheet; they can sit close together while they chill. Refrigerate at least 30 minutes, or freeze 20 minutes. Or chill the whole bowl at least 2 hours.",
+      "**Heat:** Heat the oven to 350°F and line baking sheets with parchment.",
+      "**Top:** Place 12 chilled dough balls on each sheet, leaving room to spread. Press a few of the remaining M&M's onto each so they stick into the dough.",
+      "**Bake:** Bake 11 to 13 minutes for soft centers (just slightly golden at the edges), or 13 to 15 minutes for crisp cookies. Rest 5 minutes on the sheet, then cool completely on a wire rack."
+     ]
+    }
+   ],
+   "notes": [
+    "By Gaby Dalkin (What's Gaby Cooking).",
+    "Measure the flour by scooping, not spooning, or weigh 366 g. Spooned flour comes up short and the cookies spread flat.",
+    "Soften the butter; don't melt it. Cream the full 3 minutes.",
+    "Don't overmix once the flour goes in.",
+    "Chill: at least 30 minutes for scooped dough, 2 hours for the whole bowl. Overnight is even better; the dough keeps 2 days in the fridge.",
+    "For perfectly round cookies, swirl an oversized biscuit cutter around each one straight out of the oven.",
+    "Swaps: any seasonal M&M's, minis, peanut butter or mint M&M's, Reese's Pieces, semisweet or butterscotch chips, or white chocolate and sprinkles. Keep the total mix-ins about the same.",
+    "Salted butter works; reduce the kosher salt.",
+    "Freeze 2-tablespoon scoops on a sheet, then bag them up to 3 months; add a little baking time. Baked cookies freeze up to 3 months.",
+    "Store airtight at room temperature up to a week.",
+    "Cover photo: your batch, fresh from the oven."
+   ],
+   "extras": [],
+   "sources": [
+    {
+     "label": "What's Gaby Cooking (Gaby Dalkin)",
+     "url": "https://whatsgabycooking.com/christmas-mm-cookies/"
+    }
+   ],
+   "createdAt": "2026-12-25T22:38:36.008Z",
+   "updatedAt": "2026-12-25T22:38:36.008Z"
   },
   {
    "id": "jamaican-brown-stew-oxtail",
@@ -7064,6 +7136,28 @@
    "photos": [],
    "cover": "",
    "updatedAt": "2026-12-25T23:00:00.000Z"
+  },
+  "christmas-m-and-m-cookies": {
+   "fav": false,
+   "cooked": [
+    "2026-12-24T16:00:00.000Z"
+   ],
+   "cooks": [
+    {
+     "id": "cook-mm-1224",
+     "at": "2026-12-24T16:00:00.000Z",
+     "rating": 0,
+     "notes": "Part of the Christmas cookie plate.",
+     "tweaks": "",
+     "photos": [],
+     "photoDue": ""
+    }
+   ],
+   "notes": "",
+   "rating": 0,
+   "photos": [],
+   "cover": "",
+   "updatedAt": "2026-12-25T23:10:00.000Z"
   }
  },
  "plan": {},

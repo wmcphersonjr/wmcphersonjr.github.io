@@ -10,7 +10,7 @@ Every recipe pulled from past chats, compiled in one place. Grouped by category.
 
 **Breakfast:** Fluffy Pancakes · Buttermilk Cornbread Waffles · McDonald's Fruit and Maple Oatmeal (Copycat) · Golden Diner Pancakes · Shakshuka With Feta · Waffles · Dutch Baby · Eggnog Overnight French Toast · Lula Cafe Buttermilk Pancakes
 
-**Baking and Sweets:** Sugar Moon Espresso Cornflake Cookies (Copycat) · Bakery Cookie Skillet · Soft and Chewy Oatmeal Chocolate Chip Cookies · Pan de Muerto · Latino Foodie Pan de Muerto · Gingerbread Latte Cookies · Chocolate Soufflés · Conchas · Peach Cobbler · Warm Sweet Potato-Apple Pone · Strawberry Shortcake · London Fog Loaf Cake · Homemade Cinnamon Rolls · Kevin Gillespie's Warm Banana Pudding with Meringue · Jamaican Banana Fritters · Jamaican Sweet Potato Pudding · Mango Sticky Rice (Khao Neaw Ma-Muang) · Soft and Chewy Ginger Molasses Cookies · Brownie Crinkle Cookies
+**Baking and Sweets:** Sugar Moon Espresso Cornflake Cookies (Copycat) · Bakery Cookie Skillet · Soft and Chewy Oatmeal Chocolate Chip Cookies · Pan de Muerto · Latino Foodie Pan de Muerto · Gingerbread Latte Cookies · Chocolate Soufflés · Conchas · Peach Cobbler · Warm Sweet Potato-Apple Pone · Strawberry Shortcake · London Fog Loaf Cake · Homemade Cinnamon Rolls · Kevin Gillespie's Warm Banana Pudding with Meringue · Jamaican Banana Fritters · Jamaican Sweet Potato Pudding · Mango Sticky Rice (Khao Neaw Ma-Muang) · Soft and Chewy Ginger Molasses Cookies · Brownie Crinkle Cookies · Christmas M&M Cookies
 
 **Mains:** Jamaican Brown Stew Oxtail (5 lb Practice Batch + Competition Plating) · Jerk Spiced Duck Tacos (Bon Appétit) · Mexican Style Flank Steak Tacos · Short Rib Bulgogi · Thai Red Curry with Chicken · Thai Green Curry with Chicken · Khao Pad (Thai Fried Rice) · Nigerian Red Stew · Nonna Style Turkey Meatballs · Creamy Lemon Pesto Pasta · Oxtail and Butter Beans · Birria de Res (Beef Birria) · Quesabirria Tacos · Stew Peas and Spinners · Spicy Red Pesto Pasta · Ricotta Pasta Alla Vodka · Pasta Alla Norma Sorta · Grilled Cheese With Apples and Apple Butter · Golden Krust Jamaican Oxtail Stew · Roast Chicken With Maple Butter and Rosemary · Smoked Mackerel Rundown · Peruvian Roasted Chicken With Spicy Cilantro Sauce · Peruvian Pork Stew With Chiles, Lime and Apples · Closed On Sunday Chicken Sandwich · Crack Fried Rice · Brown Stew Chicken · Gochujang Chicken and Rice · Brown Rice and Kabocha Squash Bowl (Lula Cafe Style) · Panang Curry with Chicken (Gaeng Panang Gai) · Pineapple Fried Rice (Khao Pad Sapparot) · Stir-Fried Chicken with Hot Basil (Gai Pad Ka Prao) · Butter Chicken · Cajun Honey Butter Chicken with Crispy Smashed Potatoes · Thai Lemongrass Chicken with Coconut Curry and Crispy Egg · Duck Confit Congee · Spicy Coconut Chilli and Lime Chicken Bone Broth Bowl
 
@@ -1496,6 +1496,53 @@ Brownies in cookie form: fudgy, chewy centers and shiny, crackly tops from a bat
 - Storage: airtight up to 3 days at room temperature, a week in the fridge, or a month frozen. The batter can't be frozen.
 
 *Source: Chelsweets (Chelsey White): https://chelsweets.com/brownie-cookies/*
+
+---
+
+## Christmas M&M Cookies
+
+Soft and chewy in the middle, crisp and golden at the edges, and loaded with red and green M&M's. Mall-style cookies dressed up for Christmas, made for cookie swaps and gifting.
+
+**Image:** images/christmas-mm-cookies-home.jpg
+**Tags:** cookies, m&m, christmas, holiday, gifting, make-ahead, freezer-friendly
+**Time:** 2 hr 10 min (including chilling; 11 to 15 min baking per batch)
+**Yield:** 36 cookies
+
+**Cookies**
+- 1 cup unsalted butter, at room temperature (do not melt)
+- 1 cup packed brown sugar
+- 1 cup white sugar
+- 2 eggs, at room temperature
+- 2 1/2 tsp pure vanilla extract
+- 2 1/2 cups (366 g) all-purpose flour, scooped and leveled with a knife
+- 1 tsp kosher salt
+- 1 tsp baking soda
+- 1 tsp baking powder
+- 2 1/4 cups Christmas M&M's, divided (or chocolate chips or butterscotch chips)
+
+**Method**
+1. **Cream:** In a stand mixer with the paddle, cream the butter, brown sugar and white sugar on medium for 3 minutes, until light, fluffy and pale yellow.
+2. **Eggs:** Add the eggs and vanilla and mix until combined, scraping down the sides of the bowl.
+3. **Dry:** Add the flour, salt, baking soda and baking powder and mix on low until just combined. Fold in 1 3/4 cups of the M&M's.
+4. **Chill:** Scoop the dough into 2-tablespoon balls and set them on a baking sheet; they can sit close together while they chill. Refrigerate at least 30 minutes, or freeze 20 minutes. Or chill the whole bowl at least 2 hours.
+5. **Heat:** Heat the oven to 350°F and line baking sheets with parchment.
+6. **Top:** Place 12 chilled dough balls on each sheet, leaving room to spread. Press a few of the remaining M&M's onto each so they stick into the dough.
+7. **Bake:** Bake 11 to 13 minutes for soft centers (just slightly golden at the edges), or 13 to 15 minutes for crisp cookies. Rest 5 minutes on the sheet, then cool completely on a wire rack.
+
+**Notes**
+- By Gaby Dalkin (What's Gaby Cooking).
+- Measure the flour by scooping, not spooning, or weigh 366 g. Spooned flour comes up short and the cookies spread flat.
+- Soften the butter; don't melt it. Cream the full 3 minutes.
+- Don't overmix once the flour goes in.
+- Chill: at least 30 minutes for scooped dough, 2 hours for the whole bowl. Overnight is even better; the dough keeps 2 days in the fridge.
+- For perfectly round cookies, swirl an oversized biscuit cutter around each one straight out of the oven.
+- Swaps: any seasonal M&M's, minis, peanut butter or mint M&M's, Reese's Pieces, semisweet or butterscotch chips, or white chocolate and sprinkles. Keep the total mix-ins about the same.
+- Salted butter works; reduce the kosher salt.
+- Freeze 2-tablespoon scoops on a sheet, then bag them up to 3 months; add a little baking time. Baked cookies freeze up to 3 months.
+- Store airtight at room temperature up to a week.
+- Cover photo: your batch, fresh from the oven.
+
+*Source: What's Gaby Cooking (Gaby Dalkin): https://whatsgabycooking.com/christmas-mm-cookies/*
 
 ---
 
