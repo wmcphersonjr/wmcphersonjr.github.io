@@ -10,7 +10,7 @@ Every recipe pulled from past chats, compiled in one place. Grouped by category.
 
 **Breakfast:** Fluffy Pancakes · Buttermilk Cornbread Waffles · McDonald's Fruit and Maple Oatmeal (Copycat) · Golden Diner Pancakes · Shakshuka With Feta · Waffles · Dutch Baby · Eggnog Overnight French Toast · Lula Cafe Buttermilk Pancakes
 
-**Baking and Sweets:** Sugar Moon Espresso Cornflake Cookies (Copycat) · Bakery Cookie Skillet · Soft and Chewy Oatmeal Chocolate Chip Cookies · Pan de Muerto · Latino Foodie Pan de Muerto · Gingerbread Latte Cookies · Chocolate Soufflés · Conchas · Peach Cobbler · Warm Sweet Potato-Apple Pone · Strawberry Shortcake · London Fog Loaf Cake · Homemade Cinnamon Rolls · Kevin Gillespie's Warm Banana Pudding with Meringue · Jamaican Banana Fritters · Jamaican Sweet Potato Pudding · Mango Sticky Rice (Khao Neaw Ma-Muang)
+**Baking and Sweets:** Sugar Moon Espresso Cornflake Cookies (Copycat) · Bakery Cookie Skillet · Soft and Chewy Oatmeal Chocolate Chip Cookies · Pan de Muerto · Latino Foodie Pan de Muerto · Gingerbread Latte Cookies · Chocolate Soufflés · Conchas · Peach Cobbler · Warm Sweet Potato-Apple Pone · Strawberry Shortcake · London Fog Loaf Cake · Homemade Cinnamon Rolls · Kevin Gillespie's Warm Banana Pudding with Meringue · Jamaican Banana Fritters · Jamaican Sweet Potato Pudding · Mango Sticky Rice (Khao Neaw Ma-Muang) · Soft and Chewy Ginger Molasses Cookies · Brownie Crinkle Cookies
 
 **Mains:** Jamaican Brown Stew Oxtail (5 lb Practice Batch + Competition Plating) · Jerk Spiced Duck Tacos (Bon Appétit) · Mexican Style Flank Steak Tacos · Short Rib Bulgogi · Thai Red Curry with Chicken · Thai Green Curry with Chicken · Khao Pad (Thai Fried Rice) · Nigerian Red Stew · Nonna Style Turkey Meatballs · Creamy Lemon Pesto Pasta · Oxtail and Butter Beans · Birria de Res (Beef Birria) · Quesabirria Tacos · Stew Peas and Spinners · Spicy Red Pesto Pasta · Ricotta Pasta Alla Vodka · Pasta Alla Norma Sorta · Grilled Cheese With Apples and Apple Butter · Golden Krust Jamaican Oxtail Stew · Roast Chicken With Maple Butter and Rosemary · Smoked Mackerel Rundown · Peruvian Roasted Chicken With Spicy Cilantro Sauce · Peruvian Pork Stew With Chiles, Lime and Apples · Closed On Sunday Chicken Sandwich · Crack Fried Rice · Brown Stew Chicken · Gochujang Chicken and Rice · Brown Rice and Kabocha Squash Bowl (Lula Cafe Style) · Panang Curry with Chicken (Gaeng Panang Gai) · Pineapple Fried Rice (Khao Pad Sapparot) · Stir-Fried Chicken with Hot Basil (Gai Pad Ka Prao) · Butter Chicken · Cajun Honey Butter Chicken with Crispy Smashed Potatoes · Thai Lemongrass Chicken with Coconut Curry and Crispy Egg · Duck Confit Congee · Spicy Coconut Chilli and Lime Chicken Bone Broth Bowl
 
@@ -1391,6 +1391,109 @@ Sticky rice soaked in warm sweetened, salted coconut milk, served with ripe chil
 - From a Phuket Thai Cooking Academy class (Cook'N Thai).
 - The handout lists coconut cream and pandan leaves but the steps don't use them. Traditionally the pandan simmers in the coconut milk and the cream is spooned over the rice to serve.
 - With all Thai meals, always taste before serving and adjust the flavor to your preference.
+
+---
+
+## Soft and Chewy Ginger Molasses Cookies
+
+Thick, chewy ginger molasses cookies with brown sugar, dark molasses and warm spices, rolled in sugar for a sparkly crust. Extra soft and easy to make, and you finished yours with a maple icing drizzle.
+
+**Image:** images/soft-chewy-ginger-molasses-cookies-home.jpg
+**Tags:** cookies, ginger, molasses, christmas, holiday, make-ahead, freezer-friendly
+**Time:** 1 hr (10 min prep, 45 min chilling, 8 min baking)
+**Yield:** 30 cookies
+
+**Cookies**
+- 2 3/4 cups all-purpose flour, spooned and leveled
+- 2 tsp ground ginger
+- 1 tsp cinnamon
+- 1/4 tsp ground cloves
+- 1/4 tsp ground nutmeg
+- 1 tsp baking soda
+- 1/4 tsp salt
+- 3/4 cup unsalted butter, softened to room temperature
+- 1 cup packed brown sugar
+- 1 large egg
+- 2 tsp vanilla extract
+- 1/3 cup molasses
+- 1/3 cup white sugar or coarse sugar, for rolling
+
+**Maple icing (optional)**
+- 1 cup powdered sugar
+- 2 tbsp pure maple syrup
+- 1 to 2 tbsp milk
+- Pinch of salt
+
+**Method**
+1. **Dry mix:** In a large bowl, sift together the flour, spices, baking soda and salt.
+2. **Cream:** In a separate bowl, beat the butter and brown sugar until fluffy. Then beat in the molasses, vanilla and egg.
+3. **Combine:** Turn the mixer to low and beat in the flour mixture about half at a time.
+4. **Chill:** Cover the bowl and refrigerate the dough for 30 minutes.
+5. **Heat:** When ready to bake, heat the oven to 350°F. Line 2 cookie sheets with parchment paper.
+6. **Roll:** Pour the 1/3 cup sugar onto a small plate. Form the dough into balls about 1 to 1 1/2 tablespoons in size, then roll each ball in the sugar.
+7. **Bake:** Place the balls 2 inches apart on the cookie sheet and bake about 8 to 10 minutes, on a middle rack, 1 tray at a time.
+8. **Ice (optional):** Whisk the powdered sugar, maple syrup, a pinch of salt and enough milk to make a thick, drizzly icing. Drizzle over the cooled cookies and let it set.
+
+**Notes**
+- By Fiona Dowling at Just So Tasty.
+- Use dark molasses, not light. Stay away from blackstrap, which can be overwhelming.
+- Chilling keeps the cookies thick. They still turn out unchilled, but the dough is soft and harder to roll.
+- Slightly underbaking keeps them even softer.
+- Make ahead: the dough keeps, covered and chilled, up to 24 hours. Form the balls, roll in sugar and bake.
+- Freeze the dough: roll into balls (no sugar), chill 30 minutes on a plate, then freeze in a bag up to 3 months. Roll in sugar and bake from frozen, adding 1 to 2 minutes.
+- Baked cookies freeze up to 3 months. Cool fully first, thaw in the fridge and bring to room temperature.
+- The maple icing is a simple starting ratio added for this book; the original recipe has no icing. Swap in your own amounts if yours was different.
+- Cover photo: your batch with maple icing.
+
+*Source: Just So Tasty (Fiona Dowling): https://www.justsotasty.com/soft-chewy-ginger-molasses-cookies/*
+
+---
+
+## Brownie Crinkle Cookies
+
+Brownies in cookie form: fudgy, chewy centers and shiny, crackly tops from a batter that's practically half dark chocolate. Your twist: a little peppermint extract turns them into soft Thin Mints.
+
+**Tags:** cookies, chocolate, brownie, crinkle, peppermint, christmas, no mixer
+**Time:** 42 min (30 min prep and resting, 12 min baking)
+**Yield:** 12 large cookies
+
+**Brownie cookies**
+- 1 1/3 cups (230 g) high-quality dark (60% cocoa) chocolate chips, like Guittard or Ghirardelli
+- 1/4 cup (56 g) unsalted butter
+- 1/2 cup (100 g) granulated sugar
+- 2 large eggs (112 g), room temperature
+- 1 tsp (5 g) vanilla extract
+- 1/4 tsp peppermint extract (your addition, for soft Thin Mints)
+- 1/2 tsp (2 g) instant espresso or instant coffee granules
+- 2/3 cup (85 g) all-purpose flour
+- 2 tsp (6 g) cornstarch
+- 1/2 tsp (3 g) baking soda
+- 1/2 tsp (3 g) fine salt
+- 1/3 cup (60 g) dark chocolate chips
+- Flaky sea salt, for garnish
+
+**Method**
+1. **Heat:** Heat the oven to 350°F (175°C) and line two large baking sheets with parchment or silicone mats.
+2. **Melt:** Microwave the 1 1/3 cups dark chocolate chips and the butter in 15-second bursts, stirring after each, until mostly melted. It should be warm, not hot. Let the residual heat melt the last bits, stir until smooth and let cool slightly. Don't substitute semi-sweet or milk chocolate; it makes the cookies overspread.
+3. **Whisk:** In a separate bowl, vigorously whisk the sugar and eggs for 1 to 2 minutes, until lighter in color with a foamy layer on top. This is what gives the shiny, crinkly tops.
+4. **Flavor:** Stir the vanilla, peppermint extract (if using) and espresso together until dissolved. Pour this and the slightly cooled chocolate mixture into the eggs and whisk to combine.
+5. **Dry:** Add the flour, cornstarch, baking soda and salt and mix until the batter is smooth and the dry ingredients are just incorporated. Fold in the remaining 1/3 cup chocolate chips.
+6. **Rest:** Scoop 3-tablespoon mounds (12 in all) onto the sheets, at least 3 inches apart. Let them sit 15 minutes, until the tops look matte and aren't sticky.
+7. **Bake:** Bake one tray at a time for 12 to 13 minutes, until puffy and crinkled with set edges. Sprinkle with flaky salt straight out of the oven, if you like, and cool completely on the sheets.
+
+**Notes**
+- By Chelsey White (Chelsweets).
+- Your tweak: 1/4 tsp peppermint extract made them taste like soft Thin Mints.
+- Keys to success: whisk the eggs and sugar hard, and let the scooped batter rest the full 15 minutes.
+- Spreading too much or runny batter: the chocolate was too hot. Let it cool more before mixing.
+- No crinkles or dull tops: whisk the eggs and sugar longer, and check your baking soda is fresh (it fades after about 6 months).
+- Didn't spread: the batter cooled too much, or the baking soda is old.
+- Smaller cookies (1 1/2 tbsp): bake 11 to 12 minutes.
+- Salted butter works; leave out the salt.
+- Gluten-free: swap in a cup-for-cup blend, stir well and rest the batter 30 minutes.
+- Storage: airtight up to 3 days at room temperature, a week in the fridge, or a month frozen. The batter can't be frozen.
+
+*Source: Chelsweets (Chelsey White): https://chelsweets.com/brownie-cookies/*
 
 ---
 

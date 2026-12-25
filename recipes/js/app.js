@@ -3611,7 +3611,7 @@ ${r.sources.length ? `<p class="facts">Source: ${r.sources.map((x) => `<a href="
     'coconut-hot-chocolate': 'Small and blurry.',
   };
   /** Book photos that are the cook's own (sent in chat and added to the book), so they count as "yours". */
-  const OWN_BOOK_PHOTOS = new Set(['soft-and-chewy-oatmeal-chocolate-chip-cookies']);
+  const OWN_BOOK_PHOTOS = new Set(['soft-and-chewy-oatmeal-chocolate-chip-cookies', 'soft-and-chewy-ginger-molasses-cookies']);
   const journal = {
     /** A recipe's cooks, newest first. Older "cooked" dates with no journal entry show as plain entries. */
     cooks(id) {

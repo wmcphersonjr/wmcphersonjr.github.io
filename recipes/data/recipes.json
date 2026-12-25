@@ -2,7 +2,7 @@
  "format": "waynesdays-recipes",
  "version": 1,
  "title": "Waynesdays Recipe Book",
- "updatedAt": "2026-12-24T19:00:24.048Z",
+ "updatedAt": "2026-12-25T22:35:12.518Z",
  "recipes": [
   {
    "id": "freeman-house-chai-concentrate",
@@ -2305,6 +2305,159 @@
    "sources": [],
    "createdAt": "2026-10-31T18:15:36.361Z",
    "updatedAt": "2026-10-31T18:15:36.361Z"
+  },
+  {
+   "id": "soft-and-chewy-ginger-molasses-cookies",
+   "title": "Soft and Chewy Ginger Molasses Cookies",
+   "description": "Thick, chewy ginger molasses cookies with brown sugar, dark molasses and warm spices, rolled in sugar for a sparkly crust. Extra soft and easy to make, and you finished yours with a maple icing drizzle.",
+   "category": "Baking and Sweets",
+   "tags": [
+    "cookies",
+    "ginger",
+    "molasses",
+    "christmas",
+    "holiday",
+    "make-ahead",
+    "freezer-friendly"
+   ],
+   "time": "1 hr (10 min prep, 45 min chilling, 8 min baking)",
+   "yield": "30 cookies",
+   "image": "images/soft-chewy-ginger-molasses-cookies-home.jpg",
+   "ingredients": [
+    {
+     "name": "Cookies",
+     "note": "",
+     "items": [
+      "2 3/4 cups all-purpose flour, spooned and leveled",
+      "2 tsp ground ginger",
+      "1 tsp cinnamon",
+      "1/4 tsp ground cloves",
+      "1/4 tsp ground nutmeg",
+      "1 tsp baking soda",
+      "1/4 tsp salt",
+      "3/4 cup unsalted butter, softened to room temperature",
+      "1 cup packed brown sugar",
+      "1 large egg",
+      "2 tsp vanilla extract",
+      "1/3 cup molasses",
+      "1/3 cup white sugar or coarse sugar, for rolling"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "name": "",
+     "items": [
+      "**Dry mix:** In a large bowl, sift together the flour, spices, baking soda and salt.",
+      "**Cream:** In a separate bowl, beat the butter and brown sugar until fluffy. Then beat in the molasses, vanilla and egg.",
+      "**Combine:** Turn the mixer to low and beat in the flour mixture about half at a time.",
+      "**Chill:** Cover the bowl and refrigerate the dough for 30 minutes.",
+      "**Heat:** When ready to bake, heat the oven to 350°F. Line 2 cookie sheets with parchment paper.",
+      "**Roll:** Pour the 1/3 cup sugar onto a small plate. Form the dough into balls about 1 to 1 1/2 tablespoons in size, then roll each ball in the sugar.",
+      "**Bake:** Place the balls 2 inches apart on the cookie sheet and bake about 8 to 10 minutes, on a middle rack, 1 tray at a time.",
+      "**Ice (optional):** Whisk the powdered sugar, maple syrup, a pinch of salt and enough milk to make a thick, drizzly icing. Drizzle over the cooled cookies and let it set."
+     ]
+    }
+   ],
+   "notes": [
+    "By Fiona Dowling at Just So Tasty.",
+    "Use dark molasses, not light. Stay away from blackstrap, which can be overwhelming.",
+    "Chilling keeps the cookies thick. They still turn out unchilled, but the dough is soft and harder to roll.",
+    "Slightly underbaking keeps them even softer.",
+    "Make ahead: the dough keeps, covered and chilled, up to 24 hours. Form the balls, roll in sugar and bake.",
+    "Freeze the dough: roll into balls (no sugar), chill 30 minutes on a plate, then freeze in a bag up to 3 months. Roll in sugar and bake from frozen, adding 1 to 2 minutes.",
+    "Baked cookies freeze up to 3 months. Cool fully first, thaw in the fridge and bring to room temperature.",
+    "The maple icing is a simple starting ratio added for this book; the original recipe has no icing. Swap in your own amounts if yours was different.",
+    "Cover photo: your batch with maple icing."
+   ],
+   "extras": [
+    {
+     "title": "Maple icing (optional)",
+     "body": "- 1 cup powdered sugar\n- 2 tbsp pure maple syrup\n- 1 to 2 tbsp milk\n- Pinch of salt"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Just So Tasty (Fiona Dowling)",
+     "url": "https://www.justsotasty.com/soft-chewy-ginger-molasses-cookies/"
+    }
+   ],
+   "createdAt": "2026-12-25T22:35:12.518Z",
+   "updatedAt": "2026-12-25T22:35:12.518Z"
+  },
+  {
+   "id": "brownie-crinkle-cookies",
+   "title": "Brownie Crinkle Cookies",
+   "description": "Brownies in cookie form: fudgy, chewy centers and shiny, crackly tops from a batter that's practically half dark chocolate. Your twist: a little peppermint extract turns them into soft Thin Mints.",
+   "category": "Baking and Sweets",
+   "tags": [
+    "cookies",
+    "chocolate",
+    "brownie",
+    "crinkle",
+    "peppermint",
+    "christmas",
+    "no mixer"
+   ],
+   "time": "42 min (30 min prep and resting, 12 min baking)",
+   "yield": "12 large cookies",
+   "image": "",
+   "ingredients": [
+    {
+     "name": "Brownie cookies",
+     "note": "",
+     "items": [
+      "1 1/3 cups (230 g) high-quality dark (60% cocoa) chocolate chips, like Guittard or Ghirardelli",
+      "1/4 cup (56 g) unsalted butter",
+      "1/2 cup (100 g) granulated sugar",
+      "2 large eggs (112 g), room temperature",
+      "1 tsp (5 g) vanilla extract",
+      "1/4 tsp peppermint extract (your addition, for soft Thin Mints)",
+      "1/2 tsp (2 g) instant espresso or instant coffee granules",
+      "2/3 cup (85 g) all-purpose flour",
+      "2 tsp (6 g) cornstarch",
+      "1/2 tsp (3 g) baking soda",
+      "1/2 tsp (3 g) fine salt",
+      "1/3 cup (60 g) dark chocolate chips",
+      "Flaky sea salt, for garnish"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "name": "",
+     "items": [
+      "**Heat:** Heat the oven to 350°F (175°C) and line two large baking sheets with parchment or silicone mats.",
+      "**Melt:** Microwave the 1 1/3 cups dark chocolate chips and the butter in 15-second bursts, stirring after each, until mostly melted. It should be warm, not hot. Let the residual heat melt the last bits, stir until smooth and let cool slightly. Don't substitute semi-sweet or milk chocolate; it makes the cookies overspread.",
+      "**Whisk:** In a separate bowl, vigorously whisk the sugar and eggs for 1 to 2 minutes, until lighter in color with a foamy layer on top. This is what gives the shiny, crinkly tops.",
+      "**Flavor:** Stir the vanilla, peppermint extract (if using) and espresso together until dissolved. Pour this and the slightly cooled chocolate mixture into the eggs and whisk to combine.",
+      "**Dry:** Add the flour, cornstarch, baking soda and salt and mix until the batter is smooth and the dry ingredients are just incorporated. Fold in the remaining 1/3 cup chocolate chips.",
+      "**Rest:** Scoop 3-tablespoon mounds (12 in all) onto the sheets, at least 3 inches apart. Let them sit 15 minutes, until the tops look matte and aren't sticky.",
+      "**Bake:** Bake one tray at a time for 12 to 13 minutes, until puffy and crinkled with set edges. Sprinkle with flaky salt straight out of the oven, if you like, and cool completely on the sheets."
+     ]
+    }
+   ],
+   "notes": [
+    "By Chelsey White (Chelsweets).",
+    "Your tweak: 1/4 tsp peppermint extract made them taste like soft Thin Mints.",
+    "Keys to success: whisk the eggs and sugar hard, and let the scooped batter rest the full 15 minutes.",
+    "Spreading too much or runny batter: the chocolate was too hot. Let it cool more before mixing.",
+    "No crinkles or dull tops: whisk the eggs and sugar longer, and check your baking soda is fresh (it fades after about 6 months).",
+    "Didn't spread: the batter cooled too much, or the baking soda is old.",
+    "Smaller cookies (1 1/2 tbsp): bake 11 to 12 minutes.",
+    "Salted butter works; leave out the salt.",
+    "Gluten-free: swap in a cup-for-cup blend, stir well and rest the batter 30 minutes.",
+    "Storage: airtight up to 3 days at room temperature, a week in the fridge, or a month frozen. The batter can't be frozen."
+   ],
+   "extras": [],
+   "sources": [
+    {
+     "label": "Chelsweets (Chelsey White)",
+     "url": "https://chelsweets.com/brownie-cookies/"
+    }
+   ],
+   "createdAt": "2026-12-25T22:35:12.518Z",
+   "updatedAt": "2026-12-25T22:35:12.518Z"
   },
   {
    "id": "jamaican-brown-stew-oxtail",
@@ -6866,7 +7019,30 @@
   }
  ],
  "deleted": {},
- "meta": {},
+ "meta": {
+  "soft-and-chewy-ginger-molasses-cookies": {
+   "fav": false,
+   "cooked": [
+    "2026-12-24T16:00:00.000Z"
+   ],
+   "cooks": [
+    {
+     "id": "cook-ginger-1224",
+     "at": "2026-12-24T16:00:00.000Z",
+     "rating": 0,
+     "notes": "Made with a maple icing.",
+     "tweaks": "Drizzled with maple icing.",
+     "photos": [],
+     "photoDue": ""
+    }
+   ],
+   "notes": "",
+   "rating": 0,
+   "photos": [],
+   "cover": "",
+   "updatedAt": "2026-12-25T17:00:00.000Z"
+  }
+ },
  "plan": {},
  "collections": [
   {
