@@ -2,7 +2,7 @@
  "format": "waynesdays-recipes",
  "version": 1,
  "title": "Waynesdays Recipe Book",
- "updatedAt": "2026-12-26T23:54:16.394Z",
+ "updatedAt": "2026-12-26T23:54:52.106Z",
  "recipes": [
   {
    "id": "freeman-house-chai-concentrate",
@@ -7066,6 +7066,88 @@
    "sources": [],
    "createdAt": "2026-12-24T04:02:07.886Z",
    "updatedAt": "2026-12-24T04:02:07.886Z"
+  },
+  {
+   "id": "jamaican-cock-soup-mix",
+   "title": "Jamaican Cock Soup Mix",
+   "description": "A dry, spicy chicken noodle soup mix in the style of the Jamaican packets. One packet turns 5 cups of water into soup.",
+   "category": "Sauces, Spices and Ferments",
+   "tags": [
+    "jamaican",
+    "caribbean",
+    "soup",
+    "spice blend",
+    "chicken",
+    "make-ahead"
+   ],
+   "time": "15 min, plus 15 min to cook a packet",
+   "yield": "4 packets (5 cups of soup each)",
+   "image": "",
+   "ingredients": [
+    {
+     "name": "Seasoning",
+     "note": "",
+     "items": [
+      "5 tbsp chicken bouillon powder",
+      "4 tbsp dried carrot flakes",
+      "2 tbsp cornstarch",
+      "2 tbsp dried chives or green onion",
+      "4 tsp onion powder",
+      "2 tsp garlic powder",
+      "2 tsp dried thyme",
+      "1 tsp ground allspice (pimento)",
+      "1 tsp ground turmeric",
+      "1 tsp black pepper",
+      "1 tsp sugar",
+      "1/2 tsp Scotch bonnet powder (or cayenne)"
+     ]
+    },
+    {
+     "name": "Noodles",
+     "note": "",
+     "items": [
+      "2 cups fine egg noodles or vermicelli, broken into 1 inch pieces"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "name": "Make the mix",
+     "items": [
+      "Whisk all the seasoning ingredients together until evenly colored, with no cornstarch lumps.",
+      "Divide among 4 small bags or jars, about 1/4 cup each, then add about 1/2 cup noodles to each. Portion now, because the spices sink below the noodles in one big jar.",
+      "Seal airtight and store somewhere cool and dry. Best within 6 months."
+     ]
+    },
+    {
+     "name": "Cook a packet",
+     "items": [
+      "Stir one packet into 5 cups cold water, then bring to a boil, stirring often.",
+      "Lower the heat, partly cover and simmer about 10 minutes, until the noodles and carrots are tender. Taste before adding any salt."
+     ]
+    }
+   ],
+   "notes": [
+    "If adding a packet to a hot pot, stir it into a little cold water first or the cornstarch will clump.",
+    "Bouillon brands vary a lot in salt, so start with a little less if yours is strong."
+   ],
+   "extras": [
+    {
+     "title": "Full pot of soup",
+     "body": "Simmer chicken, pumpkin, cho cho, yam, small dumplings, fresh thyme and a whole unburst Scotch bonnet in water until the chicken is cooked through and the vegetables are tender. Add the packet for the last 10 minutes."
+    },
+    {
+     "title": "As a seasoning",
+     "body": "Leave out the noodles and use the dry mix on chicken, rice or steamed cabbage. It is salty, so cut back on other salt."
+    },
+    {
+     "title": "More heat",
+     "body": "Double the Scotch bonnet powder, or float a whole pepper in the pot and take it out before it bursts."
+    }
+   ],
+   "sources": [],
+   "createdAt": "2026-12-26T23:54:52.106Z",
+   "updatedAt": "2026-12-26T23:54:52.106Z"
   },
   {
    "id": "fresh-pasta-dough",

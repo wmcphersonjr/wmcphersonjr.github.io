@@ -18,7 +18,7 @@ Every recipe pulled from past chats, compiled in one place. Grouped by category.
 
 **Soups:** Split Pea Soup · Butternut Squash Congee With Chile Oil · Red Peas Soup · Soup Joumou · Sancocho · Best Black Bean Soup · Coconut Black Bean Soup · Lemony White Bean Soup With Turkey and Greens · Citrusy Lentil and Sweet Potato Soup · Pumpkin Soup · Thomas Keller's Butternut Squash Soup With Brown Butter · Sherried Lentil Soup With Sausage and Croutons · Sweet Potato Miso Soup · Jamaican Chicken and Pumpkin Soup · Tom Kha Gai (Chicken in Coconut Milk)
 
-**Sauces, Spices and Ferments:** Nonna's Sunday Sugo · Ponzu Sauce · Pumpkin Pie Spice Blend · Kimchi · Panang Curry Paste (Nam Prik Gaeng Panang) · Digestive Mukhwas
+**Sauces, Spices and Ferments:** Nonna's Sunday Sugo · Ponzu Sauce · Pumpkin Pie Spice Blend · Kimchi · Panang Curry Paste (Nam Prik Gaeng Panang) · Digestive Mukhwas · Jamaican Cock Soup Mix
 
 **Basics and Technique:** Fresh Pasta Dough · Basic Risotto
 
@@ -4375,6 +4375,59 @@ Swap half the cumin for extra fennel and add a little rock sugar.
 ### As a tea
 
 Steep 1 tsp each of fennel, cumin and ajwain in hot water for 10 minutes for an after dinner tea.
+
+---
+
+## Jamaican Cock Soup Mix
+
+A dry, spicy chicken noodle soup mix in the style of the Jamaican packets. One packet turns 5 cups of water into soup.
+
+**Tags:** jamaican, caribbean, soup, spice blend, chicken, make-ahead
+**Time:** 15 min, plus 15 min to cook a packet
+
+**Yield:** 4 packets (5 cups of soup each)
+
+**Seasoning**
+- 5 tbsp chicken bouillon powder
+- 4 tbsp dried carrot flakes
+- 2 tbsp cornstarch
+- 2 tbsp dried chives or green onion
+- 4 tsp onion powder
+- 2 tsp garlic powder
+- 2 tsp dried thyme
+- 1 tsp ground allspice (pimento)
+- 1 tsp ground turmeric
+- 1 tsp black pepper
+- 1 tsp sugar
+- 1/2 tsp Scotch bonnet powder (or cayenne)
+
+**Noodles**
+- 2 cups fine egg noodles or vermicelli, broken into 1 inch pieces
+
+**Method: Make the mix**
+1. Whisk all the seasoning ingredients together until evenly colored, with no cornstarch lumps.
+2. Divide among 4 small bags or jars, about 1/4 cup each, then add about 1/2 cup noodles to each. Portion now, because the spices sink below the noodles in one big jar.
+3. Seal airtight and store somewhere cool and dry. Best within 6 months.
+
+**Method: Cook a packet**
+1. Stir one packet into 5 cups cold water, then bring to a boil, stirring often.
+2. Lower the heat, partly cover and simmer about 10 minutes, until the noodles and carrots are tender. Taste before adding any salt.
+
+**Notes**
+- If adding a packet to a hot pot, stir it into a little cold water first or the cornstarch will clump.
+- Bouillon brands vary a lot in salt, so start with a little less if yours is strong.
+
+### Full pot of soup
+
+Simmer chicken, pumpkin, cho cho, yam, small dumplings, fresh thyme and a whole unburst Scotch bonnet in water until the chicken is cooked through and the vegetables are tender. Add the packet for the last 10 minutes.
+
+### As a seasoning
+
+Leave out the noodles and use the dry mix on chicken, rice or steamed cabbage. It is salty, so cut back on other salt.
+
+### More heat
+
+Double the Scotch bonnet powder, or float a whole pepper in the pot and take it out before it bursts.
 
 ---
 
