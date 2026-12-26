@@ -8,7 +8,7 @@ Every recipe pulled from past chats, compiled in one place. Grouped by category.
 
 **Drinks:** Freeman House Chai Concentrate (Copycat) · Simple Chai Concentrate · Thai Milk Tea · Hot Toddy · Classic Spritz · Reed's Style Extra Strong Ginger Beer · Traditional Ginger Beer (Ginger Bug) · Rebekah Peppler's Hot Toddy · Coconut Hot Chocolate
 
-**Breakfast:** Fluffy Pancakes · Buttermilk Cornbread Waffles · McDonald's Fruit and Maple Oatmeal (Copycat) · Golden Diner Pancakes · Shakshuka With Feta · Waffles · Dutch Baby · Eggnog Overnight French Toast · Lula Cafe Buttermilk Pancakes
+**Breakfast:** Fluffy Pancakes · Buttermilk Cornbread Waffles · McDonald's Fruit and Maple Oatmeal (Copycat) · Golden Diner Pancakes · Shakshuka With Feta · Waffles · Dutch Baby · Eggnog Overnight French Toast · Lula Cafe Buttermilk Pancakes · Jamaican Cornmeal Porridge With Coconut Milk
 
 **Baking and Sweets:** Sugar Moon Espresso Cornflake Cookies (Copycat) · Bakery Cookie Skillet · Soft and Chewy Oatmeal Chocolate Chip Cookies · Pan de Muerto · Latino Foodie Pan de Muerto · Gingerbread Latte Cookies · Chocolate Soufflés · Conchas · Peach Cobbler · Warm Sweet Potato-Apple Pone · Strawberry Shortcake · London Fog Loaf Cake · Homemade Cinnamon Rolls · Kevin Gillespie's Warm Banana Pudding with Meringue · Jamaican Banana Fritters · Jamaican Sweet Potato Pudding · Mango Sticky Rice (Khao Neaw Ma-Muang) · Soft and Chewy Ginger Molasses Cookies · Brownie Crinkle Cookies · Christmas M&M Cookies
 
@@ -624,6 +624,47 @@ The "blue jeans and white tee" of Lula Cafe's brunch menu in Chicago: a simple b
 - The fewer the ingredients, the more provenance matters. Lula uses local buttermilk, real maple syrup and Central Milling's "Beehive" all-purpose flour.
 
 *Source: Lula Cafe cookbook*
+
+---
+
+## Jamaican Cornmeal Porridge With Coconut Milk
+
+A traditional Jamaican breakfast: fine yellow cornmeal simmered in coconut milk with cinnamon, nutmeg and vanilla until thick and silky, then sweetened to taste. Ready in about 20 minutes and filling until lunch.
+
+**Image:** images/jamaican-cornmeal-porridge-with-coconut-milk.jpg
+**Tags:** jamaican, breakfast, porridge, cornmeal, coconut, quick, vegetarian, gluten-free
+**Time:** 20 min (5 min prep, 15 min cooking)
+**Yield:** Serves 2
+
+**Porridge**
+- 1/2 cup fine yellow cornmeal
+- 1 cup water
+- 2 cups coconut milk
+- 1 cinnamon leaf (or a cinnamon stick, or ground cinnamon)
+- 1 pinch salt
+- 1/2 tsp vanilla extract
+- 1/2 tsp rose water (optional)
+- 1/4 tsp grated nutmeg
+- 1/4 cup brown sugar, or any sweetener to taste
+
+**Method**
+1. **Slurry:** Whisk the cornmeal with the cup of water in a bowl until smooth and watery, with no lumps. Set aside.
+2. **Boil:** Bring the coconut milk, cinnamon and salt to a boil in a saucepan over medium heat.
+3. **Thicken:** Pour the cornmeal mixture into the boiling coconut milk, whisking continuously to prevent lumps. Keep whisking as it thickens. If it's too thick for you, whisk in more coconut milk a little at a time.
+4. **Simmer:** Add the vanilla, rose water and nutmeg, turn the heat to medium-low, cover and cook about 15 minutes.
+5. **Sweeten:** Sweeten to taste with the sugar and serve.
+
+**Notes**
+- By Lesa at Jamaican Foods and Recipes.
+- Coconut milk: Jamaicans use fresh coconut milk. Canned is creamier, so use less and make up the rest with water. Coconut milk powder works but isn't recommended.
+- Cornmeal: use fine yellow cornmeal. Medium grind works but takes longer and is less smooth.
+- Cinnamon: a leaf, stick or ground all work. Add ground cinnamon with the nutmeg.
+- Rose water is optional; vanilla isn't.
+- Sweeteners: brown sugar, honey, condensed milk or milk powder, as many Jamaicans do.
+- Serve with crushed Excelsior water crackers or torn bread stirred in, or ripe banana on top.
+- The recipe card's ingredient list was garbled where the cinnamon should be; the cinnamon leaf comes from the method and the ingredients photo.
+
+*Source: Jamaican Foods and Recipes (Lesa): https://jamaicanfoodsandrecipes.com/jamaican-cornmeal-porridge-with-coconut-milk/*
 
 ---
 

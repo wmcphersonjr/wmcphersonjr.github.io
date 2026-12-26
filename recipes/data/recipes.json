@@ -2,7 +2,7 @@
  "format": "waynesdays-recipes",
  "version": 1,
  "title": "Waynesdays Recipe Book",
- "updatedAt": "2026-12-25T22:38:36.008Z",
+ "updatedAt": "2026-12-26T23:54:16.394Z",
  "recipes": [
   {
    "id": "freeman-house-chai-concentrate",
@@ -1090,6 +1090,73 @@
    "sources": [],
    "createdAt": "2026-10-17T20:20:40.510Z",
    "updatedAt": "2026-10-17T20:20:40.510Z"
+  },
+  {
+   "id": "jamaican-cornmeal-porridge-with-coconut-milk",
+   "title": "Jamaican Cornmeal Porridge With Coconut Milk",
+   "description": "A traditional Jamaican breakfast: fine yellow cornmeal simmered in coconut milk with cinnamon, nutmeg and vanilla until thick and silky, then sweetened to taste. Ready in about 20 minutes and filling until lunch.",
+   "category": "Breakfast",
+   "tags": [
+    "jamaican",
+    "breakfast",
+    "porridge",
+    "cornmeal",
+    "coconut",
+    "quick",
+    "vegetarian",
+    "gluten-free"
+   ],
+   "time": "20 min (5 min prep, 15 min cooking)",
+   "yield": "Serves 2",
+   "image": "images/jamaican-cornmeal-porridge-with-coconut-milk.jpg",
+   "ingredients": [
+    {
+     "name": "Porridge",
+     "note": "",
+     "items": [
+      "1/2 cup fine yellow cornmeal",
+      "1 cup water",
+      "2 cups coconut milk",
+      "1 cinnamon leaf (or a cinnamon stick, or ground cinnamon)",
+      "1 pinch salt",
+      "1/2 tsp vanilla extract",
+      "1/2 tsp rose water (optional)",
+      "1/4 tsp grated nutmeg",
+      "1/4 cup brown sugar, or any sweetener to taste"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "name": "",
+     "items": [
+      "**Slurry:** Whisk the cornmeal with the cup of water in a bowl until smooth and watery, with no lumps. Set aside.",
+      "**Boil:** Bring the coconut milk, cinnamon and salt to a boil in a saucepan over medium heat.",
+      "**Thicken:** Pour the cornmeal mixture into the boiling coconut milk, whisking continuously to prevent lumps. Keep whisking as it thickens. If it's too thick for you, whisk in more coconut milk a little at a time.",
+      "**Simmer:** Add the vanilla, rose water and nutmeg, turn the heat to medium-low, cover and cook about 15 minutes.",
+      "**Sweeten:** Sweeten to taste with the sugar and serve."
+     ]
+    }
+   ],
+   "notes": [
+    "By Lesa at Jamaican Foods and Recipes.",
+    "Coconut milk: Jamaicans use fresh coconut milk. Canned is creamier, so use less and make up the rest with water. Coconut milk powder works but isn't recommended.",
+    "Cornmeal: use fine yellow cornmeal. Medium grind works but takes longer and is less smooth.",
+    "Cinnamon: a leaf, stick or ground all work. Add ground cinnamon with the nutmeg.",
+    "Rose water is optional; vanilla isn't.",
+    "Sweeteners: brown sugar, honey, condensed milk or milk powder, as many Jamaicans do.",
+    "Serve with crushed Excelsior water crackers or torn bread stirred in, or ripe banana on top.",
+    "The recipe card's ingredient list was garbled where the cinnamon should be; the cinnamon leaf comes from the method and the ingredients photo."
+   ],
+   "extras": [],
+   "sources": [
+    {
+     "label": "Jamaican Foods and Recipes (Lesa)",
+     "url": "https://jamaicanfoodsandrecipes.com/jamaican-cornmeal-porridge-with-coconut-milk/"
+    }
+   ],
+   "createdAt": "2026-12-26T23:54:16.394Z",
+   "updatedAt": "2026-12-26T23:54:16.394Z"
   },
   {
    "id": "sugar-moon-espresso-cornflake-cookies",
