@@ -16,7 +16,7 @@ Every recipe pulled from past chats, compiled in one place. Grouped by category.
 
 **Sides and Salads:** Roasted Dumpling Squash · Baked Garlic Rice · Buss Up Shut (Paratha-Style Roti) · Frijoles Negros (Mexican-Style Black Beans)
 
-**Soups:** Split Pea Soup · Butternut Squash Congee With Chile Oil · Red Peas Soup · Soup Joumou · Sancocho · Best Black Bean Soup · Coconut Black Bean Soup · Lemony White Bean Soup With Turkey and Greens · Citrusy Lentil and Sweet Potato Soup · Pumpkin Soup · Thomas Keller's Butternut Squash Soup With Brown Butter · Sherried Lentil Soup With Sausage and Croutons · Sweet Potato Miso Soup · Jamaican Chicken and Pumpkin Soup · Tom Kha Gai (Chicken in Coconut Milk)
+**Soups:** Split Pea Soup · Butternut Squash Congee With Chile Oil · Red Peas Soup · Soup Joumou · Sancocho · Best Black Bean Soup · Coconut Black Bean Soup · Lemony White Bean Soup With Turkey and Greens · Citrusy Lentil and Sweet Potato Soup · Pumpkin Soup · Thomas Keller's Butternut Squash Soup With Brown Butter · Sherried Lentil Soup With Sausage and Croutons · Sweet Potato Miso Soup · Jamaican Chicken and Pumpkin Soup · Tom Kha Gai (Chicken in Coconut Milk) · Jamaican Gungo Peas Soup
 
 **Sauces, Spices and Ferments:** Nonna's Sunday Sugo · Ponzu Sauce · Pumpkin Pie Spice Blend · Kimchi · Panang Curry Paste (Nam Prik Gaeng Panang) · Digestive Mukhwas · Jamaican Cock Soup Mix
 
@@ -4181,6 +4181,67 @@ Chicken and mushrooms simmered in coconut milk and cream fragrant with galangal,
 - Amounts are the class's single-cook portion (50 g chicken); scale up for more people.
 
 *Source: Phuket Thai Cooking Academy (class handout): http://www.phuketthaicookingacademy.com*
+
+---
+
+## Jamaican Gungo Peas Soup
+
+A hearty Saturday soup of gungo (pigeon) peas, coconut milk, ground provisions, vegetables and boiled dumplings in a broth built on thyme, scallion, pimento and a whole Scotch bonnet. Add salted pigtail or salted beef (or the leftover Christmas ham), or keep it meatless.
+
+**Image:** images/jamaican-gungo-peas-soup.jpg
+**Tags:** jamaican, caribbean, soup, gungo peas, pigeon peas, coconut, dumplings, christmas, saturday soup, freezer-friendly
+**Time:** 2 hr 10 min (30 min prep, 1 hr 30 min cooking, 10 min resting)
+
+**Soup**
+- 1 bag (14 oz) frozen pigeon peas, or 2 cans (15.5 oz) pigeon peas, green or brown, drained and rinsed
+- 3 lb salted pigtail or salted beef (optional), desalted, cooked until tender and cut into pieces
+- 2 cups vegetable stock
+- 6 cups water (you may not need it all)
+- 1 can (13.5 oz) coconut milk
+- 4 garlic cloves, crushed
+- 2 scallion stalks, crushed
+- 8 thyme sprigs
+- 1 tsp pimento seeds (allspice berries)
+- 1/4 lb yellow yam, peeled and cut into even 1-inch chunks
+- 1/4 lb Caribbean sweet potato (boniato), peeled and cut into even 1-inch chunks
+- 1/4 lb pumpkin (kabocha or calabaza), peeled and cut into even 1-inch chunks
+- 1 medium white potato, peeled and cut into even 2-inch chunks
+- 1 large carrot, peeled and cut into coins
+- 1 whole Scotch bonnet pepper
+- 1 packet Jamaican cock or pumpkin soup mix
+- 1 tbsp Jamaican all-purpose seasoning, or to taste
+
+**Dumplings and spinners**
+- 1 1/2 cups all-purpose flour
+- 1/2 tsp salt
+- 3/4 cup water (you may not need it all)
+- A little cornmeal (optional, for texture)
+
+**Method**
+1. **Meat:** If using salted meat, boil it twice in fresh water, discarding the water each time to remove the excess salt. Refill with fresh water and boil at least 1 hour, until tender. Drain and cut into pieces. Peel and cut the provisions and vegetables meanwhile.
+2. **Broth:** In a large pot, bring the vegetable stock and 4 cups of the water to a boil over medium-high heat.
+3. **Peas:** Add the gungo peas. Boil frozen peas about 10 minutes; canned peas can go straight to the next step.
+4. **Coconut:** Stir in the coconut milk, then add the garlic, scallion, thyme and pimento. Bring back to a boil.
+5. **Provisions:** Still on medium-high, add the meat (if using), provisions and vegetables. Add more water as needed, leaving room for the dumplings, and boil about 10 minutes while you make the dumplings.
+6. **Dumplings:** Mix the flour, cornmeal (if using) and salt. Gradually work in the water by hand until you have a firm dough, adding a little flour if it's sticky. Pinch off equal pieces. For round dumplings, roll into tight balls and flatten to about 1 cm thick. For spinners, roll between your palms into long, slender dumplings.
+7. **Season:** Drop the dumplings in one at a time. Add the soup mix (sift out the noodles if you prefer), all-purpose seasoning and the whole Scotch bonnet. Stir gently and bring back to a boil.
+8. **Simmer:** Boil another 30 minutes, stirring occasionally. Lower to medium if it boils too hard, and don't burst the pepper.
+9. **Finish:** When the provisions and vegetables are tender, taste and adjust the seasoning. Turn off the heat and remove the scallion, thyme and Scotch bonnet.
+10. **Rest:** Let the soup rest 10 minutes to thicken. For a thicker soup, mash some of the potato or pumpkin and stir it back in. Serve hot.
+
+**Notes**
+- By Typhanie Stewart (TyphanieCooks).
+- Peas: add more if you like a pea-heavy soup. Green and brown both work.
+- Provisions: pick four or five. If you use more kinds, use less of each so the pot isn't crowded. Cho cho or corn also work.
+- Salted meat holds a lot of salt even after boiling. Taste it before it goes in, and season to match. Without meat you may need more all-purpose seasoning.
+- The water for cooking the meat is separate from the water in the soup. How much soup water you need depends on how many provisions you add.
+- Use full-fat coconut milk for a richer broth.
+- Cut provisions evenly so they finish together.
+- Store up to 4 days in the fridge or 3 months frozen, in portions. It thickens as it sits; loosen with water or stock when reheating.
+- The recipe doesn't give a serving count; it makes a large pot.
+- Want to make your own soup mix? See Jamaican Cock Soup Mix in this book.
+
+*Source: TyphanieCooks (Typhanie Stewart): https://typhaniecooks.com/jamaican-gungo-peas-soup/*
 
 ---
 
